@@ -5,9 +5,10 @@
 Reads articles.json (list of articles, newest first is not required; we sort),
 writes article-<slug>.html, img/<slug>.jpg and index.html.
 """
-import json, os, math, html
+import json
+import math, os, html
 from datetime import datetime
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "img")
@@ -87,74 +88,319 @@ def wrap_rtl(d, text, fnt, max_w):
     return lines
 
 
+# ---------------------------------------------------------------------------
+# Featured-image generator: one illustrative (non-photographic) graphic per
+# article. Draws a topic motif, the article's key figure, the headline, the
+# country/section chips and a corner watermark (logo + name + URL).
+# ---------------------------------------------------------------------------
+
+IMG_W, IMG_H = 1200, 675
+CHAR = (22, 22, 22)
+
+
+def img_clean(t):
+    """Noto Kufi Arabic has no Latin punctuation at all: map to Arabic forms."""
+    t = (t or "").replace(".", "\u066b").replace("%", "\u066a")
+    for bad, good in (("\u00ab", ""), ("\u00bb", ""), ("\u2013", "-"), ("\u2014", "-"),
+                      ("\u00a0", " "), (":", "\u060c"), (",", "\u060c"), ("+", ""),
+                      ("\u00b7", ""), ("?", "\u061f")):
+        t = t.replace(bad, good)
+    return t.strip()
+
+
+def m_market(im, d, x0, y0, x1, y1):
+    base = y1 - 18
+    n = 5
+    bw = (x1 - x0 - 40) / (n * 1.6)
+    hs = [0.28, 0.42, 0.38, 0.66, 0.86]
+    for i, hh in enumerate(hs):
+        bx = x0 + 20 + i * bw * 1.6
+        top = base - (y1 - y0 - 70) * hh
+        d.rounded_rectangle([bx, top, bx + bw, base], radius=6,
+                            fill=GOLD if i == n - 1 else (60, 52, 30))
+        d.rounded_rectangle([bx, top, bx + bw, base], radius=6, outline=GOLD2, width=2)
+    pts = [(x0 + 20 + i * bw * 1.6 + bw / 2, base - (y1 - y0 - 70) * hh - 26) for i, hh in enumerate(hs)]
+    d.line(pts, fill=WHITE, width=4, joint="curve")
+    ax, ay = pts[-1]
+    d.polygon([(ax + 2, ay - 16), (ax + 20, ay + 6), (ax - 14, ay + 8)], fill=WHITE)
+    d.line([x0 + 10, base + 8, x1 - 10, base + 8], fill=(90, 90, 90), width=2)
+
+
+def m_water(im, d, x0, y0, x1, y1):
+    cx = (x0 + x1) / 2
+    cy = (y0 + y1) / 2 - 30
+    for k, r in enumerate((150, 115, 80)):
+        d.arc([cx - r, cy - r * 0.75, cx + r, cy + r * 0.75], start=15, end=165,
+              fill=GOLD if k == 0 else (120, 98, 40), width=6 if k == 0 else 4)
+    m = Image.new("L", (300, 300), 0)
+    md = ImageDraw.Draw(m)
+    md.ellipse([150 - 44, 160 - 44, 150 + 44, 160 + 44], fill=255)
+    md.polygon([(150 - 34, 156), (150 + 34, 156), (150, 46)], fill=255)
+    edge = m.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 60 else 0)
+    box = (int(cx) - 150, int(cy) - 60, int(cx) + 150, int(cy) + 240)
+    im.paste((40, 36, 22), box, m)
+    im.paste(GOLD2, box, edge)
+    d = ImageDraw.Draw(im)
+    d.line([cx - 12, cy + 34, cx - 12, cy + 66], fill=WHITE, width=4)
+    for i in range(3):
+        yy = y1 - 52 + i * 16
+        d.arc([x0 + 20, yy, x1 - 20, yy + 60], start=200, end=340, fill=(120, 98, 40), width=3)
+
+
+def m_diplomacy(im, d, x0, y0, x1, y1):
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    d.rounded_rectangle([x0 + 16, y0 + 34, cx - 24, cy + 16], radius=18, outline=GOLD2, width=4)
+    d.polygon([(x0 + 30, cy + 10), (x0 + 70, cy + 10), (x0 + 36, cy + 56)], fill=GOLD2)
+    d.rounded_rectangle([cx + 24, cy - 16, x1 - 16, y1 - 44], radius=18, outline=GOLD, width=4)
+    d.polygon([(x1 - 30, y1 - 50), (x1 - 70, y1 - 50), (x1 - 36, y1 - 96)], fill=GOLD)
+    d.arc([cx - 56, cy - 86, cx + 56, cy + 26], start=200, end=340, fill=WHITE, width=4)
+    for i in range(3):
+        d.ellipse([cx - 4 + i * 20, cy - 22, cx + 4 + i * 20, cy - 14], fill=WHITE)
+
+
+def m_industry(im, d, x0, y0, x1, y1):
+    base = y1 - 24
+    d.rectangle([x0 + 18, base - 150, x0 + 144, base], fill=(45, 40, 26), outline=GOLD2, width=3)
+    d.rectangle([x0 + 34, base - 210, x0 + 68, base - 150], fill=(45, 40, 26), outline=GOLD2, width=3)
+    d.polygon([(x0 + 144, base - 150), (x0 + 144, base - 96), (x0 + 228, base - 150)],
+              fill=(45, 40, 26), outline=GOLD2)
+    cx, cy, r = x1 - 92, y0 + 100, 60
+    for a in range(0, 360, 45):
+        rad = math.radians(a)
+        d.line([cx + r * 0.78 * math.cos(rad), cy + r * 0.78 * math.sin(rad),
+                cx + r * 1.12 * math.cos(rad), cy + r * 1.12 * math.sin(rad)], fill=GOLD, width=10)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=GOLD2, width=6)
+    d.ellipse([cx - 20, cy - 20, cx + 20, cy + 20], fill=(60, 52, 30), outline=GOLD2, width=3)
+
+
+def m_logistics(im, d, x0, y0, x1, y1):
+    base = y1 - 20
+    mx = x0 + 90
+    d.line([mx, base, mx, y0 + 20], fill=GOLD2, width=6)
+    d.line([mx - 40, y0 + 20, x1 - 30, y0 + 20], fill=GOLD2, width=6)
+    d.line([x1 - 60, y0 + 20, x1 - 60, y0 + 74], fill=GOLD, width=3)
+    d.rectangle([x1 - 96, y0 + 74, x1 - 24, y0 + 118], outline=GOLD, width=3, fill=(45, 40, 26))
+    for i in range(3):
+        for j in range(3 - i):
+            bx = x0 + 150 + j * 92
+            by = base - 42 - i * 44
+            d.rectangle([bx, by, bx + 84, by + 38], outline=GOLD2, width=2,
+                        fill=(60, 52, 30) if (i + j) % 2 else (45, 40, 26))
+
+
+def m_tourism(im, d, x0, y0, x1, y1):
+    base = y1 - 26
+    sx, sy = x1 - 96, y0 + 84
+    d.ellipse([sx - 40, sy - 40, sx + 40, sy + 40], fill=(201, 162, 39))
+    for a in range(0, 360, 30):
+        rad = math.radians(a)
+        d.line([sx + 52 * math.cos(rad), sy + 52 * math.sin(rad),
+                sx + 72 * math.cos(rad), sy + 72 * math.sin(rad)], fill=GOLD2, width=4)
+    tx = x0 + 108
+    trunk = [(tx, base), (tx - 8, base - 70), (tx + 6, base - 130), (tx + 2, base - 176)]
+    d.line(trunk, fill=GOLD2, width=11, joint="curve")
+    crown = (tx + 2, base - 176)
+    for dx, dy, bow in ((-96, -6, -40), (-74, -46, -26), (-30, -70, -10),
+                        (44, -66, 12), (86, -34, 26), (96, 8, 34)):
+        pts = []
+        for i in range(13):
+            t = i / 12.0
+            px = crown[0] + dx * t
+            py = crown[1] + dy * t + bow * (t * t - t)
+            pts.append((px, py))
+        d.line(pts, fill=GOLD, width=5, joint="curve")
+        d.ellipse([pts[-1][0] - 5, pts[-1][1] - 5, pts[-1][0] + 5, pts[-1][1] + 5], fill=GOLD2)
+    d.line([x0 + 10, base + 8, x1 - 10, base + 8], fill=(90, 90, 90), width=3)
+
+
+def m_globe(im, d, x0, y0, x1, y1):
+    cx, cy, r = (x0 + x1) / 2, (y0 + y1) / 2 - 8, 116
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(34, 32, 24), outline=GOLD, width=5)
+    d.arc([cx - r, cy - r * 0.42, cx + r, cy + r * 0.42], start=0, end=360, fill=(120, 98, 40), width=2)
+    d.arc([cx - r * 0.45, cy - r, cx + r * 0.45, cy + r], start=0, end=360, fill=(120, 98, 40), width=2)
+    for px, py in ((-52, -30), (36, -52), (48, 26), (-14, 52)):
+        d.ellipse([cx + px - 11, cy + py - 11, cx + px + 11, cy + py + 11], fill=GOLD)
+        d.arc([cx + px - 18, cy + py - 30, cx + px + 18, cy + py + 6], start=200, end=340, fill=GOLD2, width=3)
+
+
+def m_crypto(im, d, x0, y0, x1, y1):
+    cx, cy, r = (x0 + x1) / 2 - 6, (y0 + y1) / 2 - 14, 100
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(45, 40, 26), outline=GOLD, width=7)
+    d.ellipse([cx - r + 18, cy - r + 18, cx + r - 18, cy + r - 18], outline=(120, 98, 40), width=2)
+    nodes = [(-40, -34), (12, -52), (44, -4), (6, 30), (-44, 22), (0, -6)]
+    for i in range(len(nodes) - 1):
+        d.line([cx + nodes[i][0], cy + nodes[i][1], cx + nodes[i + 1][0], cy + nodes[i + 1][1]],
+               fill=GOLD2, width=3)
+    d.line([cx + nodes[-1][0], cy + nodes[-1][1], cx + nodes[0][0], cy + nodes[0][1]], fill=GOLD2, width=3)
+    d.line([cx + nodes[0][0], cy + nodes[0][1], cx + nodes[2][0], cy + nodes[2][1]], fill=GOLD2, width=3)
+    for nx, ny in nodes:
+        d.ellipse([cx + nx - 9, cy + ny - 9, cx + nx + 9, cy + ny + 9], fill=GOLD)
+    d.arc([cx - r - 26, cy - r - 26, cx + r + 26, cy + r + 26], start=300, end=360, fill=GOLD2, width=4)
+    d.arc([cx - r - 26, cy - r - 26, cx + r + 26, cy + r + 26], start=0, end=20, fill=GOLD2, width=4)
+
+
+def m_flags(im, d, x0, y0, x1, y1):
+    base = y1 - 26
+    for px, fw, col, top in ((x0 + 62, 108, GOLD, y0 + 26), (x1 - 176, 118, GOLD2, y0 + 46)):
+        d.line([px, base, px, top], fill=(150, 150, 150), width=6)
+        d.ellipse([px - 6, top - 8, px + 6, top + 4], fill=(150, 150, 150))
+        pts = [(px, top), (px + fw, top + 12), (px + fw, top + 66), (px, top + 54)]
+        d.polygon(pts, fill=(45, 40, 26), outline=col)
+        d.line([px + 8, top + 22, px + fw - 10, top + 32], fill=col, width=4)
+        d.line([px + 8, top + 40, px + fw - 10, top + 50], fill=col, width=2)
+    d.arc([(x0 + x1) / 2 - 74, base - 128, (x0 + x1) / 2 + 74, base - 16],
+          start=200, end=340, fill=WHITE, width=4)
+    d.line([x0 + 10, base + 8, x1 - 10, base + 8], fill=(90, 90, 90), width=3)
+
+
+def m_app(im, d, x0, y0, x1, y1):
+    cx = (x0 + x1) / 2
+    w, h = 156, 214
+    d.rounded_rectangle([cx - w / 2, y0 + 12, cx + w / 2, y0 + 12 + h], radius=26,
+                        fill=(30, 30, 30), outline=GOLD2, width=4)
+    d.rounded_rectangle([cx - w / 2 + 14, y0 + 44, cx + w / 2 - 14, y0 + 12 + h - 34],
+                        radius=10, fill=(18, 18, 18), outline=(120, 98, 40), width=2)
+    d.line([cx - 20, y0 + 128, cx - 4, y0 + 148], fill=GOLD, width=8)
+    d.line([cx - 4, y0 + 148, cx + 26, y0 + 100], fill=GOLD, width=8)
+    d.rounded_rectangle([cx - 26, y0 + 22, cx + 26, y0 + 32], radius=5, fill=(90, 90, 90))
+    for i in range(3):
+        d.arc([cx + w / 2 - 8, y0 + 52 + i * 30, cx + w / 2 + 56 - i * 14, y0 + 104 + i * 30],
+              start=300, end=20, fill=GOLD, width=3)
+
+
+def m_security(im, d, x0, y0, x1, y1):
+    cx = (x0 + x1) / 2
+    cy = y0 + (y1 - y0) * 0.52
+    hw, hh = 76, 100
+    pts = [(cx, cy - hh), (cx + hw, cy - hh * 0.62), (cx + hw, cy + hh * 0.18),
+           (cx, cy + hh), (cx - hw, cy + hh * 0.18), (cx - hw, cy - hh * 0.62)]
+    d.polygon(pts, fill=(45, 40, 26), outline=GOLD2)
+    d.line(pts + [pts[0]], fill=GOLD2, width=5, joint="curve")
+    d.ellipse([cx - 30, cy - 36, cx + 30, cy + 24], outline=GOLD, width=4)
+    d.line([cx - 13, cy - 4, cx, cy + 12], fill=WHITE, width=6)
+    d.line([cx, cy + 12, cx + 19, cy - 20], fill=WHITE, width=6)
+    for r in (126, 146):
+        d.arc([cx - r, cy - r, cx + r, cy + r], start=212, end=328, fill=(120, 98, 40), width=3)
+
+
+def m_vessel(im, d, x0, y0, x1, y1):
+    cx = (x0 + x1) / 2
+    hull_y = y1 - 96
+    d.polygon([(cx - 150, hull_y), (cx + 150, hull_y), (cx + 108, hull_y + 62), (cx - 108, hull_y + 62)],
+              fill=(45, 40, 26), outline=GOLD2)
+    d.line([cx - 150, hull_y, cx + 150, hull_y], fill=GOLD2, width=5)
+    d.rounded_rectangle([cx - 34, hull_y - 74, cx + 34, hull_y], radius=8, fill=(45, 40, 26),
+                        outline=GOLD2, width=3)
+    d.ellipse([cx - 108, hull_y - 52, cx - 30, hull_y - 4], fill=(45, 40, 26), outline=GOLD)
+    d.line([cx - 150, hull_y - 30, cx - 150, hull_y], fill=GOLD, width=4)
+    for i in range(3):
+        yy = hull_y + 76 + i * 16
+        d.arc([x0 + 10, yy, x1 - 10, yy + 56], start=200, end=340, fill=(120, 98, 40), width=3)
+
+
+def m_statement(im, d, x0, y0, x1, y1):
+    cx = (x0 + x1) / 2 - 20
+    pw, ph = 196, 226
+    d.rounded_rectangle([cx - pw / 2, y0 + 12, cx + pw / 2, y0 + 12 + ph], radius=14,
+                        fill=(30, 30, 30), outline=GOLD2, width=4)
+    for i, wfrac in enumerate((0.82, 0.68, 0.78, 0.54, 0.72)):
+        yy = y0 + 50 + i * 34
+        d.rounded_rectangle([cx - pw / 2 + 22, yy, cx - pw / 2 + 22 + (pw - 44) * wfrac, yy + 12],
+                            radius=6, fill=(120, 98, 40) if i else GOLD)
+    sx, sy = cx - pw / 2 + 6, y0 + 12 + ph - 6
+    d.ellipse([sx - 34, sy - 34, sx + 34, sy + 34], fill=(45, 40, 26), outline=GOLD, width=4)
+    d.line([sx - 12, sy + 2, sx - 2, sy + 14], fill=GOLD2, width=5)
+    d.line([sx - 2, sy + 14, sx + 16, sy - 12], fill=GOLD2, width=5)
+
+
+MOTIFS = {
+    "market": m_market, "water": m_water, "diplomacy": m_diplomacy,
+    "industry": m_industry, "logistics": m_logistics, "tourism": m_tourism,
+    "globe": m_globe, "crypto": m_crypto, "flags": m_flags, "app": m_app,
+    "security": m_security, "vessel": m_vessel, "statement": m_statement,
+}
+SECTION_MOTIF = {
+    "economy": "market", "markets": "crypto", "tourism": "tourism",
+    "infrastructure": "water", "society": "globe", "diplomacy": "diplomacy",
+    "industry": "industry", "security": "security",
+}
+
+
 def build_image(article, out_path):
-    W, H = 1200, 675
+    W, H = IMG_W, IMG_H
     im = Image.new("RGB", (W, H), (10, 10, 10))
     d = ImageDraw.Draw(im)
-    # soft gold glow top-left + vignette
     for y in range(H):
         t = y / H
-        d.line([(0, y), (W, y)], fill=(int(10 + 8 * (1 - t)), int(10 + 6 * (1 - t)), int(9 + 3 * (1 - t))))
+        d.line([(0, y), (W, y)], fill=(int(12 + 8 * (1 - t)), int(12 + 6 * (1 - t)), int(11 + 3 * (1 - t))))
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    gd.ellipse([-260, -380, 760, 340], fill=(201, 162, 39, 46))
-    gd.ellipse([W - 520, H - 420, W + 240, H + 220], fill=(201, 162, 39, 26))
+    gd.ellipse([W - 620, -420, W + 240, 300], fill=(201, 162, 39, 40))
+    gd.ellipse([-300, H - 380, 520, H + 220], fill=(201, 162, 39, 22))
     im = Image.alpha_composite(im.convert("RGBA"), glow).convert("RGB")
     d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 7], fill=GOLD)
 
-    # frame + gold rule
-    d.rectangle([0, 0, W - 1, H - 1], outline=(255, 255, 255, 20), width=1)
-    d.rectangle([0, 0, W, 7], fill=(201, 162, 39))
+    px0, py0, px1, py1 = 46, 118, 500, 520
+    d.rounded_rectangle([px0, py0, px1, py1], radius=22, fill=CHAR, outline=GOLD, width=2)
+    motif = article.get("visual") or SECTION_MOTIF.get(article.get("section_key", ""), "market")
+    draw_motif = MOTIFS.get(motif, m_market)
+    draw_motif(im, d, px0 + 26, py0 + 24, px1 - 26, py1 - 150)
+    d = ImageDraw.Draw(im)
 
-    # chips (top right, RTL)
+    stat = img_clean(article.get("stat", ""))
+    cap = img_clean(article.get("stat_caption", ""))
+    if stat:
+        inner = (px1 - px0) - 60
+        size = 62
+        while size > 26:
+            f_big = font(FONT_BLACK, size)
+            if d.textlength(stat, font=f_big, direction="rtl", language="ar") <= inner:
+                break
+            size -= 2
+        d.text(((px0 + px1) / 2, py1 - 84), stat, font=f_big, fill=GOLD2, anchor="mm",
+               direction="rtl", language="ar")
+    if cap:
+        f_cap = font(FONT_REG, 21)
+        d.text(((px0 + px1) / 2, py1 - 34), cap, font=f_cap, fill=GRAY, anchor="mm",
+               direction="rtl", language="ar")
+
     f_chip = font(FONT_BLACK, 26)
-    chips = [article["country"], article["section"]]
-    x = W - 60
-    for c in chips:
+    x = W - 46
+    for c in (article["country"], article["section"]):
         tw = d.textlength(c, font=f_chip, direction="rtl", language="ar")
         pad = 22
-        d.rounded_rectangle([x - tw - pad * 2, 52, x, 52 + 52], radius=10,
-                            fill=(20, 20, 20), outline=(201, 162, 39, 140), width=2)
-        d.text((x - pad, 52 + 26), c, font=f_chip, fill=GOLD2, anchor="rm",
-               direction="rtl", language="ar")
+        d.rounded_rectangle([x - tw - pad * 2, 40, x, 92], radius=10, fill=(20, 20, 20),
+                            outline=GOLD, width=2)
+        d.text((x - pad, 66), c, font=f_chip, fill=GOLD2, anchor="rm", direction="rtl", language="ar")
         x -= tw + pad * 2 + 14
 
-    # headline
-    f_title = font(FONT_BLACK, 52)
-    img_title = article["title"].replace(".", "\u066b").replace("%", "\u066a")
-    for _bad, _good in (("\u00ab", ""), ("\u00bb", ""), ("\u2013", "-"), ("\u2014", "-"), ("\u00a0", " "), (":", "\u060c")):
-        img_title = img_title.replace(_bad, _good)
-    lines = wrap_rtl(d, img_title, f_title, W - 120)[:4]
-    y = 190
+    f_title = font(FONT_BLACK, 44)
+    lines = wrap_rtl(d, img_clean(article["title"]), f_title, W - 46 - (px1 + 46))[:5]
+    y = 168
     for ln in lines:
-        d.text((W - 60, y), ln, font=f_title, fill=WHITE, anchor="ra",
-               direction="rtl", language="ar")
-        y += 76
+        d.text((W - 46, y), ln, font=f_title, fill=WHITE, anchor="ra", direction="rtl", language="ar")
+        y += 62
 
-    # scrim + wordmark bottom
-    scrim_h = int(H * 0.20)
-    top = H - scrim_h
+    sc = 130
+    top = H - sc
     ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(ov)
     for yy in range(top, H):
-        a = int(235 * ((yy - top) / scrim_h) ** 1.4)
-        od.line([(0, yy), (W, yy)], fill=(0, 0, 0, a))
-    od.line([(0, top), (W, top)], fill=(201, 162, 39, 110), width=2)
+        od.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(225 * ((yy - top) / sc) ** 1.3)))
+    od.line([(0, top), (W, top)], fill=GOLD, width=2)
     im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     d = ImageDraw.Draw(im)
 
     my = H - 46
-    f1 = font(FONT_BLACK, 34)
-    f2 = font(FONT_REG_ALT, 19)
+    f1 = font(FONT_BLACK, 30)
+    f2 = font(FONT_REG_ALT, 18)
     ww = d.textlength("هلا بالخليج", font=f1, direction="rtl", language="ar")
-    d.text((W - 40, my - 14), "هلا بالخليج", font=f1, fill=WHITE, anchor="rm",
+    d.text((W - 40, my - 12), "هلا بالخليج", font=f1, fill=WHITE, anchor="rm", direction="rtl", language="ar")
+    d.text((W - 40, my + 22), "halabalkhaleej.github.io", font=f2, fill=(205, 205, 205), anchor="rm")
+    draw_mark(d, W - 40 - ww - 50, my - 16, 42)
+    d.text((46, my), "تصميم تعبيري", font=font(FONT_REG, 19), fill=GRAY, anchor="lm",
            direction="rtl", language="ar")
-    d.text((W - 40, my + 26), "halabalkhaleej.github.io", font=f2, fill=(200, 200, 200), anchor="rm")
-    draw_mark(d, W - 40 - ww - 56, my - 20, 46)
-
-    # date bottom-left
-    f3 = font(FONT_REG, 22)
-    d.text((44, my + 2), ar_date(article["published"]), font=f3, fill=(205, 205, 205), anchor="lm", direction="rtl", language="ar")
 
     im.save(out_path, quality=90, optimize=True)
     return out_path
