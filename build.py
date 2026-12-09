@@ -105,7 +105,9 @@ def img_clean(t):
                       ("\u00a0", " "), (":", "\u060c"), (",", "\u060c"), ("+", ""),
                       ("\u00b7", ""), ("?", "\u061f")):
         t = t.replace(bad, good)
-    return t.strip()
+    # The font has no Latin letters either: they render as empty boxes.
+    t = "".join(ch for ch in t if not ("a" <= ch.lower() <= "z"))
+    return " ".join(t.split())
 
 
 def m_market(im, d, x0, y0, x1, y1):
