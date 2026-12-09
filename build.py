@@ -13,6 +13,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "img")
 SITE_URL = "https://halabalkhaleej.github.io"
 
+STATIC_PAGES = ["about.html", "contact.html", "editorial.html", "privacy.html",
+                "terms.html", "corrections.html", "disclaimer.html"]
+
+# Google Analytics 4 + Search Console verification, injected into every generated page.
+GA_TAG = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y61G8ESKR6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y61G8ESKR6');</script>
+<meta name='google-site-verification' content='A2PQcYmTbsro0hBmKK4HEa07rz4zurg2R3YtWi9ZWsA' />
+"""
+
 GOLD = (201, 162, 39, 255)
 GOLD2 = (226, 199, 126, 255)
 WHITE = (242, 242, 242, 255)
@@ -111,7 +121,9 @@ def build_image(article, out_path):
 
     # headline
     f_title = font(FONT_BLACK, 52)
-    img_title = article["title"].replace(".", "\u066b")
+    img_title = article["title"].replace(".", "\u066b").replace("%", "\u066a")
+    for _bad, _good in (("\u00ab", ""), ("\u00bb", ""), ("\u2013", "-"), ("\u2014", "-"), ("\u00a0", " "), (":", "\u060c")):
+        img_title = img_title.replace(_bad, _good)
     lines = wrap_rtl(d, img_title, f_title, W - 120)[:4]
     y = 190
     for ln in lines:
@@ -158,6 +170,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <link rel="icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+{ga_tag}
 {extra_head}
 </head>
 <body>
@@ -191,8 +204,8 @@ def render_article(a, breaking, related):
     for s in a["sources"]:
         badge = '<span class="badge">مصدر رسمي</span>' if s.get("official") else ""
         src_items.append(
-            f'<li>{badge}<a href="{esc(s["url"])}" target="_blank" rel="noopener nofollow">{esc(s["name"])}</a>'
-            f'<span class="srcdate"> — {esc(s["date"])}</span></li>'
+            f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener nofollow">{esc(s["name"])}</a>{badge}'
+            f'<span class="srcdate">نُشر في {esc(s["date"])}</span></li>'
         )
     body = []
     body.append(f'<p class="lead">{esc(a["lead"])}</p>')
@@ -213,6 +226,7 @@ def render_article(a, breaking, related):
         desc=esc(a["dek"]),
         breaking=breaking,
         extra_head=extra,
+        ga_tag=GA_TAG,
     )
     art = f"""<div class="wrap">
 <article class="art">
@@ -259,6 +273,7 @@ def render_home(articles, breaking):
         desc="هلا بالخليج — منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان: أخبار رسمية واقتصاد وسياحة ومجتمع وتقنية، كل خبر بمصدرين وتاريخ نشر.",
         breaking=breaking,
         extra_head="",
+        ga_tag=GA_TAG,
     )
     body = f"""<div class="wrap">
 <div class="intro"><h2>نبض الخليج.. أخبارك أول بأول</h2>
@@ -297,7 +312,7 @@ def main():
         f.write(render_home(articles, breaking))
 
     # sitemap
-    urls = [f"{SITE_URL}/", f"{SITE_URL}/about.html", f"{SITE_URL}/editorial.html"]
+    urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
