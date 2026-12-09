@@ -98,3 +98,4 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;paddin
 .backlink a{color:var(--gold2);font-weight:700}
 @media(max-width:900px){.newsgrid{grid-template-columns:1fr 1fr}.cgrid{grid-template-columns:1fr 1fr}.art{padding:22px 20px}.art h1{font-size:24px}.lead{font-size:16.5px}}
 @media(max-width:620px){.newsgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.art{padding:18px 16px;margin:14px 0}.art h1{font-size:21px;line-height:1.6}.lead{font-size:15.5px}.art p{font-size:15.5px}}
+.srcdate{display:block;margin-top:4px}
