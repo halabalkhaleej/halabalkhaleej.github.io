@@ -545,6 +545,53 @@ def render_article(a, breaking, related):
     return top + art + SHELL_FOOT
 
 
+HOME_DESC = ("هلا بالخليج — منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان: "
+             "أخبار رسمية واقتصاد وسياحة ومجتمع وتقنية، كل خبر بمصدرين وتاريخ نشر.")
+
+
+def home_head():
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": SITE_URL + "/#website",
+            "url": SITE_URL + "/",
+            "name": "هلا بالخليج",
+            "alternateName": "Hala Balkhaleej",
+            "description": HOME_DESC,
+            "inLanguage": "ar",
+            "publisher": {"@id": SITE_URL + "/#organization"},
+        },
+        {
+            "@type": "NewsMediaOrganization",
+            "@id": SITE_URL + "/#organization",
+            "name": "هلا بالخليج",
+            "alternateName": "Hala Balkhaleej",
+            "url": SITE_URL + "/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200},
+            "publishingPrinciples": f"{SITE_URL}/editorial.html",
+            "knowsLanguage": ["ar"],
+        },
+    ]
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                         ensure_ascii=False, separators=(",", ":"))
+    img = f"{SITE_URL}/favicon.png"
+    return (
+        f'<link rel="canonical" href="{SITE_URL}/">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:site_name" content="هلا بالخليج">'
+        f'<meta property="og:locale" content="ar_AR">'
+        f'<meta property="og:url" content="{SITE_URL}/">'
+        f'<meta property="og:title" content="هلا بالخليج — نبض الخليج.. أخبارك أول بأول">'
+        f'<meta property="og:description" content="{esc(HOME_DESC)}">'
+        f'<meta property="og:image" content="{img}">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="هلا بالخليج — نبض الخليج.. أخبارك أول بأول">'
+        f'<meta name="twitter:description" content="{esc(HOME_DESC)}">'
+        f'<meta name="twitter:image" content="{img}">'
+        f'<script type="application/ld+json">{ld_json}</script>'
+    )
+
+
 def render_home(articles, breaking):
     cards = []
     for a in articles:
@@ -568,9 +615,9 @@ def render_home(articles, breaking):
 
     top = SHELL_TOP.format(
         title="هلا بالخليج — نبض الخليج.. أخبارك أول بأول",
-        desc="هلا بالخليج — منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان: أخبار رسمية واقتصاد وسياحة ومجتمع وتقنية، كل خبر بمصدرين وتاريخ نشر.",
+        desc=HOME_DESC,
         breaking=breaking,
-        extra_head="",
+        extra_head=home_head(),
         ga_tag=GA_TAG,
     )
     body = f"""<div class="wrap">
