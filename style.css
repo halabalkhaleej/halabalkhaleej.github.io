@@ -46,3 +46,55 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;paddin
 .page p,.page li{color:#DDD;font-size:16px}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}.brand h1{font-size:23px}nav a{padding:11px 11px;font-size:14px}.page{padding:20px 18px}}
+/* ---- news + article pages ---- */
+.count{color:var(--gold2);font-size:13px;font-weight:700}
+.newsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:6px 0 10px}
+.ncard{display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.45);transition:transform .15s ease,border-color .15s ease}
+.ncard:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.5)}
+.ncard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.nbody{padding:14px 16px 16px}
+.ncard h3{margin:8px 0 6px;font-size:17.5px;line-height:1.55;color:#fff;font-weight:800}
+.ncard p{margin:0 0 10px;color:var(--gray);font-size:13.5px;line-height:1.7}
+.ntime{color:var(--gold2);font-size:12.5px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chip{background:#1B1B1B;border:1px solid rgba(201,162,39,.45);color:var(--gold2);font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:8px}
+.chip.country{background:linear-gradient(180deg,rgba(201,162,39,.18),rgba(201,162,39,.06));color:#F0DEA6}
+.chips.small .chip{font-size:11.5px;padding:3px 9px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 0 10px}
+.cbox{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:16px 18px}
+.cbox h3{margin:0 0 10px;font-size:17px;color:var(--gold2);border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
+.cbox ul{list-style:none;margin:0;padding:0}
+.cbox li{padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:13.5px;line-height:1.6}
+.cbox li:last-child{border-bottom:0}
+.cbox a{color:#EDEDED;font-weight:700}
+.cbox a:hover{color:var(--gold2)}
+.cbox .ct{display:block;color:#8E8E8E;font-size:11.5px;margin-top:3px}
+.art{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:30px 34px;margin:22px 0;max-width:900px}
+.art h1{margin:0 0 12px;font-size:31px;line-height:1.5;font-weight:900}
+.byline{margin:0 0 6px;color:#CFCFCF;font-size:14px}
+.byline b{color:var(--gold2)}
+.meta{margin:0 0 18px;color:#8E8E8E;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px}
+.hero{margin:0 0 20px}
+.hero img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(201,162,39,.3)}
+.hero figcaption{color:#8E8E8E;font-size:12px;margin-top:8px}
+.lead{font-size:18.5px;line-height:1.95;color:#F3F3F3;font-weight:700;border-right:4px solid var(--gold);padding-right:16px;margin:0 0 22px}
+.art h2{color:var(--gold2);font-size:20px;margin:26px 0 10px;font-weight:800}
+.art p{color:#DDD;font-size:16.5px;line-height:1.95;margin:0 0 14px}
+.sources{list-style:none;margin:0 0 16px;padding:0}
+.sources li{background:#101010;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:11px 14px;margin-bottom:9px;font-size:14.5px}
+.sources a{color:#F0DEA6;font-weight:700;text-decoration:underline}
+.sources a:hover{color:#fff}
+.srcdate{color:#8E8E8E;font-size:13px}
+.badge{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.5);color:var(--gold2);font-size:11px;padding:2px 8px;border-radius:6px;margin-left:8px}
+.note{color:#9A9A9A;font-size:13px;background:#101010;border-radius:9px;padding:12px 14px}
+.note a{color:var(--gold2)}
+.relbox{border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:14px}
+.relbox h3{margin:0 0 8px;font-size:16px;color:#fff}
+.relbox ul{margin:0;padding-inline-start:18px}
+.relbox li{margin:6px 0}
+.relbox a{color:#E6E6E6}
+.relbox a:hover{color:var(--gold2)}
+.backlink{margin-top:18px}
+.backlink a{color:var(--gold2);font-weight:700}
+@media(max-width:900px){.newsgrid{grid-template-columns:1fr 1fr}.cgrid{grid-template-columns:1fr 1fr}.art{padding:22px 20px}.art h1{font-size:24px}.lead{font-size:16.5px}}
+@media(max-width:620px){.newsgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.art{padding:18px 16px;margin:14px 0}.art h1{font-size:21px;line-height:1.6}.lead{font-size:15.5px}.art p{font-size:15.5px}}
