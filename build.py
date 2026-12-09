@@ -468,7 +468,57 @@ def render_article(a, breaking, related):
     rel = "".join(
         f'<li><a href="article-{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related
     )
-    extra = f'<meta property="og:title" content="{esc(a["title"])}"><meta property="og:image" content="{SITE_URL}/img/{a["slug"]}.jpg">'
+    page_url = f'{SITE_URL}/article-{a["slug"]}.html'
+    img_url = f'{SITE_URL}/img/{a["slug"]}.jpg'
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
+        "url": page_url,
+        "headline": a["title"],
+        "description": a["dek"],
+        "image": [{"@type": "ImageObject", "url": img_url, "width": 1200, "height": 675}],
+        "datePublished": a["published"],
+        "dateModified": a["updated"],
+        "inLanguage": "ar",
+        "articleSection": a["section"],
+        "isAccessibleForFree": True,
+        "author": [{
+            "@type": "Person",
+            "name": a["persona"],
+            "description": "محرر افتراضي – هلا بالخليج",
+            "url": f"{SITE_URL}/editorial.html",
+        }],
+        "publisher": {
+            "@type": "NewsMediaOrganization",
+            "name": "هلا بالخليج",
+            "url": SITE_URL + "/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200},
+        },
+    }
+    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
+    extra = (
+        f'<link rel="canonical" href="{esc(page_url)}">'
+        f'<meta property="og:type" content="article">'
+        f'<meta property="og:site_name" content="هلا بالخليج">'
+        f'<meta property="og:locale" content="ar_AR">'
+        f'<meta property="og:url" content="{esc(page_url)}">'
+        f'<meta property="og:title" content="{esc(a["title"])}">'
+        f'<meta property="og:description" content="{esc(a["dek"])}">'
+        f'<meta property="og:image" content="{esc(img_url)}">'
+        f'<meta property="og:image:width" content="1200">'
+        f'<meta property="og:image:height" content="675">'
+        f'<meta property="og:image:alt" content="{esc(a["image_alt"])}">'
+        f'<meta property="article:published_time" content="{esc(a["published"])}">'
+        f'<meta property="article:modified_time" content="{esc(a["updated"])}">'
+        f'<meta property="article:section" content="{esc(a["section"])}">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{esc(a["title"])}">'
+        f'<meta name="twitter:description" content="{esc(a["dek"])}">'
+        f'<meta name="twitter:image" content="{esc(img_url)}">'
+        f'<meta name="twitter:image:alt" content="{esc(a["image_alt"])}">'
+        f'<script type="application/ld+json">{ld_json}</script>'
+    )
     top = SHELL_TOP.format(
         title=esc(a["title"]) + " — هلا بالخليج",
         desc=esc(a["dek"]),
