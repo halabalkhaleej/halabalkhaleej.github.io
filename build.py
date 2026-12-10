@@ -1264,7 +1264,6 @@ def main():
     articles.sort(key=lambda a: a["published"], reverse=True)
     os.makedirs(IMG_DIR, exist_ok=True)
     import thumbs as _thumbs
-    _thumbs.build_all()
 
     latest = articles[0]
     breaking = f'<a href="article-{latest["slug"]}.html">{esc(latest["title"])}</a>'
@@ -1382,6 +1381,8 @@ def main():
     with open(os.path.join(HERE, "news-sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(ns))
 
+    # الصور المصغّرة تتولد بعد تركيب صور المقالات، وإلا المقال الجديد يطلع بلا صورة في القوائم
+    _thumbs.build_all()
     normalize_seo()
     print(f"built {len(articles)} articles, news sitemap {len(recent)} urls")
 
