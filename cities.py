@@ -64,10 +64,11 @@ def card(a):
             f'<span class="ntime">{B.ar_date(a["published"])} — {B.ar_time(a["published"])}</span></div></a>')
 
 
-def city_switch(key):
+def city_switch(key, cur=None):
     out = []
     for s, n, k, _, _, _ in BY_COUNTRY[key]:
-        out.append(f'<a class="sw" href="{city_url(s)}">{esc(n)}</a>')
+        cls = "sw on" if s == cur else "sw"
+        out.append(f'<a class="{cls}" href="{city_url(s)}">{esc(n)}</a>')
     return '<div class="switchbar">' + "".join(out) + "</div>"
 
 
@@ -91,7 +92,7 @@ def city_body(slug, articles):
                      for k2, cc2 in CC.items() if k2 != key)
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="{cc["page"]}">أخبار {esc(cc["name"])}</a> ‹ <a href="cities.html">المدن</a> ‹ <span>{esc(name)}</span></p>
 <h1 class="astro-h1">{esc(name)}</h1>
-{city_switch(key)}
+{city_switch(key, slug)}
 <p class="astro-lead">{esc(name)} — {esc(desc)}. هنا آخر أخبار {esc(cc["name"])} وخدمات المدينة من الموقع.</p>
 <div class="sec-title"><h2>خدمات {esc(name)}</h2></div>
 <div class="cgrid">
