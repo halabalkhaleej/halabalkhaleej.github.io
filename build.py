@@ -356,6 +356,7 @@ SECTION_MOTIF = {
     "economy": "market", "markets": "crypto", "tourism": "tourism",
     "infrastructure": "water", "society": "globe", "diplomacy": "diplomacy",
     "industry": "industry", "security": "security",
+    "heritage": "tourism", "transport": "logistics", "health": "statement",
 }
 
 
@@ -507,13 +508,13 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
-<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="index.html#sections">الأقسام</a></li></ul></div></nav>
+<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li></ul></div></nav>
 """
 
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
 <div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
-<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="index.html#sections">الاقتصاد</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
 <div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
@@ -1146,6 +1147,8 @@ def main():
     astro_pages += _corr.build(breaking)
     import cities as _cities
     astro_pages += _cities.build(articles, breaking)
+    import sections as _sections
+    astro_pages += _sections.build(articles, breaking)
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]

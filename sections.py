@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""صفحات الأقسام: الاقتصاد والأعمال، المواصلات والطرق، الصحة والحياة اليومية، المجتمع والتراث."""
+import json, os
+
+import build as B
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+esc = B.esc
+SITE = B.SITE_URL
+
+SECTIONS = [
+    {
+        "key": "economy", "name": "الاقتصاد والأعمال", "file": "section-economy.html",
+        "members": ["economy", "markets", "industry", "energy"],
+        "lead": "الاقتصاد والأعمال في السعودية والإمارات وقطر وعُمان: الاستثمار، الموازنات، الأسواق، الصناعة والطاقة، بأرقام منشورة ومصادر مذكورة في كل خبر.",
+        "official": [
+            ("وزارة المالية — السعودية", "https://www.mof.gov.sa/"),
+            ("الهيئة العامة للإحصاء — السعودية", "https://www.stats.gov.sa/"),
+        ],
+    },
+    {
+        "key": "transport", "name": "المواصلات والطرق", "file": "section-transport.html",
+        "members": ["transport", "infra"],
+        "lead": "مشاريع النقل والطرق والسكك الحديدية والموانئ في دول الخليج، مع ما تعلنه الجهات الرسمية عن المواعيد والمراحل.",
+        "official": [
+            ("وزارة النقل والخدمات اللوجستية — السعودية", "https://www.mot.gov.sa/"),
+            ("وزارة الطاقة والبنية التحتية — الإمارات", "https://www.moei.gov.ae/"),
+            ("هيئة الطرق والمواصلات — دبي", "https://www.rta.ae/"),
+            ("هيئة الأشغال العامة «أشغال» — قطر", "https://www.ashghal.gov.qa/"),
+            ("الهيئة الخليجية للسكك الحديدية", "https://www.gcc-ra.org/"),
+        ],
+    },
+    {
+        "key": "health", "name": "الصحة والحياة اليومية", "file": "section-health.html",
+        "members": ["health"],
+        "lead": "إرشادات وتنبيهات صحية رسمية تخص المقيمين في دول الخليج، منشورة كما وردت عن الجهة التي أصدرتها.",
+        "official": [
+            ("وزارة الصحة — السعودية", "https://www.moh.gov.sa/"),
+            ("وزارة الصحة ووقاية المجتمع — الإمارات", "https://www.mohap.gov.ae/"),
+            ("هيئة الصحة بدبي", "https://www.dha.gov.ae/"),
+            ("وزارة الصحة العامة — قطر", "https://www.moph.gov.qa/"),
+            ("وزارة الصحة — عُمان", "https://www.moh.gov.om/"),
+        ],
+    },
+    {
+        "key": "heritage", "name": "المجتمع والتراث", "file": "section-heritage.html",
+        "members": ["heritage", "society", "tourism"],
+        "lead": "التراث والآثار والمجتمع في دول الخليج: اكتشافات أثرية، مواقع تاريخية، وقضايا مجتمعية موثقة بمصادر رسمية ودراسات منشورة.",
+        "official": [
+            ("وكالة الأنباء السعودية (واس)", "https://www.spa.gov.sa/"),
+        ],
+    },
+]
+
+COUNTRIES = [("sa", "السعودية"), ("ae", "الإمارات"), ("qa", "قطر"), ("om", "عُمان"), ("gcc", "الخليج")]
+
+
+def card(a):
+    return (f'<a class="ncard" data-country="{a["country_key"]}" href="article-{a["slug"]}.html">'
+            f'<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">'
+            f'<div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span>'
+            f'<span class="chip">{esc(a["section"])}</span></div>'
+            f'<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>'
+            f'<span class="ntime">{B.ar_date(a["published"])} — {B.ar_time(a["published"])}</span></div></a>')
+
+
+def rows_for(sec, articles):
+    return [a for a in articles if a.get("section_key") in sec["members"]]
+
+
+def filter_bar(rows):
+    keys = []
+    for k, n in COUNTRIES:
+        if any(a["country_key"] == k for a in rows):
+            keys.append((k, n))
+    out = ['<div class="switchbar" id="secfilter">',
+           f'<a class="sw on" href="#" data-f="all">الكل ({len(rows)})</a>']
+    for k, n in keys:
+        c = sum(1 for a in rows if a["country_key"] == k)
+        out.append(f'<a class="sw" href="#" data-f="{k}">{esc(n)} ({c})</a>')
+    out.append("</div>")
+    return "".join(out)
+
+
+FILTER_JS = """<script>
+(function(){
+  var bar=document.getElementById('secfilter'); if(!bar) return;
+  var cards=document.querySelectorAll('#secgrid .ncard');
+  bar.addEventListener('click',function(e){
+    var t=e.target.closest('.sw'); if(!t) return; e.preventDefault();
+    bar.querySelectorAll('.sw').forEach(function(b){b.classList.remove('on');});
+    t.classList.add('on');
+    var f=t.getAttribute('data-f'), n=0;
+    cards.forEach(function(c){
+      var show=(f==='all'||c.getAttribute('data-country')===f);
+      c.style.display=show?'':'none'; if(show) n++;
+    });
+    var cnt=document.getElementById('seccount'); if(cnt) cnt.textContent=n;
+  });
+})();
+</script>"""
+
+
+def section_body(sec, articles):
+    rows = rows_for(sec, articles)
+    cards = "".join(card(a) for a in rows) or '<p class="astro-line">لا توجد أخبار منشورة في هذا القسم بعد.</p>'
+    offs = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(n)}</a></li>'
+                   for n, u in sec["official"])
+    others = "".join(f'<li><a href="{s["file"]}">{esc(s["name"])}</a></li>'
+                     for s in SECTIONS if s["key"] != sec["key"])
+    return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="sections.html">الأقسام</a> ‹ <span>{esc(sec["name"])}</span></p>
+<h1 class="astro-h1">{esc(sec["name"])}</h1>
+<p class="astro-lead">{esc(sec["lead"])}</p>
+{filter_bar(rows)}
+<div class="sec-title"><h2>آخر ما نُشر</h2><span class="count" id="seccount">{len(rows)} خبرًا</span></div>
+<div class="newsgrid" id="secgrid">{cards}</div>
+<div class="sec-title"><h2>روابط رسمية</h2></div>
+<div class="cgrid"><div class="cbox"><h3>الجهات الرسمية</h3><ul>{offs}</ul></div>
+<div class="cbox"><h3>أقسام أخرى</h3><ul>{others}</ul></div>
+<div class="cbox"><h3>من الموقع</h3><ul><li><a href="cities.html">مدن الخليج</a></li><li><a href="gold-sa.html">أسعار الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="archive.html">أرشيف الأخبار</a></li></ul></div></div>
+{FILTER_JS}'''
+
+
+def index_body(articles):
+    blocks = []
+    for s in SECTIONS:
+        n = len(rows_for(s, articles))
+        blocks.append(f'<div class="cbox"><h3><a href="{s["file"]}">{esc(s["name"])}</a></h3>'
+                      f'<p>{esc(s["lead"])}</p><p class="astro-line">{n} خبرًا منشورًا</p></div>')
+    return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>الأقسام</span></p>
+<h1 class="astro-h1">أقسام الموقع</h1>
+<p class="astro-lead">أقسام تغطي ما يهم القارئ في السعودية والإمارات وقطر وعُمان، وكل قسم يعرض ما نُشر فيه فعلًا، مع روابط الجهات الرسمية في كل ملف.</p>
+<div class="cgrid">{''.join(blocks)}</div>
+<div class="cgrid"><div class="cbox"><h3>ملفات أخرى</h3><ul><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li></ul></div></div>'''
+
+
+def page(name, title, desc, body, breaking):
+    url = f"{SITE}/{name}"
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page",
+          "url": url, "name": title, "description": desc, "inLanguage": "ar",
+          "isPartOf": {"@id": SITE + "/#website"},
+          "publisher": {"@id": SITE + "/#organization"}}
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "الأقسام", "item": SITE + "/sections.html"},
+        {"@type": "ListItem", "position": 3, "name": title.split("|")[0].strip(), "item": url}]}
+    extra = (
+        f'<link rel="canonical" href="{esc(url)}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:site_name" content="هلا بالخليج">'
+        f'<meta property="og:locale" content="ar_AR">'
+        f'<meta property="og:url" content="{esc(url)}">'
+        f'<meta property="og:title" content="{esc(title)}">'
+        f'<meta property="og:description" content="{esc(desc)}">'
+        f'<meta property="og:image" content="{SITE}/favicon.png">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{esc(title)}">'
+        f'<meta name="twitter:description" content="{esc(desc)}">'
+        f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>'
+        f'<script type="application/ld+json">{json.dumps(crumb, ensure_ascii=False, separators=(",", ":"))}</script>'
+    )
+    top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking, extra_head=extra, ga_tag=B.GA_TAG)
+    top += B.ad_slot("leaderboard")
+    with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
+        f.write(top + '<div class="wrap">' + body + "</div>" + B.SHELL_FOOT)
+    return name
+
+
+def build(articles, breaking=""):
+    pages = []
+    for s in SECTIONS:
+        pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"], section_body(s, articles), breaking))
+    pages.append(page("sections.html", "أقسام موقع هلا بالخليج", 
+                      "أقسام الموقع: الاقتصاد والأعمال، المواصلات والطرق، الصحة والحياة اليومية، المجتمع والتراث.",
+                      index_body(articles), breaking))
+    return pages
