@@ -20,6 +20,7 @@
 <span><a href="about.html">من نحن</a> · <a href="editorial.html">سياسة التحرير</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span></div></div>
 <header class="mast"><div class="wrap">
 <div class="brand"><div class="mark"></div><div><h1><a href="index.html">هلا بالخليج</a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
+<div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker"><a href="article-gcc-hormuz-centcom.html">سنتكوم تقول إن 4500 سفينة تجارية عبرت هرمز تحت حماية أميركية</a></span></div></div>
 <nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="index.html#sections">الأقسام</a></li></ul></div></nav>
@@ -59,4 +60,52 @@
 </div>
 <div class="bottom"><span>© 2026 هلا بالخليج — جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
 </div></footer>
+<div id="google_translate_element" class="gtrans"></div>
+<script>
+(function(){
+  function curLang(){
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    if(!m){ return 'ar'; }
+    var parts = decodeURIComponent(m[1]).split('/');
+    return parts[parts.length-1] === 'en' ? 'en' : 'ar';
+  }
+  function isProxy(){ return location.hostname.indexOf('translate.goog') > -1; }
+  function paint(){
+    var box = document.getElementById('langbox');
+    var b = document.getElementById('langbtn');
+    if(isProxy()){ if(box){ box.style.display = 'none'; } return; }
+    var l = curLang();
+    if(b){
+      b.textContent = (l === 'en') ? 'عربي' : 'English';
+      b.setAttribute('aria-label', (l === 'en') ? 'العودة إلى العربية' : 'Translate this page to English');
+    }
+    document.documentElement.setAttribute('lang', l);
+    document.documentElement.setAttribute('dir', (l === 'en') ? 'ltr' : 'rtl');
+  }
+  window.googleTranslateElementInit = function(){
+    try{
+      new google.translate.TranslateElement({pageLanguage:'ar', includedLanguages:'en', autoDisplay:false}, 'google_translate_element');
+      window.__halaGT = true;
+    }catch(e){}
+    paint();
+  };
+  window.halaToggleLang = function(){
+    if(curLang() === 'en'){
+      document.cookie = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    }else{
+      document.cookie = 'googtrans=/ar/en;path=/';
+    }
+    location.reload();
+  };
+  if(document.readyState !== 'loading'){ paint(); } else { document.addEventListener('DOMContentLoaded', paint); }
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      if(!isProxy() && curLang() === 'en' && !window.__halaGT){
+        location.replace('https://' + location.hostname.replace(/\./g,'-') + '.translate.goog' + location.pathname + '?_x_tr_sl=ar&_x_tr_tl=en&_x_tr_hl=en');
+      }
+    }, 3500);
+  });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
 </body></html>

@@ -99,3 +99,15 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;paddin
 @media(max-width:900px){.newsgrid{grid-template-columns:1fr 1fr}.cgrid{grid-template-columns:1fr 1fr}.art{padding:22px 20px}.art h1{font-size:24px}.lead{font-size:16.5px}}
 @media(max-width:620px){.newsgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.art{padding:18px 16px;margin:14px 0}.art h1{font-size:21px;line-height:1.6}.lead{font-size:15.5px}.art p{font-size:15.5px}}
 .srcdate{display:block;margin-top:4px}
+
+/* ---- language switch (Google Translate) ---- */
+.langbox{display:flex;align-items:center}
+.langbtn{font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;line-height:1;color:#E2C77E;background:linear-gradient(180deg,rgba(201,162,39,.16),rgba(201,162,39,.05));border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+.langbtn:hover{background:rgba(201,162,39,.22);color:#F5E4B4}
+.gtrans{display:none}
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none !important}
+body{top:0 !important}
+html{margin-top:0 !important}
+.goog-text-highlight{background:transparent !important;box-shadow:none !important}
+.goog-te-spinner-pos{display:none !important}
+@media(max-width:620px){.langbtn{padding:8px 13px;font-size:12px}}
