@@ -1174,16 +1174,29 @@ def main():
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
     urls += [f"{SITE_URL}/{p}" for p in astro_pages]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    seen = set()
+    uniq = []
     for u in urls:
+        if u in seen:
+            continue
+        seen.add(u)
+        uniq.append(u)
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in uniq:
         sm.append(f"<url><loc>{u}</loc></url>")
     sm.append("</urlset>")
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm))
 
-    # sitemap-index.xml: نفس المحتوى على مسار جديد (لتجاوز فشل مخزّن عند جوجل)
+    # sitemap-index.xml: فهرس حقيقي بيشاور على خرائط الموقع الفعلية
+    today = datetime.now().strftime("%Y-%m-%d")
+    idx = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for sm_url in (f"{SITE_URL}/sitemap.xml", f"{SITE_URL}/news-sitemap.xml"):
+        idx.append(f"<sitemap><loc>{sm_url}</loc><lastmod>{today}</lastmod></sitemap>")
+    idx.append("</sitemapindex>")
     with open(os.path.join(HERE, "sitemap-index.xml"), "w", encoding="utf-8") as f:
-        f.write("\n".join(sm))
+        f.write("\n".join(idx))
 
     # news-sitemap.xml: أخبار آخر 48 ساعة فقط، بصيغة خرائط أخبار جوجل
     def xesc(s):
