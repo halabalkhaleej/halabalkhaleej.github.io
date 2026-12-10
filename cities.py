@@ -84,6 +84,21 @@ def city_body(slug, articles):
     c = next(x for x in CITIES if x[0] == slug)
     _, name, key, desc, lat, lon = c
     cc = CC[key]
+    def _blob(a):
+        parts = [a.get("title", ""), a.get("dek", "")]
+        body = a.get("body")
+        if isinstance(body, list):
+            parts += [str(x) for x in body]
+        elif body:
+            parts.append(str(body))
+        return " ".join(parts)
+
+    local = [a for a in articles if a["country_key"] == key and name in _blob(a)][:3]
+    if local:
+        city_news_block = ('<div class="sec-title"><h2>أخبار تخص ' + esc(name) + '</h2></div>'
+                           '<div class="newsgrid">' + "".join(card(a) for a in local) + '</div>')
+    else:
+        city_news_block = ''
     rows = [a for a in articles if a["country_key"] == key][:4]
     news = "".join(card(a) for a in rows) or '<p class="astro-line">لا توجد أخبار منشورة عن هذه الدولة بعد.</p>'
     others = "".join(f'<li><a href="{city_url(s)}">{esc(n)}</a></li>'
@@ -91,7 +106,7 @@ def city_body(slug, articles):
     otherc = "".join(f'<li><a href="{cc2["page"]}">أخبار {esc(cc2["name"])}</a></li>'
                      for k2, cc2 in CC.items() if k2 != key)
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="{cc["page"]}">أخبار {esc(cc["name"])}</a> ‹ <a href="cities.html">المدن</a> ‹ <span>{esc(name)}</span></p>
-<h1 class="astro-h1">{esc(name)}</h1>
+<h1 class="astro-h1">أخبار {esc(name)} اليوم</h1>
 {city_switch(key, slug)}
 <p class="astro-lead">{esc(name)} — {esc(desc)}. هنا آخر أخبار {esc(cc["name"])} وخدمات المدينة من الموقع.</p>
 <div class="sec-title"><h2>خدمات {esc(name)}</h2></div>
@@ -100,6 +115,7 @@ def city_body(slug, articles):
 <div class="cbox"><h3>المناسبات والعطلات</h3><p>العطلات الرسمية والمناسبات القادمة في {esc(cc["name"])}، مؤكدة ومتوقعة.</p><ul><li><a href="holidays-{key}.html">المناسبات والعطلات في {esc(cc["name"])}</a></li></ul></div>
 <div class="cbox"><h3>تغطية الدولة</h3><p>كل ما نُشر عن {esc(cc["name"])} في صفحة واحدة.</p><ul><li><a href="{cc["page"]}">أخبار {esc(cc["name"])}</a></li></ul></div>
 </div>
+{city_news_block}
 <div class="sec-title"><h2>آخر أخبار {esc(cc["name"])}</h2></div>
 <div class="newsgrid">{news}</div>
 <div class="sec-title"><h2>روابط</h2></div>
@@ -166,10 +182,10 @@ def build(articles, breaking=""):
     pages = []
     for s, n, k, d_, _, _ in CITIES:
         cc = CC[k]
-        pages.append(page(city_url(s), f"{n} — أخبار وخدمات {n} | هلا بالخليج",
-                          f"آخر أخبار {cc['name']} وخدمات مدينة {n}: أسعار الذهب والعملات، "
-                          f"المناسبات والعطلات، وروابط مدن {cc['name']}.",
-                          city_body(s, articles), breaking))
+        city_desc = (f"آخر أخبار {cc['name']} وخدمات مدينة {n}: {d_}، "
+                     f"مع أسعار الذهب بال{cc['cur']} والمناسبات والعطلات القادمة.")
+        pages.append(page(city_url(s), f"أخبار {n} اليوم — الذهب والمناسبات | هلا بالخليج",
+                          city_desc, city_body(s, articles), breaking))
     pages.append(page("cities.html", "مدن الخليج — السعودية والإمارات وقطر وعُمان | هلا بالخليج",
                       "صفحات المدن الرئيسية في السعودية والإمارات وقطر وعُمان مع أخبار كل دولة "
                       "وخدماتها من أسعار الذهب والعملات والعطلات.",
