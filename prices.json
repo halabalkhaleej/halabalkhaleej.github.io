@@ -16,16 +16,16 @@
    "TRY": 51.094721
   },
   "updated": "Thu, 10 Dec 2026 00:02:32 +0000",
-  "fetched_at": "2026-12-10T11:10:06.225730+00:00",
+  "fetched_at": "2026-12-10T15:09:32.574805+00:00",
   "source": "ExchangeRate-API (open.er-api.com)",
   "source_url": "https://www.exchangerate-api.com"
  },
  "gold": {
-  "usd_oz": 3801.2,
-  "symbol": "GC=F",
-  "quote_time": "2026-12-10T11:00:02+00:00",
-  "fetched_at": "2026-12-10T11:10:05.811395+00:00",
-  "source": "Yahoo Finance — COMEX gold futures (GC=F)",
-  "source_url": "https://finance.yahoo.com/quote/GC=F"
+  "usd_oz": 3751.52002,
+  "symbol": "XAU/USD",
+  "quote_time": "2026-12-10T15:09:18Z",
+  "fetched_at": "2026-12-10T15:09:32.064658+00:00",
+  "source": "Gold-API — سعر الأونصة الفوري XAU/USD",
+  "source_url": "https://gold-api.com"
  }
 }
