@@ -989,6 +989,13 @@ def country_head(key, rows):
             },
         },
     ]
+    try:
+        import faq as _faq
+        _pairs = _faq.country(key, c["name"], rows)[1]
+        if _pairs:
+            graph.append(_faq.ld(url, _pairs))
+    except Exception as exc:
+        print("faq(country schema) skipped:", key, exc)
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph},
                          ensure_ascii=False, separators=(",", ":"))
     img = f"{SITE_URL}/favicon.png"
@@ -1127,6 +1134,12 @@ def render_country(articles, key, breaking):
         ga_tag=GA_TAG,
     )
     top += ad_slot("leaderboard")
+    try:
+        import faq as _faq
+        faq_html = _faq.country(key, c["name"], rows)[0]
+    except Exception as exc:
+        print("faq(country html) skipped:", key, exc)
+        faq_html = ""
     body = f"""<div class="wrap">
 <div class="intro"><h1>أخبار {esc(c["name"])} اليوم</h1>
 <p>{esc(c["stand"])}</p>{country_topics}</div>
@@ -1134,6 +1147,7 @@ def render_country(articles, key, breaking):
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
 <div class="cgrid"><div class="cbox"><h3>تغطية الدول الأربع</h3><ul>{others}</ul></div></div>
+{faq_html}
 {cities_line(c_key)}
 {ad_slot("footer")}
 </div>

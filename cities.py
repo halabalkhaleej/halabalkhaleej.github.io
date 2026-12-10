@@ -5,6 +5,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import build as B
+import faq as _faq
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 esc = B.esc
@@ -80,7 +81,7 @@ def country_switch(cur):
     return '<div class="switchbar">' + "".join(out) + "</div>"
 
 
-def city_body(slug, articles):
+def city_body(slug, articles, faq_html=""):
     c = next(x for x in CITIES if x[0] == slug)
     _, name, key, desc, lat, lon = c
     cc = CC[key]
@@ -125,6 +126,7 @@ def city_body(slug, articles):
 <div class="cbox"><h3>دول أخرى</h3><ul>{otherc}</ul></div>
 <div class="cbox"><h3>من الموقع</h3><ul><li><a href="cities.html">كل المدن</a></li><li><a href="index.html">الصفحة الرئيسية</a></li><li><a href="now.html">ماذا يحدث الآن</a></li></ul></div>
 </div>
+{faq_html}
 <p class="astro-line">الموقع الجغرافي التقريبي لمركز المدينة: {lat:.2f} شمالًا، {lon:.2f} شرقًا. تُستخدم الإحداثيات لوسم المدينة على خريطة الخليج.</p>'''
 
 
@@ -171,6 +173,11 @@ def page(name, title, desc, body, breaking, ld_type="WebPage", extra_ld=None):
         f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>'
         f'<script type="application/ld+json">{json.dumps(crumb, ensure_ascii=False, separators=(",", ":"))}</script>'
     )
+    for node in (extra_ld or []):
+        extra += ('<script type="application/ld+json">'
+                  + json.dumps({"@context": "https://schema.org", **node},
+                               ensure_ascii=False, separators=(",", ":"))
+                  + "</script>")
     top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
                              extra_head=extra, ga_tag=B.GA_TAG)
     top += B.ad_slot("leaderboard")
@@ -185,8 +192,11 @@ def build(articles, breaking=""):
         cc = CC[k]
         city_desc = (f"آخر أخبار {cc['name']} وخدمات مدينة {n}: {d_}، "
                      f"مع أسعار الذهب بال{cc['cur']} والمناسبات والعطلات القادمة.")
+        faq_html, faq_pairs = _faq.city(s, articles)
+        ld_nodes = [_faq.ld(f"{SITE}/{city_url(s)}", faq_pairs)] if faq_pairs else []
         pages.append(page(city_url(s), f"أخبار {n} اليوم — الذهب والمناسبات | هلا بالخليج",
-                          city_desc, city_body(s, articles), breaking))
+                          city_desc, city_body(s, articles, faq_html), breaking,
+                          extra_ld=ld_nodes))
     pages.append(page("cities.html", "مدن الخليج — السعودية والإمارات وقطر وعُمان | هلا بالخليج",
                       "صفحات المدن الرئيسية في السعودية والإمارات وقطر وعُمان مع أخبار كل دولة "
                       "وخدماتها من أسعار الذهب والعملات والعطلات.",
