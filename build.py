@@ -513,7 +513,7 @@ SHELL_TOP = """<!DOCTYPE html>
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
 <div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
-<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#sections">الاقتصاد</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="index.html#sections">الاقتصاد</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
 <div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
@@ -1078,6 +1078,9 @@ def render_country(articles, key, breaking):
         " · ".join(f'<a href="{topic_url(k)}">{esc(TOPICS[k]["label"])}</a>' for k in tk) +
         "</p>"
     ) if tk else ""
+    country_topics += (f'<p class="topics"><b>خدمات:</b> '
+                       f'<a href="gold-{key}.html">أسعار الذهب والعملات</a> · '
+                       f'<a href="holidays-{key}.html">المناسبات والعطلات والرواتب</a></p>')
 
     top = SHELL_TOP.format(
         title=c["title"],
@@ -1131,7 +1134,11 @@ def main():
             f.write(render_topic(articles, k, breaking))
 
     import astro as _astro
+    import markets as _markets
+    import holidays as _holidays
     astro_pages = _astro.build(articles, breaking)
+    astro_pages += _markets.build(breaking)
+    astro_pages += _holidays.build(breaking)
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
