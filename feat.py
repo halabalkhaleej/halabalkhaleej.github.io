@@ -170,6 +170,12 @@ def compare_body():
     with open(os.path.join(HERE, "prices.json"), encoding="utf-8") as f:
         p = json.load(f)
     gold_d = p.get("gold") or {}
+    import markets as _mk
+    _basis_desc, _basis_src, _ = _mk.quote_basis(gold_d)
+    _stamp = _mk.stamp
+    _stale_note = (f'<div class="astro-note"><b>تنبيه:</b> آخر تسعيرة متاحة لدينا من '
+                   f'{esc(_mk.stamp(gold_d.get("quote_time") or gold_d.get("fetched_at")))}، ولم نتمكن من جلب تسعيرة أحدث. '
+                   f'الأرقام المعروضة هي آخر سعر معروف وليست سعر اليوم.</div>') if _mk.is_stale(gold_d) else ""
     oz = gold_d.get("usd_oz")
     fx = (p.get("fx") or {}).get("rates") or {}
     ts = gold_d.get("quote_time") or gold_d.get("fetched_at") or ""
@@ -208,7 +214,9 @@ def compare_body():
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="gold-sa.html">الذهب والعملات</a> ‹ <span>مقارنة الدول الأربع</span></p>
 <h1 class="astro-h1">مقارنة أسعار الذهب والعملات بين الدول الأربع</h1>
 <p class="astro-lead">سعر جرام الذهب بالعملة المحلية في السعودية والإمارات وقطر وعُمان، محسوبًا من سعر أونصة عالمي واحد وسعر صرف كل عملة. الأرقام إرشادية ولا تشمل المصنعية ولا الضريبة.</p>
-<p class="astro-line">سعر الأونصة المستخدم: {oz:,.2f} دولار — وقت الرصد: {esc(str(ts)[:16].replace("T", " "))} بتوقيت القاهرة.</p>
+<p class="astro-line">سعر الأونصة المستخدم: {oz:,.2f} دولار — وقت التسعيرة: {esc(_stamp(ts))}</p>
+<p class="astro-line">أساس السعر: {esc(_basis_desc)} · المصدر: {esc(_basis_src)}</p>
+{_stale_note}
 <div class="sec-title"><h2>سعر الجرام بالعملة المحلية</h2></div>
 <div class="tablewrap"><table class="atable"><thead><tr><th>الدولة</th><th>العملة</th><th>عيار 24</th><th>عيار 22</th><th>عيار 21</th><th>عيار 18</th><th>عيار 14</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 {lowest}
@@ -250,7 +258,14 @@ def daily_body(articles):
     today = now.date()
     with open(os.path.join(HERE, "prices.json"), encoding="utf-8") as f:
         p = json.load(f)
-    oz = (p.get("gold") or {}).get("usd_oz")
+    _gd = p.get("gold") or {}
+    oz = _gd.get("usd_oz")
+    import markets as _mk2
+    _b2, _src2, _ = _mk2.quote_basis(_gd)
+    _basis2 = _b2
+    _stamp2 = _mk2.stamp(_gd.get("quote_time") or _gd.get("fetched_at"))
+    _stale2 = (f'<div class="astro-note"><b>تنبيه:</b> آخر تسعيرة متاحة لدينا من {esc(_stamp2)}، '
+               f'ولم نتمكن من جلب تسعيرة أحدث. الأرقام المعروضة هي آخر سعر معروف وليست سعر اليوم.</div>') if _mk2.is_stale(_gd) else ""
     rates = (p.get("fx") or {}).get("rates") or {}
     gold_cells = ""
     if oz:
@@ -286,7 +301,8 @@ def daily_body(articles):
 <p class="astro-line">{AR_D[now.weekday()]} {today.day} {AR_M[today.month - 1]} {today.year} — آخر بناء {now.strftime("%H:%M")} بتوقيت القاهرة.</p>
 <div class="sec-title"><h2>الذهب اليوم</h2></div>
 <div class="tablewrap"><table class="atable"><thead><tr><th>الدولة</th><th>جرام 24</th><th>جرام 21</th><th>العملة</th></tr></thead><tbody>{gold_cells or '<tr><td colspan="4">تعذّر حساب الأسعار الآن.</td></tr>'}</tbody></table></div>
-<p class="astro-line">سعر الأونصة العالمي المستخدم: {oz:,.2f} دولار. <a href="gold-compare.html">مقارنة الدول الأربع كاملة</a>.</p>
+<p class="astro-line">سعر الأونصة العالمي المستخدم: {oz:,.2f} دولار — وقت التسعيرة: {esc(_stamp2)} · أساس السعر: {esc(_basis2)} · المصدر: {esc(_src2)}. <a href="gold-compare.html">مقارنة الدول الأربع كاملة</a>.</p>
+{_stale2}
 <div class="cgrid">
 <div class="cbox"><h3>أقرب المناسبات</h3><ul>{''.join(occ) or '<li>لا مناسبات مسجلة قادمة.</li>'}</ul><p class="astro-line"><a href="holidays-sa.html">جدول العطلات الكامل</a></p></div>
 <div class="cbox"><h3>آخر الأخبار</h3><ul>{news}</ul></div>

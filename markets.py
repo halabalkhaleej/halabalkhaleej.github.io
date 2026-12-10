@@ -41,6 +41,32 @@ FX_SHOW = [("USD", "دولار أميركي", 1), ("EUR", "يورو", 1), ("GBP"
            ("BHD", "دينار بحريني", 1), ("JOD", "دينار أردني", 1), ("TRY", "ليرة تركية", 1)]
 
 
+def quote_basis(gold):
+    """(وصف أساس السعر, اسم المصدر, هل هو تقدير من العقود الآجلة)"""
+    src = gold.get("source") or ""
+    sym = (gold.get("symbol") or "").upper()
+    if "GC=F" in src or "GC=F" in sym or "Yahoo" in src:
+        return ("تقدير مشتق من عقود الذهب الآجلة في بورصة كومكس، وليس سعرًا فوريًا",
+                "Yahoo Finance — عقود كومكس الآجلة GC=F", True)
+    if "Gold-API" in src or "XAU" in sym:
+        return ("سعر فوري (spot) للأونصة بالدولار", "Gold-API — XAU/USD", False)
+    return ("سعر أونصة بالدولار كما ورد من المصدر", src or "غير محدد", False)
+
+
+def quote_age_hours(gold):
+    q = gold.get("quote_time") or ""
+    try:
+        dt = datetime.fromisoformat(q.replace("Z", "+00:00"))
+    except Exception:
+        return None
+    return (datetime.now(TZ) - dt).total_seconds() / 3600.0
+
+
+def is_stale(gold, hours=8):
+    a = quote_age_hours(gold)
+    return a is not None and a > hours
+
+
 def load():
     p = os.path.join(HERE, "prices.json")
     if not os.path.exists(p):
@@ -91,16 +117,26 @@ def body(cc, data):
 
     if gold.get("usd_oz") and rate:
         g = grams(gold["usd_oz"], rate)
+        basis_desc, basis_src, _is_fut = quote_basis(gold)
+        if is_stale(gold):
+            stale_note = (f'<div class="astro-note"><b>تنبيه:</b> آخر تسعيرة متاحة لدينا من '
+                          f'{esc(stamp(gold.get("quote_time") or gold.get("fetched_at")))}، ولم نتمكن من جلب تسعيرة أحدث. '
+                          f'الأرقام المعروضة هي آخر سعر معروف وليست سعر اليوم.</div>')
+        else:
+            stale_note = ""
         rows = "".join(
             f'<tr><td>عيار {k}</td><td>{fmt(g[k], c["dec"])} {esc(c["cur_ar"])}</td></tr>' for k in KARATS)
         parts.append(f'''<div class="hz">
-<div class="hz-head"><h2>سعر جرام الذهب</h2><span class="hz-energy">آخر تحديث: {esc(stamp(gold.get("quote_time") or gold.get("fetched_at")))}</span></div>
+<div class="hz-head"><h2>سعر جرام الذهب</h2><span class="hz-energy">وقت التسعيرة: {esc(stamp(gold.get("quote_time") or gold.get("fetched_at")))}</span></div>
 <div class="tablewrap"><table class="atable"><thead><tr><th>العيار</th><th>سعر الجرام</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="astro-line">سعر الأونصة العالمي: <b>{fmt(gold["usd_oz"], 2)} دولار</b> ({esc(gold.get("symbol", "XAU/USD"))}) · ما يعادله: <b>{fmt(gold["usd_oz"] * rate, c["dec"])} {esc(c["cur_ar"])}</b></p>
+<p class="astro-line">أساس السعر: {esc(basis_desc)} · المصدر: {esc(basis_src)}</p>
+{stale_note}
 </div>''')
         parts.append('''<div class="astro-note"><b>عن الأسعار:</b> الأسعار إرشادية ومحسوبة من سعر الأونصة العالمي وسعر الصرف المعلن، وليست سعر السوق المحلي.
 سعر المحلات يزيد عليها المصنعية والضريبة وهامش التاجر، وقد تختلف من محل لآخر ومن مدينة لأخرى.
-لا تتوفر لدينا أسعار شراء وبيع منفصلة من المصدر، ولذلك لا نعرضها.</div>''')
+لا تتوفر لدينا أسعار شراء وبيع منفصلة من المصدر، ولذلك لا نعرضها.
+وقت التسعيرة المذكور أعلاه هو وقت آخر تحديث للسعر من المصدر نفسه، وليس وقت بناء الصفحة.</div>''')
     else:
         parts.append('''<div class="astro-note"><b>تعذر تحديث أسعار الذهب الآن.</b> لم نتمكن من الوصول إلى مصدر السعر في آخر محاولة،
 ولذلك لا نعرض رقمًا قديمًا كأنه سعر حالي. ستُحدَّث الصفحة تلقائيًا في المحاولة القادمة.</div>''')
