@@ -221,7 +221,7 @@ def build(articles, breaking=""):
     pages = []
     for s in SECTIONS:
         pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"], section_body(s, articles), breaking))
-    pages.append(page("sections.html", "أقسام موقع هلا بالخليج", 
-                      "أقسام الموقع: الاقتصاد والأعمال، المواصلات والطرق، الصحة والحياة اليومية، المجتمع والتراث.",
+    pages.append(page("sections.html", "أقسام موقع هلا بالخليج — الأخبار والخدمات", 
+                      "أقسام موقع هلا بالخليج: الاقتصاد والأعمال، المواصلات والطرق، الصحة والحياة اليومية، المجتمع والتراث، البيئة، التعليم، المستهلك، والتاريخ.",
                       index_body(articles), breaking))
     return pages

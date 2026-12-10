@@ -505,7 +505,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="top"><div class="wrap"><span class="tag">نبض الخليج.. أخبارك أول بأول</span>
 <span><a href="about.html">من نحن</a> · <a href="editorial.html">سياسة التحرير</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span></div></div>
 <header class="mast"><div class="wrap">
-<div class="brand"><div class="mark"></div><div><h1><a href="index.html"><span class="notranslate" translate="no">هلا بالخليج</span></a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
+<div class="brand"><div class="mark"></div><div><div class="brandname"><a href="index.html"><span class="notranslate" translate="no">هلا بالخليج</span></a></div><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
 <div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
@@ -592,6 +592,32 @@ def nt(text):
     return _NT_RE.sub(lambda m: f'<span class="notranslate" translate="no">{m.group(1)}</span>', text)
 
 
+def seo_title(text, brand=" — هلا بالخليج", limit=65):
+    """يقص عنوان وسم title عند حد الكلمات بدون تغيير عنوان الصفحة الظاهر."""
+    t = text.strip()
+    full = t + brand
+    if len(full) <= limit:
+        return full
+    room = limit - len(brand) - 1
+    if room < 20:
+        room = limit
+        brand = ""
+    cut = t[:room]
+    if " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    cut = cut.rstrip("،,.،؛:- ")
+    return cut + "…" + brand
+
+def seo_desc(text, limit=158):
+    """يقص وصف الميتا عند حد الكلمات بدون تغيير الوصف الظاهر في الصفحة."""
+    t = " ".join(str(text).split())
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    if " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    return cut.rstrip("،,.؛:- ") + "…"
+
 def render_article(a, breaking, related):
     fav_btn = ('<p class="favwrap"><button id="favbtn" class="favbtn" data-u="article-' + a["slug"] +
                '.html" data-t="' + esc(a["title"]) + '">☆ أضف إلى المفضلة</button></p>')
@@ -652,7 +678,7 @@ def render_article(a, breaking, related):
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
         "url": page_url,
         "headline": a["title"],
-        "description": a["dek"],
+        "description": seo_desc(a["dek"]),
         "image": [image_obj],
         "datePublished": a["published"],
         "dateModified": a["updated"],
@@ -685,7 +711,7 @@ def render_article(a, breaking, related):
         f'<meta property="og:locale" content="ar_AR">'
         f'<meta property="og:url" content="{esc(page_url)}">'
         f'<meta property="og:title" content="{esc(a["title"])}">'
-        f'<meta property="og:description" content="{esc(a["dek"])}">'
+        f'<meta property="og:description" content="{esc(seo_desc(a["dek"]))}">'
         f'<meta property="og:image" content="{esc(img_url)}">'
         f'<meta property="og:image:width" content="1200">'
         f'<meta property="og:image:height" content="675">'
@@ -695,14 +721,14 @@ def render_article(a, breaking, related):
         f'<meta property="article:section" content="{esc(a["section"])}">'
         f'<meta name="twitter:card" content="summary_large_image">'
         f'<meta name="twitter:title" content="{esc(a["title"])}">'
-        f'<meta name="twitter:description" content="{esc(a["dek"])}">'
+        f'<meta name="twitter:description" content="{esc(seo_desc(a["dek"]))}">'
         f'<meta name="twitter:image" content="{esc(img_url)}">'
         f'<meta name="twitter:image:alt" content="{esc(a["image_alt"])}">'
         f'<script type="application/ld+json">{ld_json}</script>'
     )
     top = SHELL_TOP.format(
-        title=esc(a["title"]) + " — هلا بالخليج",
-        desc=esc(a["dek"]),
+        title=esc(seo_title(a["title"])),
+        desc=esc(seo_desc(a["dek"])),
         breaking=breaking,
         extra_head=extra,
         ga_tag=GA_TAG,
@@ -768,7 +794,7 @@ def home_head():
             "publisher": {"@id": SITE_URL + "/#organization"},
         },
         {
-            "@type": "NewsMediaOrganization",
+            "@type": ["NewsMediaOrganization", "Organization"],
             "@id": SITE_URL + "/#organization",
             "name": "هلا بالخليج",
             "alternateName": "Hala Balkhaleej",
@@ -828,7 +854,7 @@ def render_home(articles, breaking):
     )
     top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
-<div class="intro"><h2>نبض الخليج.. أخبارك أول بأول</h2>
+<div class="intro"><h1>هلا بالخليج — أخبار السعودية والإمارات وقطر وعُمان اليوم</h1>
 <p>تغطية مستمرة للسعودية والإمارات وقطر وسلطنة عُمان: الأخبار الرسمية والقرارات، الاقتصاد والاستثمار، البنية التحتية والخدمات، السياحة والمجتمع، التقنية. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.</p></div>
 <a class="homestrip" href="horoscope-{__import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("Africa/Cairo")).date().isoformat()}.html"><b>حظك اليوم</b> — توقعات الأبراج الاثني عشر لهذا اليوم في الحب والعمل والمال. اضغط للقراءة</a>
 <div class="sec-title" id="news"><h2>آخر الأخبار</h2><span class="count">{len(articles)} خبرًا</span></div>
@@ -1009,7 +1035,7 @@ def topic_head(slug, rows):
     ]
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph},
                          ensure_ascii=False, separators=(",", ":"))
-    title = esc(t["label"]) + " — آخر الأخبار والملف الكامل | هلا بالخليج"
+    title = esc(seo_title(f'{t["label"]} — آخر الأخبار والملفات'))
     img = f'{SITE_URL}/img/{rows[0]["slug"]}.jpg' if rows else f"{SITE_URL}/favicon.png"
     return (
         f'<link rel="canonical" href="{esc(url)}">'
@@ -1018,11 +1044,11 @@ def topic_head(slug, rows):
         f'<meta property="og:locale" content="ar_AR">'
         f'<meta property="og:url" content="{esc(url)}">'
         f'<meta property="og:title" content="{esc(title)}">'
-        f'<meta property="og:description" content="{esc(t["desc"])}">'
+        f'<meta property="og:description" content="{esc(seo_desc(t["desc"]))}">'
         f'<meta property="og:image" content="{img}">'
         f'<meta name="twitter:card" content="summary_large_image">'
         f'<meta name="twitter:title" content="{esc(title)}">'
-        f'<meta name="twitter:description" content="{esc(t["desc"])}">'
+        f'<meta name="twitter:description" content="{esc(seo_desc(t["desc"]))}">'
         f'<meta name="twitter:image" content="{img}">'
         f'<script type="application/ld+json">{ld_json}</script>'
     )
@@ -1045,15 +1071,15 @@ def render_topic(articles, slug, breaking):
     )
 
     top = SHELL_TOP.format(
-        title=f'{esc(t["label"])} — هلا بالخليج',
-        desc=esc(t["desc"]),
+        title=esc(seo_title(f'{t["label"]} — آخر الأخبار والملفات', limit=65)),
+        desc=esc(seo_desc(t["desc"])),
         breaking=breaking,
         extra_head=topic_head(slug, rows),
         ga_tag=GA_TAG,
     )
     top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
-<div class="intro"><h2>{esc(t["label"])}</h2>
+<div class="intro"><h1>{esc(t["label"])} — آخر الأخبار والملفات</h1>
 <p>{esc(t["desc"])}</p></div>
 <div class="sec-title" id="news"><h2>كل أخبار الملف</h2><span class="count">{len(rows)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
@@ -1100,7 +1126,7 @@ def render_country(articles, key, breaking):
     )
     top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
-<div class="intro"><h2>أخبار {esc(c["name"])} اليوم</h2>
+<div class="intro"><h1>أخبار {esc(c["name"])} اليوم</h1>
 <p>{esc(c["stand"])}</p>{country_topics}</div>
 <div class="sec-title" id="news"><h2>آخر أخبار {esc(c["name"])}</h2><span class="count">{len(rows)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
@@ -1110,6 +1136,108 @@ def render_country(articles, key, breaking):
 </div>
 """
     return top + body + SHELL_FOOT
+
+
+def normalize_seo():
+    """تمريرة أخيرة على كل صفحات HTML: تضبط وسم العنوان والوصف والميتاداتا
+    المشتركة وJSON-LD بدون أي تغيير في الشكل أو المحتوى الظاهر."""
+    import glob
+    import re as _re
+
+    brand_h1 = ('<h1><a href="index.html">هلا بالخليج</a></h1>')
+    brand_div = ('<div class="brandname"><a href="index.html">هلا بالخليج</a></div>')
+
+    def _trim(text, limit):
+        t = " ".join(str(text).split())
+        if len(t) <= limit:
+            return t
+        cut = t[:limit]
+        if " " in cut:
+            cut = cut[:cut.rfind(" ")]
+        return cut.rstrip("،,.؛:- ") + "…"
+
+    fixed = 0
+    for path in sorted(glob.glob(os.path.join(HERE, "*.html"))):
+        html = open(path, encoding="utf-8").read()
+        orig = html
+
+        # 1) اسم الموقع في الهيدر: مش H1 (H1 واحد لكل صفحة)
+        if brand_h1 in html:
+            html = html.replace(brand_h1, brand_div)
+
+        # 2) وسم العنوان: قص عند 65 حرفًا
+        m = _re.search(r"<title>(.*?)</title>", html, _re.S)
+        if m:
+            cur = m.group(1).strip()
+            new = cur
+            if len(cur) > 65:
+                if " — هلا بالخليج" in cur:
+                    body, _, _b = cur.rpartition(" — هلا بالخليج")
+                    new = _trim(body, 65 - len(" — هلا بالخليج")) + " — هلا بالخليج"
+                else:
+                    new = _trim(cur, 65)
+            if new != cur:
+                html = html[:m.start(1)] + esc(new) + html[m.end(1):]
+
+        # 3) وصف الميتا: قص عند 158 حرفًا (وصف الصفحة الظاهر لا يتغير)
+        def _fix_desc(mo):
+            val = mo.group(2)
+            new = _trim(val, 158)
+            return mo.group(1) + esc(new) + mo.group(3)
+
+        html = _re.sub(r'(<meta name="description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
+        html = _re.sub(r'(<meta property="og:description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
+        html = _re.sub(r'(<meta name="twitter:description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
+
+        # 4) وسم العنوان وOG الناقصان في الصفحات الثابتة + JSON-LD
+        title_m = _re.search(r"<title>(.*?)</title>", html, _re.S)
+        desc_m = _re.search(r'<meta name="description" content="(.*?)"', html, _re.S)
+        canon_m = _re.search(r'<link rel="canonical" href="(.*?)"', html, _re.S)
+        page_title = title_m.group(1).strip() if title_m else SITE_NAME
+        page_desc = desc_m.group(1).strip() if desc_m else HOME_DESC
+        page_url = canon_m.group(1).strip() if canon_m else SITE_URL + "/"
+
+        add = []
+        if 'property="og:type"' not in html:
+            add.append('<meta property="og:type" content="website">')
+        if 'property="og:site_name"' not in html:
+            add.append(f'<meta property="og:site_name" content="{esc(SITE_NAME)}">')
+        if 'property="og:locale"' not in html:
+            add.append('<meta property="og:locale" content="ar_AR">')
+        if 'property="og:url"' not in html:
+            add.append(f'<meta property="og:url" content="{esc(page_url)}">')
+        if 'property="og:title"' not in html:
+            add.append(f'<meta property="og:title" content="{esc(page_title)}">')
+        if 'property="og:description"' not in html:
+            add.append(f'<meta property="og:description" content="{esc(page_desc)}">')
+        if 'name="twitter:card"' not in html:
+            add.append('<meta name="twitter:card" content="summary_large_image">')
+        if 'name="twitter:title"' not in html:
+            add.append(f'<meta name="twitter:title" content="{esc(page_title)}">')
+        if 'name="twitter:description"' not in html:
+            add.append(f'<meta name="twitter:description" content="{esc(page_desc)}">')
+        if 'application/ld+json' not in html:
+            ld = {
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                "@id": page_url + "#webpage",
+                "url": page_url,
+                "name": page_title,
+                "description": page_desc,
+                "inLanguage": "ar",
+                "isPartOf": {"@id": SITE_URL + "/#website"},
+                "publisher": {"@id": SITE_URL + "/#organization"},
+            }
+            add.append('<script type="application/ld+json">'
+                       + json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
+                       + "</script>")
+        if add:
+            html = html.replace("</head>", "".join(add) + "</head>", 1)
+
+        if html != orig:
+            open(path, "w", encoding="utf-8").write(html)
+            fixed += 1
+    print(f"seo normalization touched {fixed} pages")
 
 
 def main():
@@ -1236,6 +1364,7 @@ def main():
     with open(os.path.join(HERE, "news-sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(ns))
 
+    normalize_seo()
     print(f"built {len(articles)} articles, news sitemap {len(recent)} urls")
 
 
