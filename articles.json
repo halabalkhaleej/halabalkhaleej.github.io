@@ -41,7 +41,11 @@
   "image_alt": "الاستثمار الثابت في السعودية يرتفع 3.9% في الربع الثالث",
   "visual": "market",
   "stat": "361.9 مليار ريال",
-  "stat_caption": "تشكيل رأس المال الثابت في الربع الثالث"
+  "stat_caption": "تشكيل رأس المال الثابت في الربع الثالث",
+  "topics": [
+   "saudi-vision",
+   "gulf-economy"
+  ]
  },
  {
   "slug": "sa-gplc-logistics",
@@ -85,7 +89,10 @@
   "image_alt": "الموانئ والخدمات اللوجستية العالمية تستهدف 50 مليار ريال من القطاع الخاص",
   "visual": "logistics",
   "stat": "50 مليار ريال",
-  "stat_caption": "مستهدف من القطاع الخاص في 5 سنوات"
+  "stat_caption": "مستهدف من القطاع الخاص في 5 سنوات",
+  "topics": [
+   "saudi-vision"
+  ]
  },
  {
   "slug": "sa-hail-tourism",
@@ -142,7 +149,10 @@
     1177
    ],
    "title": "File:02 Al-Musamma Mountains, King Salman Royal Reserve, Hail Region, Saudi Arabia (2023).jpg"
-  }
+  },
+  "topics": [
+   "saudi-vision"
+  ]
  },
  {
   "slug": "ae-desalination-capacity",
@@ -199,7 +209,11 @@
     1306
    ],
    "title": "File:Multi Stage Flash Desalination Plant at Jebel Ali G Station.jpg"
-  }
+  },
+  "topics": [
+   "energy-transition",
+   "uae-development"
+  ]
  },
  {
   "slug": "ae-water-initiative-250m",
@@ -243,7 +257,10 @@
   "image_alt": "محمد بن راشد يعلن 250 مليون درهم لمشاريع مياه في 14 دولة",
   "visual": "globe",
   "stat": "250 مليون درهم",
-  "stat_caption": "مياه لـ8.5 مليون إنسان"
+  "stat_caption": "مياه لـ8.5 مليون إنسان",
+  "topics": [
+   "uae-development"
+  ]
  },
  {
   "slug": "ae-adx-crypto-etfs",
@@ -287,7 +304,10 @@
   "image_alt": "سوق أبوظبي يدرج أول صندوقين متداولين للبيتكوين والإيثريوم",
   "visual": "crypto",
   "stat": "30 صندوقاً",
-  "stat_caption": "صناديق مؤشرات في سوق أبوظبي"
+  "stat_caption": "صناديق مؤشرات في سوق أبوظبي",
+  "topics": [
+   "uae-markets"
+  ]
  },
  {
   "slug": "qa-netherlands-state-visit",
@@ -350,7 +370,10 @@
     1678
    ],
    "title": "File:Tamim bin Hamad Al Thani in October 2026.jpg"
-  }
+  },
+  "topics": [
+   "qatar-diplomacy"
+  ]
  },
  {
   "slug": "qa-doha-declaration-mediation",
@@ -394,7 +417,11 @@
   "image_alt": "إعلان الدوحة لحماية الوساطة في النزاعات المسلحة",
   "visual": "diplomacy",
   "stat": "72 دولة",
-  "stat_caption": "دعم لإعلان الدوحة للوساطة"
+  "stat_caption": "دعم لإعلان الدوحة للوساطة",
+  "topics": [
+   "qatar-diplomacy",
+   "gulf-security"
+  ]
  },
  {
   "slug": "om-duqm-green-iron",
@@ -451,7 +478,11 @@
     940
    ],
    "title": "File:ميناء الدقم الجديد.jpg"
-  }
+  },
+  "topics": [
+   "oman-projects",
+   "energy-transition"
+  ]
  },
  {
   "slug": "om-antakhib-app",
@@ -501,7 +532,10 @@
   "image_alt": "عُمان تطلق الإصدار الثالث من تطبيق أنتخب",
   "visual": "app",
   "stat": "الإصدار الثالث",
-  "stat_caption": "تطبيق أنتخب للانتخابات البلدية"
+  "stat_caption": "تطبيق أنتخب للانتخابات البلدية",
+  "topics": [
+   "oman-projects"
+  ]
  },
  {
   "slug": "sa-riyadh-tower-strike",
@@ -564,7 +598,11 @@
     1080
    ],
    "title": "File:Riyadh Skyline.jpg"
-  }
+  },
+  "topics": [
+   "hormuz",
+   "gulf-security"
+  ]
  },
  {
   "slug": "qa-umm-slal-tanker",
@@ -608,7 +646,10 @@
   "image_alt": "تضرر ناقلة الغاز أم سلال وشكوى قطرية إلى الأمم المتحدة",
   "visual": "vessel",
   "stat": "ناقلة الغاز أم سلال",
-  "stat_caption": "تضرر السفينة وشكوى للأمم المتحدة"
+  "stat_caption": "تضرر السفينة وشكوى للأمم المتحدة",
+  "topics": [
+   "hormuz"
+  ]
  },
  {
   "slug": "gcc-condemnations-riyadh",
@@ -652,7 +693,11 @@
   "image_alt": "إدانات خليجية وعربية للهجمات على السعودية",
   "visual": "statement",
   "stat": "6 دول عربية",
-  "stat_caption": "إدانات للهجمات على السعودية"
+  "stat_caption": "إدانات للهجمات على السعودية",
+  "topics": [
+   "hormuz",
+   "gulf-security"
+  ]
  },
  {
   "slug": "gcc-2027-outlook",
@@ -696,7 +741,10 @@
   "image_alt": "ستاندرد آند بورز تتوقع نمواً يتجاوز 9% لاقتصادات الخليج في 2027",
   "visual": "market",
   "stat": "أكثر من 9٪",
-  "stat_caption": "نمو متوقع لاقتصادات الخليج في 2027"
+  "stat_caption": "نمو متوقع لاقتصادات الخليج في 2027",
+  "topics": [
+   "gulf-economy"
+  ]
  },
  {
   "slug": "om-muscat-downtown",
@@ -762,7 +810,10 @@
     1280
    ],
    "title": "File:Muscat 2016 1.jpg"
-  }
+  },
+  "topics": [
+   "oman-projects"
+  ]
  },
  {
   "slug": "ae-unified-market-index",
@@ -809,7 +860,11 @@
   "image_alt": "الإمارات تطلق مؤشراً وطنياً موحداً يضم سوقي أبوظبي ودبي",
   "visual": "market",
   "stat": "11 مؤشراً قطاعياً",
-  "stat_caption": "إلى جانب المؤشر الوطني العام"
+  "stat_caption": "إلى جانب المؤشر الوطني العام",
+  "topics": [
+   "uae-markets",
+   "gulf-economy"
+  ]
  },
  {
   "slug": "sa-westinghouse-nuclear",
@@ -857,7 +912,11 @@
   "image_alt": "وستنغهاوس تعتمد تقديم عرض لمفاعلين نوويين في السعودية بقدرة 2.3 غيغاواط",
   "visual": "industry",
   "stat": "2.3 غيغاواط",
-  "stat_caption": "قدرة مفاعلين نوويين مقترحة"
+  "stat_caption": "قدرة مفاعلين نوويين مقترحة",
+  "topics": [
+   "saudi-vision",
+   "energy-transition"
+  ]
  },
  {
   "slug": "gcc-rate-hike",
@@ -917,7 +976,10 @@
   "image_alt": "خمسة بنوك مركزية خليجية ترفع الفائدة 25 نقطة أساس والكويت 50",
   "visual": "market",
   "stat": "25 نقطة أساس",
-  "stat_caption": "رفع متزامن في خمس دول خليجية"
+  "stat_caption": "رفع متزامن في خمس دول خليجية",
+  "topics": [
+   "gulf-economy"
+  ]
  },
  {
   "slug": "qa-budget-2027",
@@ -970,7 +1032,10 @@
   "image_alt": "قطر تعتمد موازنة 2027 بإيرادات 189 مليار ريال وعجز 19.7 مليار",
   "visual": "statement",
   "stat": "189 مليار ريال",
-  "stat_caption": "إيرادات متوقعة في موازنة 2027"
+  "stat_caption": "إيرادات متوقعة في موازنة 2027",
+  "topics": [
+   "gulf-economy"
+  ]
  },
  {
   "slug": "ae-seniors-authority",
@@ -1023,7 +1088,10 @@
   "image_alt": "قانون إماراتي بإنشاء هيئة لتمكين المقيمين من عمر 60 عاماً وأكثر",
   "visual": "globe",
   "stat": "60 عاماً وأكثر",
-  "stat_caption": "الفئة التي تستهدفها الهيئة الجديدة"
+  "stat_caption": "الفئة التي تستهدفها الهيئة الجديدة",
+  "topics": [
+   "uae-development"
+  ]
  },
  {
   "slug": "sa-air-defence-intercept",
@@ -1032,7 +1100,7 @@
   "section": "الأمن",
   "section_key": "security",
   "persona": "راصد السعودية",
-  "title": "التحالف: اعتراض صاروخ كروز ومسيّرتين أطلقهما الحوثيون باتجاه المملكة",
+  "title": "التحالف: اعتراض صاروخ كروز ومسيّرتين أطلقهما الحوثيون باتجاه السعودية",
   "dek": "بيان التحالف يقول إن الدفاعات الجوية دمّرت صاروخاً طوافاً باتجاه غرب المملكة وطائرتين مسيّرتين باتجاه منطقة الرياض، دون معلومات عن إصابات أو أضرار.",
   "lead": "أعلن تحالف دعم الشرعية في اليمن أن الدفاعات الجوية اعترضت ودمّرت صاروخاً طوافاً (كروز) أطلقته جماعة الحوثي باتجاه غرب المملكة، وطائرتين مسيّرتين باتجاه منطقة الرياض.",
   "details": [
@@ -1070,7 +1138,11 @@
   "image_alt": "التحالف: اعتراض صاروخ كروز ومسيّرتين أطلقهما الحوثيون باتجاه المملكة",
   "visual": "security",
   "stat": "3 مقذوفات",
-  "stat_caption": "اعترضتها الدفاعات الجوية السعودية"
+  "stat_caption": "اعترضتها الدفاعات الجوية السعودية",
+  "topics": [
+   "hormuz",
+   "gulf-security"
+  ]
  },
  {
   "slug": "qa-no-talks-iran",
@@ -1116,7 +1188,11 @@
   "image_alt": "الخارجية القطرية تقول إنه لا محادثات مع إيران قبل وقف الاعتداءات",
   "visual": "diplomacy",
   "stat": "رسالتان",
-  "stat_caption": "إلى الأمم المتحدة ومجلس الأمن"
+  "stat_caption": "إلى الأمم المتحدة ومجلس الأمن",
+  "topics": [
+   "qatar-diplomacy",
+   "gulf-security"
+  ]
  },
  {
   "slug": "gcc-iraq-security-initiative",
@@ -1163,7 +1239,10 @@
   "image_alt": "العراق يقترح اجتماعاً لثماني دول بينها الخليج وإيران لبحث أمن المنطقة",
   "visual": "flags",
   "stat": "8 دول",
-  "stat_caption": "الخليج الست وإيران والعراق"
+  "stat_caption": "الخليج الست وإيران والعراق",
+  "topics": [
+   "gulf-security"
+  ]
  },
  {
   "slug": "ae-gargash-gcc-trust",
@@ -1222,7 +1301,10 @@
     1280
    ],
    "title": "File:Deputy Secretary Sherman Meets With UAE Diplomatic Advisor to the President Dr. Gargash (51314643715).jpg"
-  }
+  },
+  "topics": [
+   "gulf-security"
+  ]
  },
  {
   "slug": "ae-freezone-decree",
@@ -1275,7 +1357,11 @@
   "image_alt": "مرسوم اتحادي يتيح للمناطق الحرة غير المالية تطبيق تشريعات المناطق المالية",
   "visual": "industry",
   "stat": "مرسوم اتحادي",
-  "stat_caption": "لتطبيق تشريعات المناطق المالية"
+  "stat_caption": "لتطبيق تشريعات المناطق المالية",
+  "topics": [
+   "uae-markets",
+   "uae-development"
+  ]
  },
  {
   "slug": "om-china-forum",
@@ -1323,7 +1409,11 @@
   "image_alt": "ملتقى عُماني صيني في مسقط يبحث الشراكة في الذكاء الاصطناعي والطاقة المتجددة",
   "visual": "diplomacy",
   "stat": "500 مشارك",
-  "stat_caption": "في ملتقى الصداقة العُماني الصيني"
+  "stat_caption": "في ملتقى الصداقة العُماني الصيني",
+  "topics": [
+   "oman-projects",
+   "energy-transition"
+  ]
  },
  {
   "slug": "gcc-hormuz-centcom",
@@ -1389,6 +1479,9 @@
     1496
    ],
    "title": "File:Strait of Hormuz (MODIS 2020-12-04).jpg"
-  }
+  },
+  "topics": [
+   "hormuz"
+  ]
  }
 ]

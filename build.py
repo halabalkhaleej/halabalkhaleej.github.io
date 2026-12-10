@@ -6,7 +6,7 @@ Reads articles.json (list of articles, newest first is not required; we sort),
 writes article-<slug>.html, img/<slug>.jpg and index.html.
 """
 import json
-import math, os, html
+import math, os, html, re
 from datetime import datetime, timezone
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -503,7 +503,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="top"><div class="wrap"><span class="tag">نبض الخليج.. أخبارك أول بأول</span>
 <span><a href="about.html">من نحن</a> · <a href="editorial.html">سياسة التحرير</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span></div></div>
 <header class="mast"><div class="wrap">
-<div class="brand"><div class="mark"></div><div><h1><a href="index.html">هلا بالخليج</a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
+<div class="brand"><div class="mark"></div><div><h1><a href="index.html"><span class="notranslate" translate="no">هلا بالخليج</span></a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
 <div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
@@ -512,11 +512,11 @@ SHELL_TOP = """<!DOCTYPE html>
 
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
-<div><h4>هلا بالخليج</h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
+<div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
 <div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="index.html#sections">الاقتصاد</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
-<div class="bottom"><span>© 2026 هلا بالخليج — جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
+<div class="bottom"><span>© 2026 <span class="notranslate" translate="no">هلا بالخليج</span> — جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
 </div></footer>
 <div id="google_translate_element" class="gtrans"></div>
 <script>
@@ -574,6 +574,22 @@ def esc(t):
     return html.escape(t, quote=True)
 
 
+NT_TERMS = [
+    "مجلس التعاون الخليجي", "مجلس التعاون", "محمد بن راشد", "ستاندرد آند بورز", "أم سلال",
+    "أنتخب", "وستنغهاوس", "سنتكوم", "هرمز", "قرقاش", "تميم", "هولندا", "الرياض", "جدة",
+    "حائل", "مسقط", "الدقم", "أبوظبي", "الدوحة", "الكويت", "إيران", "العراق", "الصين",
+    "الحوثيون", "الحوثي", "ناقلات", "السعودية", "الإمارات", "قطر", "عُمان", "عمان",
+    "الخليج", "السعودي", "الإماراتي", "القطري", "العُماني", "القطرية", "العُمانية",
+    "الخليجية", "الأمم المتحدة",
+]
+_NT_RE = re.compile("(" + "|".join(re.escape(t) for t in sorted(NT_TERMS, key=len, reverse=True)) + ")")
+
+
+def nt(text):
+    """يغلّف أسماء الأعلام بوسم notranslate حتى لا تترجم في النسخة الإنجليزية."""
+    return _NT_RE.sub(lambda m: f'<span class="notranslate" translate="no">{m.group(1)}</span>', text)
+
+
 def render_article(a, breaking, related):
     src_items = []
     for s in a["sources"]:
@@ -605,8 +621,13 @@ def render_article(a, breaking, related):
     if not inline_done:
         body.append(ad_slot("article-inline"))
 
+    rel_topics = ""
+    if a.get("topics"):
+        rel_topics = (
+            '<p class="reltopics">ملفات مرتبطة: ' + topic_chips(a) + "</p>"
+        )
     rel = "".join(
-        f'<li><a href="article-{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related
+        f'<li><a href="article-{r["slug"]}.html">{nt(esc(r["title"]))}</a></li>' for r in related
     )
     page_url = f'{SITE_URL}/article-{a["slug"]}.html'
     img_url = f'{SITE_URL}/img/{a["slug"]}.jpg'
@@ -633,6 +654,11 @@ def render_article(a, breaking, related):
         "dateModified": a["updated"],
         "inLanguage": "ar",
         "articleSection": a["section"],
+        "about": [
+            {"@type": "Thing", "name": TOPICS[t]["label"],
+             "url": f"{SITE_URL}/" + topic_url(t)}
+            for t in a.get("topics", []) if t in TOPICS
+        ],
         "isAccessibleForFree": True,
         "author": [{
             "@type": "Person",
@@ -689,12 +715,19 @@ def render_article(a, breaking, related):
     else:
         fig_caption = esc(a["image_alt"])
 
+    if a["country_key"] in COUNTRIES:
+        country_chip = (f'<a class="chip country" href="{COUNTRIES[a["country_key"]]["file"]}">'
+                        f'{esc(a["country"])}</a>')
+    else:
+        country_chip = f'<span class="chip country">{esc(a["country"])}</span>'
+
     art = f"""<div class="wrap">
 <article class="art">
-<div class="chips"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
-<h1>{esc(a["title"])}</h1>
-<p class="byline">بقلم <b>{esc(a["persona"])}</b> · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</p>
+<div class="chips">{country_chip}<span class="chip">{esc(a["section"])}</span></div>
+<h1>{nt(esc(a["title"]))}</h1>
+<p class="byline">بقلم <b><span class="notranslate" translate="no">{esc(a["persona"])}</span></b> · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
+<div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
 <figure class="hero"><img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" width="1200" height="675"><figcaption>{fig_caption}</figcaption></figure>
 {''.join(body)}
@@ -702,7 +735,7 @@ def render_article(a, breaking, related):
 <ul class="sources">{''.join(src_items)}</ul>
 <p class="note">هذا الخبر مبني على المصادر المذكورة أعلاه فقط. أي رقم أو تصريح لم يرد في المصادر لا ينشر على الموقع. راجع <a href="editorial.html">سياسة التحرير</a>.</p>
 {ad_slot("article-end")}
-<div class="relbox"><h3>اقرأ أيضًا</h3><ul>{rel}</ul></div>
+<div class="relbox"><h3>اقرأ أيضًا</h3><ul>{rel}</ul>{rel_topics}</div>
 <p class="backlink"><a href="index.html">← عودة إلى الرئيسية</a></p>
 </article>
 </div>
@@ -763,7 +796,7 @@ def render_home(articles, breaking):
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
 <img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
-<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
+<h3>{nt(esc(a["title"]))}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
 
     def by_country(key):
@@ -771,7 +804,7 @@ def render_home(articles, breaking):
         if not rows:
             return ""
         items = "".join(
-            f'<li><a href="article-{a["slug"]}.html">{esc(a["title"])}</a>'
+            f'<li><a href="article-{a["slug"]}.html">{nt(esc(a["title"]))}</a>'
             f'<span class="ct">{esc(a["section"])} · {ar_date(a["published"])}</span></li>' for a in rows
         )
         return f'<div class="cbox"><h3>{esc(rows[0]["country"])}</h3><ul>{items}</ul></div>'
@@ -841,6 +874,39 @@ COUNTRIES = {
 }
 COUNTRY_ORDER = ["sa", "ae", "qa", "om"]
 
+with open(os.path.join(HERE, "topics.json"), encoding="utf-8") as _f:
+    TOPICS = json.load(_f)
+
+
+def topic_url(slug):
+    return f"topic-{slug}.html"
+
+
+def topic_chips(a, sep=" · "):
+    out = []
+    for t in a.get("topics", []):
+        if t in TOPICS:
+            out.append(f'<a href="{topic_url(t)}">{esc(TOPICS[t]["label"])}</a>')
+    return sep.join(out)
+
+
+def related_for(a, articles, n=3):
+    """أقرب المقالات: نفس الملف أولاً، ثم نفس القسم، ثم نفس الدولة."""
+    scored = []
+    mine = set(a.get("topics", []))
+    for x in articles:
+        if x["slug"] == a["slug"]:
+            continue
+        score = 4 * len(mine & set(x.get("topics", [])))
+        if x["section_key"] == a["section_key"]:
+            score += 2
+        if x["country_key"] == a["country_key"]:
+            score += 1
+        scored.append((score, x["published"], x))
+    scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    return [t[2] for t in scored[:n]]
+
+
 
 def country_head(key, rows):
     c = COUNTRIES[key]
@@ -907,6 +973,89 @@ def country_head(key, rows):
     )
 
 
+def topic_head(slug, rows):
+    t = TOPICS[slug]
+    url = f"{SITE_URL}/" + topic_url(slug)
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#page",
+            "url": url,
+            "name": t["label"],
+            "description": t["desc"],
+            "inLanguage": "ar",
+            "isPartOf": {"@id": SITE_URL + "/#website"},
+            "publisher": {"@id": SITE_URL + "/#organization"},
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(rows),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": f'{SITE_URL}/article-{r["slug"]}.html',
+                     "name": r["title"]}
+                    for i, r in enumerate(rows)
+                ],
+            },
+        }
+    ]
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                         ensure_ascii=False, separators=(",", ":"))
+    title = esc(t["label"]) + " — آخر الأخبار والملف الكامل | هلا بالخليج"
+    img = f'{SITE_URL}/img/{rows[0]["slug"]}.jpg' if rows else f"{SITE_URL}/favicon.png"
+    return (
+        f'<link rel="canonical" href="{esc(url)}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:site_name" content="هلا بالخليج">'
+        f'<meta property="og:locale" content="ar_AR">'
+        f'<meta property="og:url" content="{esc(url)}">'
+        f'<meta property="og:title" content="{esc(title)}">'
+        f'<meta property="og:description" content="{esc(t["desc"])}">'
+        f'<meta property="og:image" content="{img}">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{esc(title)}">'
+        f'<meta name="twitter:description" content="{esc(t["desc"])}">'
+        f'<meta name="twitter:image" content="{img}">'
+        f'<script type="application/ld+json">{ld_json}</script>'
+    )
+
+
+def render_topic(articles, slug, breaking):
+    t = TOPICS[slug]
+    rows = [a for a in articles if slug in a.get("topics", [])]
+    cards = []
+    for a in rows:
+        cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
+<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
+<div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
+<h3>{nt(esc(a["title"]))}</h3><p>{esc(a["dek"])}</p>
+<span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
+
+    others = "".join(
+        f'<li><a href="{topic_url(k)}">{esc(TOPICS[k]["label"])}</a> <span class="ct">{len([x for x in articles if k in x.get("topics", [])])} خبرًا</span></li>'
+        for k in TOPICS if k != slug and any(k in x.get("topics", []) for x in articles)
+    )
+
+    top = SHELL_TOP.format(
+        title=f'{esc(t["label"])} — هلا بالخليج',
+        desc=esc(t["desc"]),
+        breaking=breaking,
+        extra_head=topic_head(slug, rows),
+        ga_tag=GA_TAG,
+    )
+    top += ad_slot("leaderboard")
+    body = f"""<div class="wrap">
+<div class="intro"><h2>{esc(t["label"])}</h2>
+<p>{esc(t["desc"])}</p></div>
+<div class="sec-title" id="news"><h2>كل أخبار الملف</h2><span class="count">{len(rows)} خبرًا</span></div>
+<div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
+<div class="sec-title" id="sections"><h2>ملفات أخرى</h2></div>
+<div class="cgrid"><div class="cbox"><h3>ملفات الأخبار</h3><ul>{others}</ul></div></div>
+{ad_slot("footer")}
+</div>
+"""
+    return top + body + SHELL_FOOT
+
+
 def render_country(articles, key, breaking):
     c = COUNTRIES[key]
     rows = [a for a in articles if a["country_key"] == key]
@@ -915,13 +1064,19 @@ def render_country(articles, key, breaking):
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
 <img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
-<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
+<h3>{nt(esc(a["title"]))}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
 
     others = "".join(
         f'<li><a href="{COUNTRIES[k]["file"]}">أخبار {COUNTRIES[k]["name"]}</a></li>'
         for k in COUNTRY_ORDER if k != key
     )
+    tk = [k for k in TOPICS if any(k in a.get("topics", []) for a in rows)]
+    country_topics = (
+        '<p class="topics"><b>ملفات:</b> ' +
+        " · ".join(f'<a href="{topic_url(k)}">{esc(TOPICS[k]["label"])}</a>' for k in tk) +
+        "</p>"
+    ) if tk else ""
 
     top = SHELL_TOP.format(
         title=c["title"],
@@ -933,7 +1088,7 @@ def render_country(articles, key, breaking):
     top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
 <div class="intro"><h2>أخبار {esc(c["name"])} اليوم</h2>
-<p>{esc(c["stand"])}</p></div>
+<p>{esc(c["stand"])}</p>{country_topics}</div>
 <div class="sec-title" id="news"><h2>آخر أخبار {esc(c["name"])}</h2><span class="count">{len(rows)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
@@ -951,14 +1106,14 @@ def main():
     os.makedirs(IMG_DIR, exist_ok=True)
 
     latest = articles[0]
-    breaking = f'<a href="article-{latest["slug"]}.html">{esc(latest["title"])}</a>'
+    breaking = f'<a href="article-{latest["slug"]}.html">{nt(esc(latest["title"]))}</a>'
 
     for a in articles:
         if a.get("photo"):
             build_photo_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
         else:
             build_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
-        related = [x for x in articles if x["slug"] != a["slug"]][:3]
+        related = related_for(a, articles)
         with open(os.path.join(HERE, f'article-{a["slug"]}.html'), "w", encoding="utf-8") as f:
             f.write(render_article(a, breaking, related))
 
@@ -969,10 +1124,16 @@ def main():
         with open(os.path.join(HERE, COUNTRIES[key]["file"]), "w", encoding="utf-8") as f:
             f.write(render_country(articles, key, breaking))
 
+    topic_slugs = [k for k in TOPICS if any(k in a.get("topics", []) for a in articles)]
+    for k in topic_slugs:
+        with open(os.path.join(HERE, topic_url(k)), "w", encoding="utf-8") as f:
+            f.write(render_topic(articles, k, breaking))
+
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
     urls += [f"{SITE_URL}/{COUNTRIES[k]['file']}" for k in COUNTRY_ORDER]
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
+    urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         sm.append(f"<url><loc>{u}</loc></url>")
