@@ -31,18 +31,18 @@
 </div><div class="astro-note"><b>عن الأسعار:</b> الأسعار إرشادية ومحسوبة من سعر الأونصة العالمي وسعر الصرف المعلن، وليست سعر السوق المحلي.
 سعر المحلات يزيد عليها المصنعية والضريبة وهامش التاجر، وقد تختلف من محل لآخر ومن مدينة لأخرى.
 لا تتوفر لدينا أسعار شراء وبيع منفصلة من المصدر، ولذلك لا نعرضها.</div><div class="hz">
-<div class="hz-head"><h2>أسعار العملات مقابل ريال سعودي</h2><span class="hz-energy">تحديث المصرف: Thu, 10 Dec 2026 00:02:32 +0000</span></div>
-<div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th><th>الوحدة</th><th>كم ريال سعودي لكل وحدة</th><th>كم من العملة لكل ريال سعودي</th></tr></thead><tbody><tr><td>يورو</td><td>1.00</td><td>0.2451</td><td>4.0803</td></tr><tr><td>جنيه إسترليني</td><td>1.00</td><td>0.2045</td><td>4.8910</td></tr><tr><td>جنيه مصري</td><td>1.00</td><td>14.4193</td><td>0.0694</td></tr><tr><td>روبية هندية</td><td>1.00</td><td>24.7044</td><td>0.0405</td></tr><tr><td>دينار كويتي</td><td>1.00</td><td>0.0824</td><td>12.1391</td></tr><tr><td>دينار بحريني</td><td>1.00</td><td>0.1003</td><td>9.9734</td></tr><tr><td>دينار أردني</td><td>1.00</td><td>0.1891</td><td>5.2891</td></tr><tr><td>ليرة تركية</td><td>1.00</td><td>13.6253</td><td>0.0734</td></tr></tbody></table></div>
+<div class="hz-head"><h2>أسعار العملات مقابل ريال سعودي</h2><span class="hz-energy">آخر تحديث: 10 ديسمبر 2026 — 05:00 بتوقيت القاهرة</span></div>
+<div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th><th>1 وحدة = كم ريال سعودي</th><th>1 ريال سعودي = كم من العملة</th></tr></thead><tbody><tr><td>دولار أميركي (USD)</td><td>0.2667</td><td>3.7500</td></tr><tr><td>يورو (EUR)</td><td>0.2451</td><td>4.0803</td></tr><tr><td>جنيه إسترليني (GBP)</td><td>0.2045</td><td>4.8910</td></tr><tr><td>جنيه مصري (EGP)</td><td>14.4193</td><td>0.0694</td></tr><tr><td>روبية هندية (INR)</td><td>24.7044</td><td>0.0405</td></tr><tr><td>دينار كويتي (KWD)</td><td>0.0824</td><td>12.1391</td></tr><tr><td>دينار بحريني (BHD)</td><td>0.1003</td><td>9.9734</td></tr><tr><td>دينار أردني (JOD)</td><td>0.1891</td><td>5.2891</td></tr><tr><td>ليرة تركية (TRY)</td><td>13.6253</td><td>0.0734</td></tr></tbody></table></div>
 <p class="astro-line">المصدر: ExchangeRate-API (open.er-api.com) — أسعار مرجعية تُحدَّث مرة كل يوم.</p>
 </div><div class="hz">
 <div class="hz-head"><h2>محول سريع</h2></div>
 <div class="conv">
 <input id="amt" type="number" value="100" min="0" step="1" inputmode="decimal">
-<select id="cur"><option value="0.919055">EUR</option><option value="0.766716">GBP</option><option value="54.072342">EGP</option><option value="92.641502">INR</option><option value="0.30892">KWD</option><option value="0.376">BHD</option><option value="0.709">JOD</option><option value="51.094721">TRY</option></select>
+<select id="cur"><option value="1.0">USD</option><option value="0.919055">EUR</option><option value="0.766716">GBP</option><option value="54.072342">EGP</option><option value="92.641502">INR</option><option value="0.30892">KWD</option><option value="0.376">BHD</option><option value="0.709">JOD</option><option value="51.094721">TRY</option></select>
 <span class="conv-out"><b id="res">—</b> ريال سعودي</span>
 </div>
 <p class="astro-line">اكتب المبلغ واختر العملة؛ التحويل يستخدم نفس الأسعار أعلاه.</p>
-<script>(function(){var r={"EUR": 0.919055, "GBP": 0.766716, "EGP": 54.072342, "INR": 92.641502, "KWD": 0.30892, "BHD": 0.376, "JOD": 0.709, "TRY": 51.094721};
+<script>(function(){var r={"USD": 1.0, "EUR": 0.919055, "GBP": 0.766716, "EGP": 54.072342, "INR": 92.641502, "KWD": 0.30892, "BHD": 0.376, "JOD": 0.709, "TRY": 51.094721};
 function go(){var a=parseFloat(document.getElementById('amt').value||'0');
 var c=document.getElementById('cur').value;
 document.getElementById('res').textContent=(a*r[c]).toLocaleString('ar-EG',{maximumFractionDigits:2});}

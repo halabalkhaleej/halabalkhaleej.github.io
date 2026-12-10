@@ -58,7 +58,9 @@ def body(cc, data):
     c = CC[cc]
     gold = (data or {}).get("gold") or {}
     fx = (data or {}).get("fx") or {}
-    rates = fx.get("rates") or {}
+    rates = dict(fx.get("rates") or {})
+    if rates:
+        rates.setdefault("USD", 1.0)
     rate = rates.get(c["cur"])
     parts = []
     parts.append(f'<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="{c["page"]}">أخبار {esc(c["name"])}</a> ‹ <span>الذهب والعملات</span></p>')
@@ -82,13 +84,13 @@ def body(cc, data):
 
     if rates:
         fxrows = "".join(
-            f'<tr><td>{esc(ar)}</td><td>{fmt(1.0, 2)}</td>'
-            f'<td>{fmt(rates[code] / rate, 4) if code in rates else "—"}</td>'
-            f'<td>{fmt(rate / rates[code], 4) if code in rates else "—"}</td></tr>'
+            f'<tr><td>{esc(ar)} ({esc(code)})</td>'
+            f'<td>{fmt(rates[code] / rate, 4)}</td>'
+            f'<td>{fmt(rate / rates[code], 4)}</td></tr>'
             for code, ar, _ in FX_SHOW if code in rates)
         parts.append(f'''<div class="hz">
-<div class="hz-head"><h2>أسعار العملات مقابل {esc(c["cur_ar"])}</h2><span class="hz-energy">تحديث المصرف: {esc(fx.get("updated") or "غير متاح")}</span></div>
-<div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th><th>الوحدة</th><th>كم {esc(c["cur_ar"])} لكل وحدة</th><th>كم من العملة لكل {esc(c["cur_ar"])}</th></tr></thead><tbody>{fxrows}</tbody></table></div>
+<div class="hz-head"><h2>أسعار العملات مقابل {esc(c["cur_ar"])}</h2><span class="hz-energy">آخر تحديث: {esc(stamp(fx.get("fetched_at")))}</span></div>
+<div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th><th>1 وحدة = كم {esc(c["cur_ar"])}</th><th>1 {esc(c["cur_ar"])} = كم من العملة</th></tr></thead><tbody>{fxrows}</tbody></table></div>
 <p class="astro-line">المصدر: {esc(fx.get("source", ""))} — أسعار مرجعية تُحدَّث مرة كل يوم.</p>
 </div>''')
         opts = "".join(f'<option value="{rates[k]}">{esc(k)}</option>' for k, _, _ in FX_SHOW if k in rates)
