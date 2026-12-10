@@ -43,6 +43,17 @@ def badge(st):
     return '<span class="bd bd-exp">متوقع</span>'
 
 
+SWITCH = [("sa", "السعودية"), ("ae", "الإمارات"), ("qa", "قطر"), ("om", "عُمان")]
+
+
+def switch_bar(cur):
+    out = []
+    for k, n in SWITCH:
+        cls = "sw on" if k == cur else "sw"
+        out.append(f'<a class="{cls}" href="holidays-{k}.html">{esc(n)}</a>')
+    return '<div class="switchbar">' + "".join(out) + "</div>"
+
+
 def body(cc):
     c = CC[cc]
     t = today()
@@ -74,6 +85,7 @@ def body(cc):
 
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="{c["page"]}">أخبار {esc(c["name"])}</a> ‹ <span>المناسبات والعطلات</span></p>
 <h1 class="astro-h1">المناسبات والرواتب والعطلات في {esc(c["name"])}</h1>
+{switch_bar(cc)}
 <p class="astro-lead">العطلات الرسمية والوطنية والدينية والمناسبات المهمة في {esc(c["name"])}، مع العد التنازلي لأقرب مناسبة، وتوضيح لكل تاريخ: هل هو مؤكد رسميًا أم متوقع.</p>
 <div class="sec-title"><h2>أقرب المناسبات</h2></div>
 <div class="agrid">{cards}</div>

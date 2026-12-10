@@ -18,6 +18,24 @@ CC = {
     "qa": {"name": "قطر", "cur": "QAR", "cur_ar": "ريال قطري", "dec": 2, "page": "qatar.html"},
     "om": {"name": "عُمان", "cur": "OMR", "cur_ar": "ريال عُماني", "dec": 3, "page": "oman.html"},
 }
+DUBAI = {"name": "دبي", "cur": "AED", "cur_ar": "درهم إماراتي", "dec": 2, "page": "uae.html",
+         "hol": "ae"}
+MK = dict(CC)
+MK["dubai"] = DUBAI
+SWITCH = [("sa", "السعودية", "gold-sa.html"), ("ae", "الإمارات", "gold-ae.html"),
+          ("dubai", "دبي", "gold-dubai.html"), ("qa", "قطر", "gold-qa.html"),
+          ("om", "عُمان", "gold-om.html")]
+
+
+def switch_bar(cur, prefix):
+    out = []
+    for k, n, _ in SWITCH:
+        href = f"{prefix}-{k}.html" if k != "dubai" or prefix == "gold" else f"{prefix}-ae.html"
+        cls = "sw on" if k == cur else "sw"
+        out.append(f'<a class="{cls}" href="{href}">{esc(n)}</a>')
+    return '<div class="switchbar">' + "".join(out) + "</div>"
+
+
 FX_SHOW = [("USD", "دولار أميركي", 1), ("EUR", "يورو", 1), ("GBP", "جنيه إسترليني", 1),
            ("EGP", "جنيه مصري", 1), ("INR", "روبية هندية", 1), ("KWD", "دينار كويتي", 1),
            ("BHD", "دينار بحريني", 1), ("JOD", "دينار أردني", 1), ("TRY", "ليرة تركية", 1)]
@@ -55,7 +73,7 @@ def grams(usd_oz, rate):
 
 
 def body(cc, data):
-    c = CC[cc]
+    c = MK[cc]
     gold = (data or {}).get("gold") or {}
     fx = (data or {}).get("fx") or {}
     rates = dict(fx.get("rates") or {})
@@ -65,6 +83,11 @@ def body(cc, data):
     parts = []
     parts.append(f'<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="{c["page"]}">أخبار {esc(c["name"])}</a> ‹ <span>الذهب والعملات</span></p>')
     parts.append(f'<h1 class="astro-h1">أسعار الذهب والعملات في {esc(c["name"])}</h1>')
+    parts.append(switch_bar(cc, "gold"))
+    if cc == "dubai":
+        parts.append('<p class="astro-line">سوق دبي جزء من سوق الإمارات، ولا يوجد سعر محلي منفصل لذهب دبي منشور من مصدر نراجعه. '
+                     'الأرقام هنا محسوبة بنفس طريقة صفحة الإمارات: سعر الأونصة العالمي مضروبًا في سعر صرف الدرهم، '
+                     'وهي إرشادية ولا تشمل المصنعية ولا الضريبة.</p>')
 
     if gold.get("usd_oz") and rate:
         g = grams(gold["usd_oz"], rate)
@@ -110,18 +133,18 @@ document.getElementById('amt').addEventListener('input',go);document.getElementB
 </div>''')
 
     others = "".join(
-        f'<li><a href="gold-{k}.html">الذهب والعملات في {esc(CC[k]["name"])}</a></li>' for k in CC if k != cc)
+        f'<li><a href="gold-{k}.html">الذهب والعملات في {esc(MK[k]["name"])}</a></li>' for k in MK if k != cc)
     parts.append(f'''<div class="sec-title"><h2>روابط</h2></div>
 <div class="cgrid"><div class="cbox"><h3>بقية الدول</h3><ul>{others}</ul></div>
 <div class="cbox"><h3>من الموقع</h3><ul>
 <li><a href="{c["page"]}">أخبار {esc(c["name"])}</a></li>
-<li><a href="holidays-{cc}.html">المناسبات والرواتب والعطلات في {esc(c["name"])}</a></li>
+<li><a href="holidays-{c.get("hol", cc)}.html">المناسبات والرواتب والعطلات في {esc(c["name"])}</a></li>
 <li><a href="index.html">الصفحة الرئيسية</a></li></ul></div></div>''')
     return "".join(parts)
 
 
 def head(cc, data):
-    c = CC[cc]
+    c = MK[cc]
     url = f"{SITE}/gold-{cc}.html"
     title = f"أسعار الذهب والعملات في {c['name']} اليوم | هلا بالخليج"
     desc = (f"سعر جرام الذهب في {c['name']} بعيارات 24 و22 و21 و18 و14 بالريال/الدرهم، "
@@ -150,7 +173,7 @@ def head(cc, data):
 def build(breaking=""):
     data = load()
     pages = []
-    for cc in CC:
+    for cc in MK:
         title, desc, extra = head(cc, data)
         top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
                                  extra_head=extra, ga_tag=B.GA_TAG)
