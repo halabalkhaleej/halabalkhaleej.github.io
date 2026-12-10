@@ -1,0 +1,212 @@
+[
+ {
+  "slug": "riyadh",
+  "name": "الرياض",
+  "country": "sa",
+  "country_name": "السعودية",
+  "desc": "عاصمة السعودية ومركز منطقة الرياض في وسط البلاد",
+  "lat": 24.71,
+  "lon": 46.68,
+  "url": "city-riyadh.html"
+ },
+ {
+  "slug": "jeddah",
+  "name": "جدة",
+  "country": "sa",
+  "country_name": "السعودية",
+  "desc": "المدينة الساحلية على البحر الأحمر وبوابة مكة المكرمة",
+  "lat": 21.49,
+  "lon": 39.19,
+  "url": "city-jeddah.html"
+ },
+ {
+  "slug": "makkah",
+  "name": "مكة المكرمة",
+  "country": "sa",
+  "country_name": "السعودية",
+  "desc": "المدينة المقدسة في منطقة مكة المكرمة غرب السعودية",
+  "lat": 21.42,
+  "lon": 39.83,
+  "url": "city-makkah.html"
+ },
+ {
+  "slug": "madinah",
+  "name": "المدينة المنورة",
+  "country": "sa",
+  "country_name": "السعودية",
+  "desc": "مدينة المسجد النبوي في منطقة المدينة المنورة",
+  "lat": 24.47,
+  "lon": 39.61,
+  "url": "city-madinah.html"
+ },
+ {
+  "slug": "dammam",
+  "name": "الدمام",
+  "country": "sa",
+  "country_name": "السعودية",
+  "desc": "مركز المنطقة الشرقية على ساحل الخليج العربي",
+  "lat": 26.43,
+  "lon": 50.1,
+  "url": "city-dammam.html"
+ },
+ {
+  "slug": "abha",
+  "name": "أبها",
+  "country": "sa",
+  "country_name": "السعودية",
+  "desc": "مركز منطقة عسير في جنوب غرب السعودية",
+  "lat": 18.22,
+  "lon": 42.51,
+  "url": "city-abha.html"
+ },
+ {
+  "slug": "dubai",
+  "name": "دبي",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "أكبر مدن الإمارات وعاصمة إمارة دبي",
+  "lat": 25.2,
+  "lon": 55.27,
+  "url": "city-dubai.html"
+ },
+ {
+  "slug": "abu-dhabi",
+  "name": "أبوظبي",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "عاصمة الإمارات ومقر الحكومة الاتحادية",
+  "lat": 24.45,
+  "lon": 54.38,
+  "url": "city-abu-dhabi.html"
+ },
+ {
+  "slug": "sharjah",
+  "name": "الشارقة",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "عاصمة إمارة الشارقة على الخليج العربي",
+  "lat": 25.35,
+  "lon": 55.42,
+  "url": "city-sharjah.html"
+ },
+ {
+  "slug": "ajman",
+  "name": "عجمان",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "أصغر الإمارات السبع مساحةً وعاصمة إمارة عجمان",
+  "lat": 25.41,
+  "lon": 55.44,
+  "url": "city-ajman.html"
+ },
+ {
+  "slug": "ras-al-khaimah",
+  "name": "رأس الخيمة",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "عاصمة إمارة رأس الخيمة في أقصى شمال الإمارات",
+  "lat": 25.79,
+  "lon": 55.94,
+  "url": "city-ras-al-khaimah.html"
+ },
+ {
+  "slug": "fujairah",
+  "name": "الفجيرة",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "عاصمة إمارة الفجيرة على خليج عُمان",
+  "lat": 25.13,
+  "lon": 56.33,
+  "url": "city-fujairah.html"
+ },
+ {
+  "slug": "umm-al-quwain",
+  "name": "أم القيوين",
+  "country": "ae",
+  "country_name": "الإمارات",
+  "desc": "عاصمة إمارة أم القيوين على الخليج العربي",
+  "lat": 25.56,
+  "lon": 55.55,
+  "url": "city-umm-al-quwain.html"
+ },
+ {
+  "slug": "doha",
+  "name": "الدوحة",
+  "country": "qa",
+  "country_name": "قطر",
+  "desc": "عاصمة قطر وأكبر مدنها على الخليج العربي",
+  "lat": 25.29,
+  "lon": 51.53,
+  "url": "city-doha.html"
+ },
+ {
+  "slug": "al-wakrah",
+  "name": "الوكرة",
+  "country": "qa",
+  "country_name": "قطر",
+  "desc": "مدينة ساحلية جنوب الدوحة في بلدية الوكرة",
+  "lat": 25.17,
+  "lon": 51.6,
+  "url": "city-al-wakrah.html"
+ },
+ {
+  "slug": "al-khor",
+  "name": "الخور",
+  "country": "qa",
+  "country_name": "قطر",
+  "desc": "مدينة ساحلية شمال قطر في بلدية الخور والذخيرة",
+  "lat": 25.68,
+  "lon": 51.5,
+  "url": "city-al-khor.html"
+ },
+ {
+  "slug": "al-rayyan",
+  "name": "الريان",
+  "country": "qa",
+  "country_name": "قطر",
+  "desc": "مدينة في بلدية الريان غرب الدوحة",
+  "lat": 25.29,
+  "lon": 51.42,
+  "url": "city-al-rayyan.html"
+ },
+ {
+  "slug": "muscat",
+  "name": "مسقط",
+  "country": "om",
+  "country_name": "عُمان",
+  "desc": "عاصمة عُمان وأكبر مدنها على خليج عُمان",
+  "lat": 23.59,
+  "lon": 58.41,
+  "url": "city-muscat.html"
+ },
+ {
+  "slug": "salalah",
+  "name": "صلالة",
+  "country": "om",
+  "country_name": "عُمان",
+  "desc": "عاصمة محافظة ظفار في جنوب عُمان",
+  "lat": 17.02,
+  "lon": 54.09,
+  "url": "city-salalah.html"
+ },
+ {
+  "slug": "sohar",
+  "name": "صحار",
+  "country": "om",
+  "country_name": "عُمان",
+  "desc": "مدينة ساحلية في محافظة شمال الباطنة",
+  "lat": 24.35,
+  "lon": 56.71,
+  "url": "city-sohar.html"
+ },
+ {
+  "slug": "nizwa",
+  "name": "نزوى",
+  "country": "om",
+  "country_name": "عُمان",
+  "desc": "مدينة داخلية في محافظة الداخلية",
+  "lat": 22.93,
+  "lon": 57.53,
+  "url": "city-nizwa.html"
+ }
+]
