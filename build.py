@@ -7,12 +7,13 @@ writes article-<slug>.html, img/<slug>.jpg and index.html.
 """
 import json
 import math, os, html
-from datetime import datetime
+from datetime import datetime, timezone
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "img")
 SITE_URL = "https://halabalkhaleej.github.io"
+SITE_NAME = "هلا بالخليج"
 
 STATIC_PAGES = ["about.html", "contact.html", "editorial.html", "privacy.html",
                 "terms.html", "corrections.html", "disclaimer.html"]
@@ -666,7 +667,49 @@ def main():
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm))
 
-    print(f"built {len(articles)} articles")
+    # sitemap-index.xml: نفس المحتوى على مسار جديد (لتجاوز فشل مخزّن عند جوجل)
+    with open(os.path.join(HERE, "sitemap-index.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(sm))
+
+    # news-sitemap.xml: أخبار آخر 48 ساعة فقط، بصيغة خرائط أخبار جوجل
+    def xesc(s):
+        return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace('"', "&quot;"))
+
+    now = datetime.now(timezone.utc)
+    recent = []
+    for a in articles:
+        try:
+            pub = datetime.fromisoformat(a["published"])
+        except ValueError:
+            continue
+        if pub.tzinfo is None:
+            pub = pub.replace(tzinfo=timezone.utc)
+        if (now - pub).total_seconds() <= 48 * 3600:
+            recent.append((pub, a))
+    recent.sort(key=lambda x: x[0], reverse=True)
+
+    ns = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
+    for pub, a in recent:
+        ns.append(
+            "<url>"
+            f"<loc>{SITE_URL}/article-{a['slug']}.html</loc>"
+            "<news:news>"
+            "<news:publication>"
+            f"<news:name>{xesc(SITE_NAME)}</news:name>"
+            "<news:language>ar</news:language>"
+            "</news:publication>"
+            f"<news:publication_date>{a['published']}</news:publication_date>"
+            f"<news:title>{xesc(a['title'])}</news:title>"
+            "</news:news>"
+            "</url>"
+        )
+    ns.append("</urlset>")
+    with open(os.path.join(HERE, "news-sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(ns))
+
+    print(f"built {len(articles)} articles, news sitemap {len(recent)} urls")
 
 
 if __name__ == "__main__":
