@@ -138,3 +138,83 @@ html{margin-top:0 !important}
 .reltopics{margin-top:12px;font-size:13px;color:#9A9A9A;line-height:2}
 .reltopics a{color:#C9A227;text-decoration:none;margin:0 4px}
 .reltopics a:hover{text-decoration:underline}
+
+/* ===== قسم عالم الفلك والأبراج ===== */
+.crumbs{font-size:12.5px;color:#8E8E8E;margin:6px 0 14px}
+.crumbs a{color:#C9A227;text-decoration:none}
+.astro-h1{font-size:clamp(24px,3.2vw,36px);line-height:1.35;margin:6px 0 8px;color:#fff}
+.astro-sub{color:#C9A227;font-size:14px;margin:0 0 12px}
+.astro-lead{color:#CFCFCF;font-size:16px;line-height:1.9;margin:0 0 20px}
+.astro-line{color:#9A9A9A;font-size:13.5px;margin:16px 0}
+.astro-line a,.more-links a,.more{color:#C9A227;text-decoration:none}
+.hz{background:#151515;border:1px solid #2A2A2A;border-radius:14px;padding:18px 18px 8px;margin:14px 0 24px}
+.hz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #2A2A2A;padding-bottom:10px}
+.hz-head h2{font-size:18px;margin:0;color:#C9A227}
+.hz-energy{font-size:12.5px;color:#0B0B0B;background:#C9A227;border-radius:999px;padding:3px 12px;font-weight:700}
+.hz-main{font-size:16.5px;line-height:1.95;color:#F2F2F2;margin:14px 0}
+.hz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 16px}
+.hz-grid h3{font-size:13.5px;color:#C9A227;margin:0 0 4px}
+.hz-grid p{margin:0;font-size:14.5px;line-height:1.85;color:#D6D6D6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 22px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0 18px}
+.three h3,.two h3{font-size:14.5px;color:#C9A227;margin:0 0 6px}
+.three p,.two p{margin:0;font-size:14.5px;line-height:1.9;color:#D6D6D6}
+ul.ticks,ul.crosses{list-style:none;padding:0;margin:0}
+ul.ticks li,ul.crosses li{font-size:14.5px;line-height:2;color:#D6D6D6;padding-right:20px;position:relative}
+ul.ticks li:before{content:"✓";position:absolute;right:0;color:#C9A227}
+ul.crosses li:before{content:"×";position:absolute;right:0;color:#9A9A9A}
+.pill-link{display:inline-block;border:1px solid #3A3428;border-radius:999px;padding:3px 12px;margin:3px 4px;font-size:13.5px;color:#E8E8E8;text-decoration:none}
+.pill-link.good:hover{background:#C9A227;color:#0B0B0B}
+.pill-link.hard{border-color:#4A2A2A;color:#D9B0B0}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 22px}
+.acard{display:block;background:#141414;border:1px solid #2A2A2A;border-radius:12px;padding:14px;text-decoration:none;color:#EDEDED}
+.acard:hover{border-color:#C9A227}
+.acard.on{border-color:#C9A227}
+.ac-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ac-name{font-size:17px;font-weight:700;color:#fff}
+.ac-el{font-size:11.5px;color:#C9A227}
+.ac-dates{font-size:12px;color:#8E8E8E;margin:4px 0 6px}
+.sc-today{font-size:13.5px;line-height:1.8;color:#CFCFCF;margin:0}
+.egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 22px}
+.ecard{display:block;background:#141414;border:1px solid #2A2A2A;border-radius:12px;padding:12px;text-decoration:none}
+.ecard b{display:block;color:#C9A227;font-size:14.5px;margin-bottom:4px}
+.ecard span{font-size:12.5px;color:#BFBFBF}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 22px}
+.pair{background:#141414;border:1px solid #2A2A2A;border-radius:12px;padding:14px}
+.pair h3{font-size:14px;color:#C9A227;margin:0 0 6px}
+.pair p{margin:0;font-size:14px;line-height:1.85;color:#D6D6D6}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.mini{border:1px solid #2A2A2A;border-radius:999px;padding:4px 12px;font-size:13.5px;color:#E0E0E0;text-decoration:none}
+.mini:hover{border-color:#C9A227;color:#C9A227}
+.more-links{margin:18px 0 30px;font-size:14px}
+.tablewrap{overflow-x:auto;margin:12px 0 20px;border:1px solid #2A2A2A;border-radius:12px}
+table.atable{width:100%;border-collapse:collapse;font-size:14px}
+table.atable th,table.atable td{padding:10px 12px;border-bottom:1px solid #232323;text-align:right;color:#D8D8D8;white-space:nowrap}
+table.atable thead th{background:#181818;color:#C9A227;font-size:13px}
+table.atable tbody tr:last-child td{border-bottom:none}
+table.compat td,table.compat th{font-size:11.5px;padding:6px 8px;text-align:center}
+table.compat tbody th{color:#C9A227;text-align:right;white-space:nowrap}
+.c-best{background:rgba(201,162,39,.18);color:#E9C55B}
+.c-good{background:rgba(120,160,90,.12);color:#BFD8A8}
+.c-mid{color:#9A9A9A}
+.c-hard{background:rgba(150,60,60,.12);color:#D9A0A0}
+td.self{color:#555}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:0 0 20px}
+.legend span{padding:3px 10px;border-radius:999px}
+.astro-note{background:#141414;border-right:3px solid #C9A227;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.9;color:#BFBFBF;margin:20px 0}
+.warn-line{background:#1B1212;border-right:3px solid #B05A5A;padding:10px 14px;border-radius:8px;font-size:13.5px;color:#E0C0C0}
+ul.planets{list-style:none;padding:0;margin:10px 0 22px}
+ul.planets li{font-size:14.5px;line-height:1.9;color:#D6D6D6;padding:8px 0;border-bottom:1px solid #232323}
+ul.planets b{color:#C9A227}
+ul.links-list{list-style:none;padding:0;margin:10px 0 22px}
+ul.links-list li{padding:7px 0;border-bottom:1px solid #232323}
+ul.links-list a{color:#C9A227;text-decoration:none;font-size:14.5px}
+@media(max-width:760px){
+ .hz-grid,.three,.two,.agrid,.egrid,.pairs{grid-template-columns:1fr 1fr}
+ .hz-grid{grid-template-columns:1fr}
+ .agrid{grid-template-columns:1fr 1fr}
+ .egrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .agrid,.egrid,.two,.three,.pairs{grid-template-columns:1fr}
+}

@@ -507,13 +507,13 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
-<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="index.html#sections">الأقسام</a></li></ul></div></nav>
+<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="index.html#sections">الأقسام</a></li></ul></div></nav>
 """
 
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
 <div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
-<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="index.html#sections">الاقتصاد</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#sections">الاقتصاد</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
 <div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
@@ -1129,11 +1129,15 @@ def main():
         with open(os.path.join(HERE, topic_url(k)), "w", encoding="utf-8") as f:
             f.write(render_topic(articles, k, breaking))
 
+    import astro as _astro
+    astro_pages = _astro.build(articles, breaking)
+
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
     urls += [f"{SITE_URL}/{COUNTRIES[k]['file']}" for k in COUNTRY_ORDER]
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
+    urls += [f"{SITE_URL}/{p}" for p in astro_pages]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         sm.append(f"<url><loc>{u}</loc></url>")

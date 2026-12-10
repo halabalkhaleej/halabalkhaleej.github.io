@@ -1,0 +1,507 @@
+# -*- coding: utf-8 -*-
+"""قسم «عالم الفلك والأبراج»: توليد كل صفحات القسم من astro.json."""
+import json, os, hashlib
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import build as B
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(HERE, "astro.json"), encoding="utf-8") as _f:
+    DATA = json.load(_f)
+SIGNS = DATA["signs"]
+ELEMENTS = DATA["elements"]
+AST = DATA["astronomy"]
+BY_SLUG = {s["slug"]: s for s in SIGNS}
+NAME2SLUG = {s["name"]: s["slug"] for s in SIGNS}
+EL_BY = {e["slug"]: e for e in ELEMENTS}
+TZ = ZoneInfo("Africa/Cairo")
+esc = B.esc
+SITE = B.SITE_URL
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+AR_DAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+
+
+def today():
+    return datetime.now(TZ).date()
+
+
+def ar_day(d):
+    return f"{AR_DAYS[d.weekday()]} {d.day} {AR_MONTHS[d.month - 1]} {d.year}"
+
+
+def ar_iso(iso):
+    y, m, dd = [int(x) for x in iso.split("-")]
+    return f"{dd} {AR_MONTHS[m - 1]} {y}"
+
+
+def pick(seed, seq):
+    return seq[int(hashlib.sha256(seed.encode("utf-8")).hexdigest(), 16) % len(seq)]
+
+
+def score(seed, lo=2, hi=5):
+    return lo + int(hashlib.sha256(seed.encode("utf-8")).hexdigest(), 16) % (hi - lo + 1)
+
+
+GEN = [
+ "يومك يبدأ بخطوة عملية صغيرة تفتح بابًا أكبر مما تتوقع.",
+ "فرصة تظهر في وقت لا تحسبه، والانتباه للتفاصيل يصنع الفرق.",
+ "طاقة يومك مرتفعة، لكن الصبر على من هو أبطأ منك هو الاختبار.",
+ "قرار أرجأته وقتًا طويلًا يقترب من لحظة الحسم.",
+ "كلمة من شخص قريب تغيّر نظرتك لموضوع شغل بالك.",
+ "التنظيم اليوم يوفر عليك أسبوعًا من الفوضى لاحقًا.",
+ "شيء صغير يُصلح اليوم أفضل من خطة كبيرة تؤجَّل.",
+ "خبر يصل في الصباح يعيد ترتيب أولوياتك.",
+]
+LOVE = [
+ "حديث صريح مع الشريك يزيل سوء فهم قديمًا.",
+ "الاهتمام بالتفاصيل الصغيرة يترك أثرًا أكبر من كلام كثير.",
+ "قد تحتاج مساحة، وقول ذلك بوضوح أفضل من الانسحاب.",
+ "لقاء عابر قد يفتح بابًا لعلاقة جديدة إن أعطيتها وقتًا.",
+ "الغيرة اليوم لا مكان لها؛ اسأل قبل أن تستنتج.",
+ "وقت مشترك بلا هواتف يعيد الدفء لعلاقتك.",
+]
+WORK = [
+ "مهمة تُنجز اليوم تفتح لك بابًا في الأسبوع القادم.",
+ "زميل يحتاج مساعدتك، والمساندة اليوم تعود عليك لاحقًا.",
+ "نقد يصل إليك اليوم مفيد إن فصلته عن مشاعرك.",
+ "فرصة تدريب أو تعلّم تظهر، ولا تؤجلها.",
+ "تنظيم ملفاتك ومهامك اليوم يوفّر عليك ارتباكًا قريبًا.",
+ "الوقت المناسب لطلب ما تستحقه هو اليوم.",
+]
+MONEY = [
+ "مصروف صغير متكرر هو ما يستنزف ميزانيتك؛ راجعه اليوم.",
+ "دخل إضافي يظهر من مهارة عندك لم تستثمرها بعد.",
+ "أجّل قرارًا ماليًا كبيرًا يومًا واحدًا حتى تتضح الصورة.",
+ "فاتورة أو التزام قديم يحتاج مراجعة، لا تنسه.",
+ "لا تُقرض مبلغًا تحت ضغط الموقف؛ وضّح حدودك.",
+ "قارن قبل أن تشتري؛ الفرق يستحق دقائق من وقتك.",
+]
+WEEK = [
+ "أسبوع يميل إلى الحركة: مهام متراكمة تُنجز إن رتّبتها من أول يوم.",
+ "أسبوع هادئ نسبيًا، مناسب لترتيب ما أُجّل ومراجعة الأهداف.",
+ "تواصل مهم يصل في منتصف الأسبوع ويغيّر خطة كنت واضعها.",
+ "طاقتك أعلى في أول الأسبوع، فاستغلها في المهام الصعبة.",
+ "أسبوع يحتاج صبرًا في التعامل مع من يخالفك الرأي.",
+ "أسبوع جيد للعلاقات: مكالمة تأخرت طويلًا تُصلح شيئًا.",
+]
+MONTH = [
+ "شهر يفتح ملفًا قديمًا من جديد، ويحتاج قرارًا واضحًا لا تأجيلًا.",
+ "شهر مناسب للبناء الهادئ: خطوات صغيرة تتراكم إلى نتيجة ملموسة.",
+ "الشهر يحمل فرصة مالية تحتاج قراءة دقيقة قبل الإقدام.",
+ "شهر علاقاتي بطبيعته: لقاءات واتصالات تفتح أبوابًا.",
+ "شهر يحتاج انتباهًا للصحة والراحة، لا للعمل وحده.",
+ "تغيير في نمط العمل أو المكان يظهر في النصف الثاني من الشهر.",
+]
+
+
+def outlook(sign, d):
+    s = sign["slug"]
+    base = f"{s}-{d.isoformat()}"
+    iso = d.isocalendar()
+    return {
+        "date": ar_day(d),
+        "gen": pick(base + "-g", GEN),
+        "love": pick(base + "-l", LOVE),
+        "work": pick(base + "-w", WORK),
+        "money": pick(base + "-m", MONEY),
+        "energy": score(base + "-e"),
+        "week": pick(f"{s}-{iso[0]}-{iso[1]}", WEEK),
+        "month": pick(f"{s}-{d.year}-{d.month}", MONTH),
+    }
+
+
+def moon_phase(d):
+    ref = datetime(2000, 1, 6, 18, 14, tzinfo=timezone.utc)
+    now = datetime(d.year, d.month, d.day, 21, 0, tzinfo=timezone.utc)
+    age = ((now - ref).total_seconds() / 86400.0) % 29.530588853
+    idx = int((age / 29.530588853) * 8 + 0.5) % 8
+    return AST["moon_phases"][idx]["name"], round(age, 1)
+
+
+def head_block(title, desc, path, ld=None, image=None):
+    url = f"{SITE}/{path}"
+    img = image or f"{SITE}/favicon.png"
+    extra = (
+        f'<link rel="canonical" href="{esc(url)}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:site_name" content="هلا بالخليج">'
+        f'<meta property="og:locale" content="ar_AR">'
+        f'<meta property="og:url" content="{esc(url)}">'
+        f'<meta property="og:title" content="{esc(title)}">'
+        f'<meta property="og:description" content="{esc(desc)}">'
+        f'<meta property="og:image" content="{esc(img)}">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{esc(title)}">'
+        f'<meta name="twitter:description" content="{esc(desc)}">'
+        f'<meta name="twitter:image" content="{esc(img)}">'
+    )
+    if ld:
+        extra += ('<script type="application/ld+json">'
+                  + json.dumps(ld, ensure_ascii=False, separators=(",", ":")) + "</script>")
+    return extra
+
+
+def page(title, desc, path, body, ld=None, breaking="", image=None):
+    top = B.SHELL_TOP.format(
+        title=title, desc=desc, breaking=breaking,
+        extra_head=head_block(title, desc, path, ld, image), ga_tag=B.GA_TAG,
+    )
+    top += B.ad_slot("leaderboard")
+    return top + '<div class="wrap">' + body + '</div>' + B.SHELL_FOOT
+
+
+def crumbs(items):
+    parts = [f'<a href="{h}">{esc(n)}</a>' if h else f"<span>{esc(n)}</span>" for n, h in items]
+    return '<p class="crumbs">' + " ‹ ".join(parts) + "</p>"
+
+
+def disclaimer():
+    return ('<div class="astro-note"><b>تنبيه:</b> محتوى الأبراج والتوقعات هنا منشور على '
+            'سبيل الترفيه وفق المعتقدات الفلكية الشائعة، وليس حقيقة علمية ولا نصيحة طبية '
+            'أو مالية أو نفسية. الأحداث الفلكية الحقيقية مأخوذة من مصادر علمية مذكورة '
+            'بأسمائها وتواريخها.</div>')
+
+
+def sign_cards(active=None, d=None):
+    d = d or today()
+    out = []
+    for s in SIGNS:
+        o = outlook(s, d)
+        el = EL_BY[s["element"]]
+        out.append(f"""<a class="acard{" on" if s["slug"] == active else ""}" href="burj-{s["slug"]}.html">
+<div class="ac-head"><span class="ac-name">{esc(s["name"])}</span><span class="ac-el">{esc(el["name"].replace("الأبراج ", ""))}</span></div>
+<p class="ac-dates">{esc(s["dates"])}</p><p class="sc-today">{esc(o["gen"])}</p></a>""")
+    return "".join(out)
+
+
+def sign_body(s, d):
+    o = outlook(s, d)
+    el = EL_BY[s["element"]]
+    ph, age = moon_phase(d)
+    comp = lambda lst, cls: "".join(
+        f'<a class="pill-link {cls}" href="burj-{NAME2SLUG[x]}.html">{esc(x)}</a>' for x in lst)
+    strengths = "".join(f"<li>{esc(x)}</li>" for x in s["strengths"])
+    weaknesses = "".join(f"<li>{esc(x)}</li>" for x in s["weaknesses"])
+    others = "".join(f'<a class="mini" href="burj-{x["slug"]}.html">{esc(x["name"])}</a>'
+                     for x in SIGNS if x["slug"] != s["slug"])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), (s["name"], None)])}
+<h1 class="astro-h1">برج {esc(s["name"])} — الصفات والتوافق وتوقعات اليوم</h1>
+<p class="astro-sub">{esc(s["dates"])} · العنصر {esc(el["name"].replace("الأبراج ", ""))} · يحكمه {esc(s["ruler"])} · رمزه {esc(s["symbol"])}</p>
+<div class="hz">
+<div class="hz-head"><h2>توقعات اليوم — {esc(o["date"])}</h2><span class="hz-energy">الطاقة {o["energy"]}/5</span></div>
+<p class="hz-main">{esc(o["gen"])}</p>
+<div class="hz-grid">
+<div><h3>الحب</h3><p>{esc(o["love"])}</p></div>
+<div><h3>العمل</h3><p>{esc(o["work"])}</p></div>
+<div><h3>المال</h3><p>{esc(o["money"])}</p></div>
+</div>
+<div class="hz-grid">
+<div><h3>هذا الأسبوع</h3><p>{esc(o["week"])}</p></div>
+<div><h3>هذا الشهر</h3><p>{esc(o["month"])}</p></div>
+<div><h3>القمر اليوم</h3><p>{esc(ph)} — عمر القمر {age} يومًا.</p></div>
+</div>
+</div>
+<h2>صفات برج {esc(s["name"])}</h2>
+<p>{esc(s["traits"])}</p>
+<div class="two"><div><h3>أقوى ما فيه</h3><ul class="ticks">{strengths}</ul></div>
+<div><h3>ما يحتاج ضبطه</h3><ul class="crosses">{weaknesses}</ul></div></div>
+<h2>التوافق</h2>
+<p><b>أفضل توافق:</b> {comp(s["best"], "good")}</p>
+<p><b>توافق جيد:</b> {comp(s["good"], "good")}</p>
+<p><b>يحتاج مجهودًا:</b> {comp(s["hard"], "hard")}</p>
+<p><a class="more" href="compatibility.html">جدول التوافق الكامل بين الأبراج</a></p>
+<h2>الحب والعمل والمال</h2>
+<div class="three"><div><h3>الحب</h3><p>{esc(s["love"])}</p></div>
+<div><h3>العمل</h3><p>{esc(s["work"])}</p></div>
+<div><h3>المال</h3><p>{esc(s["money"])}</p></div></div>
+<p class="astro-line">عنصره: <a href="element-{el["slug"]}.html">{esc(el["name"])}</a> · القمر اليوم: {esc(ph)} · يومه المفضل {esc(s["lucky_day"])} ورقمه {s["lucky_num"]}</p>
+{disclaimer()}
+<div class="sec-title"><h2>بقية الأبراج</h2></div>
+<div class="minis">{others}</div>
+<p class="more-links"><a href="astro.html">كل توقعات اليوم</a> · <a href="astronomy.html">الفلك الحقيقي</a> · <a href="meteors.html">زخات الشهب</a></p>"""
+
+
+def element_body(e):
+    signs = "".join(
+        f'<a class="acard" href="burj-{x["slug"]}.html"><div class="ac-head">'
+        f'<span class="ac-name">{esc(x["name"])}</span><span class="ac-el">{esc(x["dates"])}</span></div>'
+        f'<p class="sc-today">{esc(x["traits"][:100])}…</p></a>'
+        for x in (BY_SLUG[k] for k in e["signs"]))
+    pairs = "".join(
+        f'<div class="pair"><h3>{esc(EL_BY[k]["name"])}</h3><p>{esc(v)}</p></div>'
+        for k, v in e["with"].items())
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), (e["name"], None)])}
+<h1 class="astro-h1">{esc(e["name"])}</h1>
+<p class="astro-sub">{esc(e["short"])}</p>
+<p class="astro-lead">{esc(e["desc"])}</p>
+<div class="sec-title"><h2>أبراج {esc(e["name"].replace("الأبراج ", ""))}</h2></div>
+<div class="agrid">{signs}</div>
+<div class="sec-title"><h2>علاقتها بالعناصر الأخرى</h2></div>
+<div class="pairs">{pairs}</div>
+{disclaimer()}
+<p class="more-links"><a href="astro.html">كل الأبراج والتوقعات</a> · <a href="compatibility.html">جدول التوافق</a></p>"""
+
+
+def next_events(d):
+    ev = [{"date": s["peak"], "name": s["name"], "kind": "زخة شهب"} for s in AST["showers"]]
+    ev += [{"date": e["date"], "name": e["type"],
+            "kind": "كسوف" if "شمس" in e["type"] else "خسوف"} for e in AST["eclipses2026"]]
+    ev.sort(key=lambda x: x["date"])
+    return [x for x in ev if x["date"] >= d.isoformat()]
+
+
+def hub_body(d):
+    ph, _ = moon_phase(d)
+    fut = next_events(d)
+    nxt = fut[0]["name"] if fut else "لا حدث قريب"
+    els = "".join(
+        f'<a class="ecard" href="element-{e["slug"]}.html"><b>{esc(e["name"])}</b>'
+        f'<span>{esc(e["short"])}</span></a>' for e in ELEMENTS)
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", None)])}
+<h1 class="astro-h1">عالم الفلك والأبراج</h1>
+<p class="astro-lead">توقعات الأبراج اليومية والأسبوعية والشهرية، وصفات الأبراج والتوافق بينها، والعناصر الأربعة. ومعها قسم منفصل للفلك الحقيقي: الكواكب والنجوم والمجرات والكسوف وزخات الشهب والأحداث الفلكية القادمة.</p>
+<div class="hz">
+<div class="hz-head"><h2>توقعات اليوم — {esc(ar_day(d))}</h2><span class="hz-energy">القمر: {esc(ph)}</span></div>
+<p class="hz-main">اختر برجك من القائمة، وسطر توقع اليوم مكتوب تحت اسم كل برج. التوقعات تتغير مع كل يوم جديد.</p>
+</div>
+<div class="sec-title"><h2>توقعات الأبراج اليوم</h2><span class="count">12 برجًا</span></div>
+<div class="agrid">{sign_cards(d=d)}</div>
+<div class="sec-title"><h2>العناصر الأربعة</h2></div>
+<div class="egrid">{els}</div>
+<div class="sec-title"><h2>من قسم الفلك</h2></div>
+<div class="cgrid"><div class="cbox"><h3>الفلك الحقيقي</h3><ul>
+<li><a href="astronomy.html">الكواكب والنجوم والمجرات</a><span class="ct">أساسيات علمية</span></li>
+<li><a href="eclipses.html">الكسوف والخسوف</a><span class="ct">كسوف 2026</span></li>
+<li><a href="meteors.html">زخات الشهب 2026</a><span class="ct">مواعيد الذروة</span></li>
+<li><a href="calendar.html">الأحداث الفلكية القادمة</a><span class="ct">أقرب حدث: {esc(nxt)}</span></li>
+<li><a href="moon.html">أطوار القمر</a><span class="ct">اليوم: {esc(ph)}</span></li>
+</ul></div>
+<div class="cbox"><h3>التنجيم</h3><ul>
+<li><a href="compatibility.html">التوافق بين الأبراج</a><span class="ct">جدول كامل</span></li>
+<li><a href="planets.html">الكواكب في التنجيم</a><span class="ct">دلالات الأجرام</span></li>
+<li><a href="chinese.html">الأبراج الصينية</a><span class="ct">12 حيوانًا</span></li>
+<li><a href="moon.html">القمر وأطواره في التنجيم</a><span class="ct">دلالة الطور</span></li>
+</ul></div></div>
+{disclaimer()}"""
+
+
+def calendar_body(d):
+    rows = "".join(
+        f'<tr><td>{esc(ar_iso(x["date"]))}</td><td>{esc(x["name"])}</td><td>{esc(x["kind"])}</td></tr>'
+        for x in next_events(d)[:12])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("الأحداث الفلكية", None)])}
+<h1 class="astro-h1">الأحداث الفلكية القادمة</h1>
+<p class="astro-lead">مواعيد الكسوف والخسوف وزخات الشهب في 2026 وما بعده، بالتواريخ المنشورة في المصادر العلمية المذكورة أسفل الصفحة.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>التاريخ</th><th>الحدث</th><th>النوع</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="astro-line">القائمة محدثة بتاريخ {esc(ar_day(d))}، وتُعاد مع كل بناء للموقع.</p>
+<h2>المصادر</h2>
+<ul class="sources">
+<li><a href="{esc(AST["eclipse_source"]["url"])}" target="_blank" rel="noopener nofollow">{esc(AST["eclipse_source"]["name"])}</a></li>
+<li><a href="{esc(AST["shower_source"]["url"])}" target="_blank" rel="noopener nofollow">{esc(AST["shower_source"]["name"])}</a></li>
+</ul>
+{disclaimer()}"""
+
+
+def eclipses_body():
+    rows = "".join(
+        f'<tr><td>{esc(ar_iso(e["date"]))}</td><td>{esc(e["type"])}</td><td>{esc(e["note"])}</td></tr>'
+        for e in AST["eclipses2026"])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("الكسوف والخسوف", None)])}
+<h1 class="astro-h1">الكسوف والخسوف في 2026</h1>
+<p class="astro-lead">أربعة أحداث في 2026: كسوفان للشمس وخسوفان للقمر، بالتواريخ المعتمدة في جداول وكالة ناسا.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>التاريخ</th><th>الحدث</th><th>ملاحظة</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="astro-line">المصدر: <a href="{esc(AST["eclipse_source"]["url"])}" target="_blank" rel="noopener nofollow">{esc(AST["eclipse_source"]["name"])}</a></p>
+<h2>الفرق بين الكسوف والخسوف</h2>
+<p>الكسوف يحدث عندما يمر القمر بين الأرض والشمس فيحجب ضوءها عن منطقة على الأرض، ويكون كليًا أو حلقيًا أو جزئيًا. الخسوف يحدث عندما تدخل الأرض بين الشمس والقمر فيقع القمر في ظل الأرض، ويكون كليًا أو جزئيًا.</p>
+<p class="warn-line">تحذير السلامة: لا يُنظر إلى الشمس بالعين المجردة في أي كسوف جزئي أو حلقي. استخدم نظارات كسوف معتمدة فقط.</p>
+{disclaimer()}"""
+
+
+def meteors_body():
+    rows = "".join(
+        f'<tr><td>{esc(s["name"])}</td><td>{esc(ar_iso(s["peak"]))}</td>'
+        f'<td>{esc(ar_iso(s["from"]))} — {esc(ar_iso(s["to"]))}</td>'
+        f'<td>{s["rate"]}</td><td>{esc(s["note"])}</td></tr>' for s in AST["showers"])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("زخات الشهب", None)])}
+<h1 class="astro-h1">زخات الشهب 2026 و2027</h1>
+<p class="astro-lead">مواعيد ذروة الزخات الرئيسية ونطاق ظهورها والمعدل المتوقع في الساعة تحت سماء مظلمة، بالتواريخ المنشورة في تقويم مرصد غرينتش الملكي.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الزخة</th><th>ذروتها</th><th>فترة النشاط</th><th>معدل/ساعة</th><th>ملاحظة</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="astro-line">المصدر: <a href="{esc(AST["shower_source"]["url"])}" target="_blank" rel="noopener nofollow">{esc(AST["shower_source"]["name"])}</a></p>
+<h2>كيف تراقب زخة شهب</h2>
+<p>ابعد عن إضاءة المدينة واتجه إلى مكان مفتوح. اترك عينك ربع ساعة حتى تتأقلم مع الظلام، ثم انظر إلى السماء كاملة لا إلى نقطة واحدة. لا تحتاج تلسكوبًا، والعين المجردة أفضل. أفضل وقت عادة بعد منتصف الليل حتى قبل الفجر.</p>
+{disclaimer()}"""
+
+
+def astronomy_body(d):
+    ph, age = moon_phase(d)
+    planets = "".join(f'<li><b>{esc(p["name"])}</b> — {esc(p["note"])}</li>' for p in AST["planets"])
+    phases = "".join(f'<tr><td>{esc(p["name"])}</td><td>{esc(p["note"])}</td></tr>'
+                     for p in AST["moon_phases"])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("الفلك", None)])}
+<h1 class="astro-h1">الفلك: الكواكب والنجوم والمجرات</h1>
+<p class="astro-lead">هذا القسم للفلك الحقيقي لا للتنجيم: كواكب المجموعة الشمسية، والنجوم والمجرات، وأطوار القمر، والكسوف وزخات الشهب بمواعيدها العلمية.</p>
+<h2>المجموعة الشمسية</h2>
+<ul class="planets">{planets}</ul>
+<h2>النجوم والمجرات</h2>
+<p>الشمس نجم عادي في مجرة درب التبانة، وهي مجرة حلزونية تضم مئات المليارات من النجوم. تبعد الشمس عن مركز المجرة نحو 26 ألف سنة ضوئية، وتدور حوله دورة كاملة في مئات الملايين من السنين. السنة الضوئية وحدة قياس للمسافات الشاسعة بين النجوم لا للزمن.</p>
+<p>تتشكل النجوم من سحب غاز وغبار، وتقضي معظم عمرها في اندماج الهيدروجين إلى هيليوم في قلبها. النجوم الأثقل تنتهي انفجارًا عظيمًا، والنجوم القريبة من كتلة الشمس تنتهي أقزامًا بيضاء بعد مرحلة العملاق الأحمر.</p>
+<h2>أطوار القمر</h2>
+<p>اليوم القمري هو {esc(ph)}، وعمر القمر نحو {age} يومًا من شهر قمري يبلغ 29.53 يومًا.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الطور</th><th>الوصف</th></tr></thead><tbody>{phases}</tbody></table></div>
+<h2>الأحداث الفلكية</h2>
+<ul class="links-list">
+<li><a href="eclipses.html">الكسوف والخسوف في 2026</a></li>
+<li><a href="meteors.html">زخات الشهب 2026 و2027</a></li>
+<li><a href="calendar.html">الأحداث الفلكية القادمة</a></li>
+<li><a href="moon.html">أطوار القمر في العلم والتنجيم</a></li>
+</ul>
+<p class="astro-line">أخبار الوكالات الفضائية تُنشر كأخبار عادية بمصادرها وتظهر في <a href="index.html">الصفحة الرئيسية</a>.</p>
+{disclaimer()}"""
+
+
+AST_PLANETS = [
+ {"name": "الشمس", "astro": "الذات والهوية", "meaning": "يُقال إنها تمثل الشخصية الظاهرة والحيوية والرغبة في التقدير."},
+ {"name": "القمر", "astro": "المشاعر والأمان", "meaning": "تُنسب إليها الحاجة العاطفية والحدس والعلاقة بالبيت والأم."},
+ {"name": "عطارد", "astro": "التفكير والتواصل", "meaning": "يُربط بالكلام والكتابة والتعلّم والحركة اليومية."},
+ {"name": "الزهرة", "astro": "الحب والجمال", "meaning": "تُربط بالميل العاطفي والذوق والقيم والمال المكتسب."},
+ {"name": "المريخ", "astro": "الطاقة والاندفاع", "meaning": "يُربط بالشجاعة والغضب والقدرة على المواجهة والبدء."},
+ {"name": "المشتري", "astro": "التوسع والحظ", "meaning": "يُربط بالنمو والمعرفة والسفر والفرص الكبيرة."},
+ {"name": "زحل", "astro": "الحدود والمسؤولية", "meaning": "يُربط بالانضباط والصبر والالتزام ونتائج الجهد الطويل."},
+ {"name": "أورانوس", "astro": "التغيير المفاجئ", "meaning": "يُربط بالتمرد والابتكار والتحولات غير المتوقعة."},
+ {"name": "نبتون", "astro": "الخيال والحدس", "meaning": "يُربط بالأحلام والفنون والحساسية المفرطة."},
+ {"name": "بلوتو", "astro": "التحول العميق", "meaning": "يُربط بالسلطة والتجدد والانقلابات الكبيرة في الحياة."},
+]
+
+
+def planets_astro_body():
+    rows = "".join(f'<tr><td>{esc(p["name"])}</td><td>{esc(p["astro"])}</td><td>{esc(p["meaning"])}</td></tr>'
+                   for p in AST_PLANETS)
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("الكواكب في التنجيم", None)])}
+<h1 class="astro-h1">الكواكب في التنجيم ودلالاتها</h1>
+<p class="astro-lead">في التنجيم تُنسب دلالات إلى الأجرام لا علاقة لها بعلم الفلك، وهي جزء من المعتقدات الفلكية الشائعة ويُنشر هنا للترفيه. للفلك الحقيقي <a href="astronomy.html">اذهب إلى قسم الفلك</a>.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الجرم</th><th>دلالته في التنجيم</th><th>ما يُقال عنه</th></tr></thead><tbody>{rows}</tbody></table></div>
+{disclaimer()}"""
+
+
+def chinese_body():
+    rows = "".join(f'<tr><td>{esc(c["animal"])}</td><td>{esc(c["years"])}</td></tr>' for c in AST["chinese"])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("الأبراج الصينية", None)])}
+<h1 class="astro-h1">الأبراج الصينية</h1>
+<p class="astro-lead">دورة من 12 حيوانًا تتكرر كل 12 سنة، ولكل سنة حيوانها. السنة الصينية تبدأ مع أول قمر جديد في نهاية يناير أو فبراير، لا في أول يناير.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الحيوان</th><th>سنواته الميلادية</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="astro-line">2026 هو عام الحصان في التقويم الصيني.</p>
+{disclaimer()}"""
+
+
+def moon_body(d):
+    ph, age = moon_phase(d)
+    rows = "".join(f'<tr><td>{esc(p["name"])}</td><td>{esc(p["note"])}</td></tr>' for p in AST["moon_phases"])
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("أطوار القمر", None)])}
+<h1 class="astro-h1">أطوار القمر: في العلم وفي التنجيم</h1>
+<p class="astro-lead">القمر اليوم في طور {esc(ph)} وعمره نحو {age} يومًا. الأطوار ظاهرة فلكية حقيقية سببها موقع القمر بين الأرض والشمس، أما الدلالات المنسوبة إليها في التنجيم فهي معتقدات شائعة.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الطور</th><th>الوصف الفلكي</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>الشهر القمري</h2>
+<p>يستغرق الشهر القمري 29.53 يومًا تقريبًا بين محاقين، وهو أقصر من الشهر الميلادي، ولذلك يقع أحيانًا بدران في شهر ميلادي واحد، ويُسمى الثاني القمر الأزرق.</p>
+<h2>دلالات الأطوار في التنجيم</h2>
+<p>يُقال إن المحاق وقت للتخطيط والبدايات، والهلال المتزايد وقت للدفع إلى الأمام، والتربيع الأول وقت القرار، والبدر وقت الذروة والظهور، والأحدب المتناقص وقت التنظيم، والتربيع الأخير وقت المراجعة، والهلال المتناقص وقت التخلي عن ما انتهى. هذه دلالات معتقدة لا علمية.</p>
+{disclaimer()}"""
+
+
+def compatibility_body():
+    head = "".join(f"<th>{esc(s['name'])}</th>" for s in SIGNS)
+    rows = []
+    for a in SIGNS:
+        cells = []
+        for b in SIGNS:
+            if a["slug"] == b["slug"]:
+                cells.append('<td class="self">—</td>')
+            elif b["name"] in a["best"]:
+                cells.append('<td class="c-best">ممتاز</td>')
+            elif b["name"] in a["good"]:
+                cells.append('<td class="c-good">جيد</td>')
+            elif b["name"] in a["hard"]:
+                cells.append('<td class="c-hard">مجهود</td>')
+            else:
+                cells.append('<td class="c-mid">عادي</td>')
+        rows.append(f'<tr><th>{esc(a["name"])}</th>{"".join(cells)}</tr>')
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("التوافق", None)])}
+<h1 class="astro-h1">التوافق بين الأبراج</h1>
+<p class="astro-lead">جدول التوافق كما يُذكر في المعتقدات الفلكية الشائعة: الأبراج من نفس العنصر أو العناصر المتوافقة تُعدّ أسهل في العلاقة، والمتقابلة تحتاج مجهودًا أكبر. هذا تصنيف ترفيهي لا حكم على أي علاقة حقيقية.</p>
+<div class="tablewrap"><table class="atable compat"><thead><tr><th>البرج</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<div class="legend"><span class="c-best">ممتاز</span><span class="c-good">جيد</span><span class="c-mid">عادي</span><span class="c-hard">يحتاج مجهودًا</span></div>
+<h2>قاعدة العناصر</h2>
+<p>النار تتفق مع الهواء لأن الهواء يغذيها، والتراب يتفق مع الماء لأن الماء يخصب التراب. النار مع الماء والنار مع التراب علاقات تحتاج صبرًا، والهواء مع الماء يحتاج ترجمة دائمة بين الفكر والشعور.</p>
+<div class="egrid">{"".join(f'<a class="ecard" href="element-{e["slug"]}.html"><b>{esc(e["name"])}</b><span>{esc(e["short"])}</span></a>' for e in ELEMENTS)}</div>
+{disclaimer()}"""
+
+
+def build(articles, breaking=""):
+    d = today()
+    pages = []
+    def write(name, title, desc, body, ld=None):
+        with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
+            f.write(page(title, desc, name, body, ld, breaking))
+        pages.append(name)
+
+    for s in SIGNS:
+        el = EL_BY[s["element"]]
+        ld = {"@context": "https://schema.org", "@type": "WebPage",
+              "@id": f"{SITE}/burj-{s['slug']}.html#page",
+              "url": f"{SITE}/burj-{s['slug']}.html",
+              "name": f"برج {s['name']} — الصفات والتوافق وتوقعات اليوم",
+              "description": f"برج {s['name']} ({s['dates']}): الصفات ونقاط القوة والضعف والتوافق وتوقعات اليوم والأسبوع والشهر.",
+              "inLanguage": "ar",
+              "isPartOf": {"@id": SITE + "/#website"},
+              "about": [{"@type": "Thing", "name": f"برج {s['name']}"},
+                        {"@type": "Thing", "name": el["name"]}],
+              "publisher": {"@id": SITE + "/#organization"}}
+        write(f"burj-{s['slug']}.html",
+              f"برج {s['name']} — الصفات والتوافق وتوقعات اليوم | هلا بالخليج",
+              f"برج {s['name']} ({s['dates']}): الصفات وقوة الشخصية والتوافق مع بقية الأبراج وتوقعات اليوم والأسبوع والشهر.",
+              sign_body(s, d), ld)
+    for e in ELEMENTS:
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "@id": f"{SITE}/element-{e['slug']}.html#page",
+              "url": f"{SITE}/element-{e['slug']}.html",
+              "name": e["name"], "description": e["desc"], "inLanguage": "ar",
+              "isPartOf": {"@id": SITE + "/#website"},
+              "mainEntity": {"@type": "ItemList", "numberOfItems": len(e["signs"]),
+                             "itemListElement": [
+                                 {"@type": "ListItem", "position": i + 1,
+                                  "url": f"{SITE}/burj-{k}.html",
+                                  "name": BY_SLUG[k]["name"]} for i, k in enumerate(e["signs"])]},
+              "publisher": {"@id": SITE + "/#organization"}}
+        write(f"element-{e['slug']}.html",
+              f"{e['name']} — {e['short']} | هلا بالخليج",
+              f"{e['name']}: {e['short']}، وصفاتها وعلاقتها ببقية العناصر في التنجيم.", element_body(e), ld)
+
+    write("astro.html", "عالم الفلك والأبراج — توقعات اليوم والتوافق | هلا بالخليج",
+          "توقعات الأبراج اليومية والأسبوعية والشهرية، صفات الأبراج والتوافق والعناصر الأربعة، وقسم للفلك الحقيقي.",
+          hub_body(d),
+          {"@context": "https://schema.org", "@type": "CollectionPage",
+           "@id": f"{SITE}/astro.html#page", "url": f"{SITE}/astro.html",
+           "name": "عالم الفلك والأبراج", "inLanguage": "ar",
+           "isPartOf": {"@id": SITE + "/#website"},
+           "publisher": {"@id": SITE + "/#organization"}})
+    write("astronomy.html", "الفلك: الكواكب والنجوم والمجرات | هلا بالخليج",
+          "الفلك الحقيقي: كواكب المجموعة الشمسية والنجوم والمجرات وأطوار القمر والكسوف وزخات الشهب.",
+          astronomy_body(d))
+    write("eclipses.html", "الكسوف والخسوف في 2026 — المواعيد | هلا بالخليج",
+          "مواعيد الكسوف والخسوف في 2026 بالتواريخ المعتمدة عند ناسا.", eclipses_body())
+    write("meteors.html", "زخات الشهب 2026 و2027 — مواعيد الذروة | هلا بالخليج",
+          "مواعيد ذروة زخات الشهب في 2026 و2027 ونطاق ظهورها ومعدلها في الساعة.", meteors_body())
+    write("calendar.html", "الأحداث الفلكية القادمة — مواعيد مؤكدة | هلا بالخليج",
+          "أقرب الأحداث الفلكية القادمة: كسوف وخسوف وزخات شهب، بتواريخ من مصادر علمية.", calendar_body(d))
+    write("moon.html", "أطوار القمر في العلم والتنجيم | هلا بالخليج",
+          "أطوار القمر الثمانية ووصفها الفلكي ودلالاتها في التنجيم، مع طور القمر اليوم.", moon_body(d))
+    write("planets.html", "الكواكب في التنجيم ودلالاتها | هلا بالخليج",
+          "دلالات الشمس والقمر والكواكب في التنجيم كما تُذكر في المعتقدات الفلكية الشائعة.",
+          planets_astro_body())
+    write("chinese.html", "الأبراج الصينية — 12 حيوانًا وسنواتها | هلا بالخليج",
+          "الأبراج الصينية الاثنا عشر وسنواتها الميلادية، ودورة الـ12 سنة.", chinese_body())
+    write("compatibility.html", "التوافق بين الأبراج — جدول كامل | هلا بالخليج",
+          "جدول التوافق بين الأبراج الاثني عشر: ممتاز وجيد وعادي ويحتاج مجهودًا، وقاعدة العناصر.",
+          compatibility_body())
+    return pages
