@@ -725,7 +725,7 @@ def render_article(a, breaking, related):
 <article class="art">
 <div class="chips">{country_chip}<span class="chip">{esc(a["section"])}</span></div>
 <h1>{esc(a["title"])}</h1>
-<p class="byline">بقلم <b><span class="notranslate" translate="no">{esc(a["persona"])}</span></b> · <span class="notranslate" translate="no">محرر افتراضي – هلا بالخليج</span> · قسم {esc(a["section"])}</p>
+<p class="byline"><span class="notranslate" translate="no">بقلم {esc(a["persona"])} · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</span></p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
@@ -1106,7 +1106,7 @@ def main():
     os.makedirs(IMG_DIR, exist_ok=True)
 
     latest = articles[0]
-    breaking = f'<a href="article-{latest["slug"]}.html">{nt(esc(latest["title"]))}</a>'
+    breaking = f'<a href="article-{latest["slug"]}.html">{esc(latest["title"])}</a>'
 
     for a in articles:
         if a.get("photo"):
