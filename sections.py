@@ -103,7 +103,7 @@ COUNTRIES = [("sa", "السعودية"), ("ae", "الإمارات"), ("qa", "ق�
 
 def card(a):
     return (f'<a class="ncard" data-country="{a["country_key"]}" href="article-{a["slug"]}.html">'
-            f'<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">'
+            f'<img src="img/t/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="600" height="338">'
             f'<div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span>'
             f'<span class="chip">{esc(a["section"])}</span></div>'
             f'<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>'

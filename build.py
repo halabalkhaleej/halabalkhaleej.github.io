@@ -733,7 +733,7 @@ def render_article(a, breaking, related):
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
-<figure class="hero"><img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" width="1200" height="675"><figcaption>{fig_caption}</figcaption></figure>
+<figure class="hero"><img src="img/t/{a["slug"]}.jpg" loading="lazy" alt="{esc(a["image_alt"])}" width="600" height="338"><figcaption>{fig_caption}</figcaption></figure>
 {''.join(body)}
 <h2>المصادر</h2>
 <ul class="sources">{''.join(src_items)}</ul>
@@ -802,7 +802,7 @@ def render_home(articles, breaking):
     cards = []
     for a in articles:
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
-<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
+<img src="img/t/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="600" height="338">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
 <h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
@@ -1034,7 +1034,7 @@ def render_topic(articles, slug, breaking):
     cards = []
     for a in rows:
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
-<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
+<img src="img/t/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="600" height="338">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
 <h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
@@ -1071,7 +1071,7 @@ def render_country(articles, key, breaking):
     cards = []
     for a in rows:
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
-<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
+<img src="img/t/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="600" height="338">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
 <h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
@@ -1117,6 +1117,8 @@ def main():
         articles = json.load(f)
     articles.sort(key=lambda a: a["published"], reverse=True)
     os.makedirs(IMG_DIR, exist_ok=True)
+    import thumbs as _thumbs
+    _thumbs.build_all()
 
     latest = articles[0]
     breaking = f'<a href="article-{latest["slug"]}.html">{esc(latest["title"])}</a>'
