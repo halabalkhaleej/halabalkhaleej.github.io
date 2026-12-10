@@ -162,8 +162,8 @@ def section_body(sec, articles):
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="sections.html">الأقسام</a> ‹ <span>{esc(sec["name"])}</span></p>
 <h1 class="astro-h1">{esc(sec["name"])}</h1>
 <p class="astro-lead">{esc(sec["lead"])}</p>
-{filter_bar(rows)}
-<div class="sec-title"><h2>آخر ما نُشر</h2><span class="count" id="seccount">{len(rows)} خبرًا</span></div>
+{filter_bar(rows) if rows else ""}
+{('<div class="sec-title"><h2>آخر ما نُشر</h2><span class="count" id="seccount">' + str(len(rows)) + ' خبرًا</span></div>') if rows else '<div class="sec-title"><h2>عن هذا القسم</h2></div>'}
 <div class="newsgrid" id="secgrid">{cards}</div>
 <div class="sec-title"><h2>روابط رسمية</h2></div>
 <div class="cgrid"><div class="cbox"><h3>الجهات الرسمية</h3><ul>{offs}</ul></div>
