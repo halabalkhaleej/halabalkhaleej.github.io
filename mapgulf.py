@@ -82,7 +82,7 @@ def build_svg(articles):
     placed = []
     FS = 10.5
     # مدن صغيرة قريبة جدًا من بعضها في الإمارات: النقطة موجودة والتسمية عند المرور بالماوس
-    NO_LABEL = {"ajman", "umm-al-quwain", "fujairah", "ras-al-khaimah"}
+    NO_LABEL = {"ajman", "umm-al-quwain", "fujairah", "ras-al-khaimah", "sharjah"}
 
     def fits(box):
         for b in placed:
