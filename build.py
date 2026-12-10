@@ -861,6 +861,7 @@ def render_home(articles, breaking):
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>حسب الدولة</h2></div>
 <div class="cgrid" id="sa">{country_boxes}</div>
+<p class="astro-line"><a href="cities.html"><b>مدن الخليج</b></a> — 21 صفحة مدينة في السعودية والإمارات وقطر وعُمان · <a href="map.html">خريطة الخليج</a> · <a href="sections.html">كل الأقسام</a></p>
 {ad_slot("footer")}
 </div>
 """
@@ -1093,6 +1094,7 @@ def render_topic(articles, slug, breaking):
 
 def render_country(articles, key, breaking):
     c = COUNTRIES[key]
+    c_key = key
     rows = [a for a in articles if a["country_key"] == key]
     cards = []
     for a in rows:
@@ -1132,10 +1134,26 @@ def render_country(articles, key, breaking):
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
 <div class="cgrid"><div class="cbox"><h3>تغطية الدول الأربع</h3><ul>{others}</ul></div></div>
+{cities_line(c_key)}
 {ad_slot("footer")}
 </div>
 """
     return top + body + SHELL_FOOT
+
+
+def cities_line(key):
+    """سطر روابط لمدن الدولة من cities.json — يربط صفحات الدول بالمدن."""
+    import json as _json
+    path = os.path.join(HERE, "cities.json")
+    try:
+        data = _json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return ""
+    rows = [c for c in data if c.get("country") == key]
+    if not rows:
+        return ""
+    links = " · ".join(f'<a href="city-{esc(c["slug"])}.html">{esc(c["name"])}</a>' for c in rows)
+    return f'<p class="astro-line"><b>مدن {esc(COUNTRIES[key]["name"])}:</b> {links}</p>'
 
 
 def normalize_seo():
