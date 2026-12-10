@@ -7,7 +7,7 @@ writes article-<slug>.html, img/<slug>.jpg and index.html.
 """
 import json
 import math, os, html, re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1363,6 +1363,8 @@ def main():
                 .replace(">", "&gt;").replace('"', "&quot;"))
 
     now = datetime.now(timezone.utc)
+    window = timedelta(hours=48)
+    cutoff = now - window
     recent = []
     for a in articles:
         try:
@@ -1371,7 +1373,9 @@ def main():
             continue
         if pub.tzinfo is None:
             pub = pub.replace(tzinfo=timezone.utc)
-        if (now - pub).total_seconds() <= 48 * 3600:
+        # نافذة متجددة 48 ساعة: الأقدم من كده يخرج من خريطة الأخبار،
+        # والمؤرخ في المستقبل بأكثر من النافذة (تاريخ غلط) ما يدخلش ويقعد فيها للأبد
+        if cutoff <= pub <= now + window:
             recent.append((pub, a))
     recent.sort(key=lambda x: x[0], reverse=True)
 
@@ -1398,7 +1402,8 @@ def main():
     # الصور المصغّرة تتولد بعد تركيب صور المقالات، وإلا المقال الجديد يطلع بلا صورة في القوائم
     _thumbs.build_all()
     normalize_seo()
-    print(f"built {len(articles)} articles, news sitemap {len(recent)} urls")
+    print(f"built {len(articles)} articles, news sitemap {len(recent)} urls "
+          f"(window {window} from {cutoff.isoformat(timespec='minutes')})")
 
 
 if __name__ == "__main__":
