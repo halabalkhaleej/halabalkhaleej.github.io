@@ -627,7 +627,7 @@ def render_article(a, breaking, related):
             '<p class="reltopics">ملفات مرتبطة: ' + topic_chips(a) + "</p>"
         )
     rel = "".join(
-        f'<li><a href="article-{r["slug"]}.html">{nt(esc(r["title"]))}</a></li>' for r in related
+        f'<li><a href="article-{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related
     )
     page_url = f'{SITE_URL}/article-{a["slug"]}.html'
     img_url = f'{SITE_URL}/img/{a["slug"]}.jpg'
@@ -724,7 +724,7 @@ def render_article(a, breaking, related):
     art = f"""<div class="wrap">
 <article class="art">
 <div class="chips">{country_chip}<span class="chip">{esc(a["section"])}</span></div>
-<h1>{nt(esc(a["title"]))}</h1>
+<h1>{esc(a["title"])}</h1>
 <p class="byline">بقلم <b><span class="notranslate" translate="no">{esc(a["persona"])}</span></b> · <span class="notranslate" translate="no">محرر افتراضي – هلا بالخليج</span> · قسم {esc(a["section"])}</p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
@@ -796,7 +796,7 @@ def render_home(articles, breaking):
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
 <img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
-<h3>{nt(esc(a["title"]))}</h3><p>{esc(a["dek"])}</p>
+<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
 
     def by_country(key):
@@ -804,7 +804,7 @@ def render_home(articles, breaking):
         if not rows:
             return ""
         items = "".join(
-            f'<li><a href="article-{a["slug"]}.html">{nt(esc(a["title"]))}</a>'
+            f'<li><a href="article-{a["slug"]}.html">{esc(a["title"])}</a>'
             f'<span class="ct">{esc(a["section"])} · {ar_date(a["published"])}</span></li>' for a in rows
         )
         return f'<div class="cbox"><h3>{esc(rows[0]["country"])}</h3><ul>{items}</ul></div>'
@@ -1027,7 +1027,7 @@ def render_topic(articles, slug, breaking):
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
 <img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
-<h3>{nt(esc(a["title"]))}</h3><p>{esc(a["dek"])}</p>
+<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
 
     others = "".join(
@@ -1064,7 +1064,7 @@ def render_country(articles, key, breaking):
         cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
 <img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
 <div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
-<h3>{nt(esc(a["title"]))}</h3><p>{esc(a["dek"])}</p>
+<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
 <span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
 
     others = "".join(
