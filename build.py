@@ -15,6 +15,36 @@ IMG_DIR = os.path.join(HERE, "img")
 SITE_URL = "https://halabalkhaleej.github.io"
 SITE_NAME = "هلا بالخليج"
 
+# ===== مفاتيح الإعلانات =====
+# ADS_ENABLED هو المفتاح الوحيد: False = مفيش أي كود إعلانات في أي صفحة.
+# لما أدسنس يوافق: حط ADS_CLIENT = "ca-pub-..." و ADS_ENABLED = True وخلاص.
+ADS_ENABLED = False
+ADS_CLIENT = ""
+ADS_SLOTS = {
+    "leaderboard": "",
+    "infeed": "",
+    "article": "",
+}
+
+
+def ad_slot(kind):
+    """صندوق إعلان محجوز المساحة. بيرجع نص فاضي لو المفتاح مقفول."""
+    if not ADS_ENABLED:
+        return ""
+    ph = "" if ADS_CLIENT else " ad-ph"
+    if ADS_CLIENT:
+        inner = (
+            f'<ins class="adsbygoogle" style="display:block" '
+            f'data-ad-client="{ADS_CLIENT}" data-ad-slot="{ADS_SLOTS.get(kind, "")}" '
+            f'data-ad-format="auto" data-full-width-responsive="true"></ins>'
+            '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>'
+        )
+    else:
+        inner = '<span class="adph">مساحة إعلان — ' + kind + '</span>'
+    return ('<div class="adslot ad-' + kind + ph + '" data-ad="' + kind + '">'
+            '<span class="adlabel">إعلان</span>' + inner + '</div>')
+
+
 STATIC_PAGES = ["about.html", "contact.html", "editorial.html", "privacy.html",
                 "terms.html", "corrections.html", "disclaimer.html"]
 
@@ -507,13 +537,26 @@ def render_article(a, breaking, related):
         )
     body = []
     body.append(f'<p class="lead">{esc(a["lead"])}</p>')
+    inline_done = False
+    mid_done = False
     for h2, key in (("التفاصيل", "details"), ("الخلفية", "background"), ("أثر الخبر", "impact")):
         paras = a.get(key) or []
         if not paras:
             continue
+        if key != "details" and not inline_done:
+            body.append(ad_slot("article-inline"))
+            inline_done = True
         body.append(f'<h2>{h2}</h2>')
-        for p in paras:
+        for i, p in enumerate(paras):
             body.append(f"<p>{esc(p)}</p>")
+            if key == "details" and i == 1:
+                body.append(ad_slot("article-inline"))
+                inline_done = True
+            if not mid_done and ((key == "background" and i == 0) or (key == "impact" and i == 1)):
+                body.append(ad_slot("article-mid"))
+                mid_done = True
+    if not inline_done:
+        body.append(ad_slot("article-inline"))
 
     rel = "".join(
         f'<li><a href="article-{r["slug"]}.html">{esc(r["title"])}</a></li>' for r in related
@@ -576,17 +619,20 @@ def render_article(a, breaking, related):
         extra_head=extra,
         ga_tag=GA_TAG,
     )
+    top += ad_slot("leaderboard")
     art = f"""<div class="wrap">
 <article class="art">
 <div class="chips"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
 <h1>{esc(a["title"])}</h1>
 <p class="byline">بقلم <b>{esc(a["persona"])}</b> · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
+{ad_slot("article-top")}
 <figure class="hero"><img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" width="1200" height="675"><figcaption>{esc(a["image_alt"])}</figcaption></figure>
 {''.join(body)}
 <h2>المصادر</h2>
 <ul class="sources">{''.join(src_items)}</ul>
 <p class="note">هذا الخبر مبني على المصادر المذكورة أعلاه فقط. أي رقم أو تصريح لم يرد في المصادر لا ينشر على الموقع. راجع <a href="editorial.html">سياسة التحرير</a>.</p>
+{ad_slot("article-end")}
 <div class="relbox"><h3>اقرأ أيضًا</h3><ul>{rel}</ul></div>
 <p class="backlink"><a href="index.html">← عودة إلى الرئيسية</a></p>
 </article>
@@ -670,13 +716,15 @@ def render_home(articles, breaking):
         extra_head=home_head(),
         ga_tag=GA_TAG,
     )
+    top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
 <div class="intro"><h2>نبض الخليج.. أخبارك أول بأول</h2>
 <p>تغطية مستمرة للسعودية والإمارات وقطر وسلطنة عُمان: الأخبار الرسمية والقرارات، الاقتصاد والاستثمار، البنية التحتية والخدمات، السياحة والمجتمع، التقنية. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.</p></div>
 <div class="sec-title" id="news"><h2>آخر الأخبار</h2><span class="count">{len(articles)} خبرًا</span></div>
-<div class="newsgrid">{''.join(cards)}</div>
+<div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>حسب الدولة</h2></div>
 <div class="cgrid" id="sa">{country_boxes}</div>
+{ad_slot("footer")}
 </div>
 """
     # ids for nav anchors
@@ -813,13 +861,15 @@ def render_country(articles, key, breaking):
         extra_head=country_head(key, rows),
         ga_tag=GA_TAG,
     )
+    top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
 <div class="intro"><h2>أخبار {esc(c["name"])} اليوم</h2>
 <p>{esc(c["stand"])}</p></div>
 <div class="sec-title" id="news"><h2>آخر أخبار {esc(c["name"])}</h2><span class="count">{len(rows)} خبرًا</span></div>
-<div class="newsgrid">{''.join(cards)}</div>
+<div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
 <div class="cgrid"><div class="cbox"><h3>تغطية الدول الأربع</h3><ul>{others}</ul></div></div>
+{ad_slot("footer")}
 </div>
 """
     return top + body + SHELL_FOOT

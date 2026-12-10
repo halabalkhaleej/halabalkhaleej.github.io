@@ -111,3 +111,19 @@ html{margin-top:0 !important}
 .goog-text-highlight{background:transparent !important;box-shadow:none !important}
 .goog-te-spinner-pos{display:none !important}
 @media(max-width:620px){.langbtn{padding:8px 13px;font-size:12px}}
+
+/* ---- ad slots (مقفولة بمفتاح ADS_ENABLED في build.py) ---- */
+.adslot{position:relative;display:flex;align-items:center;justify-content:center;margin:16px 0;border-radius:10px}
+.adslot .adlabel{position:absolute;top:6px;inset-inline-start:10px;font-size:10px;letter-spacing:.5px;color:#6E6E6E}
+.adslot.ad-ph{background:rgba(255,255,255,.02);border:1px dashed rgba(201,162,39,.35)}
+.adslot .adph{color:#7A7A7A;font-size:12.5px;font-weight:700}
+.ad-leaderboard{min-height:90px}
+.ad-infeed{grid-column:1/-1;min-height:280px}
+.ad-article{min-height:250px}
+@media(max-width:620px){.ad-leaderboard{min-height:100px}.ad-infeed{min-height:250px}.ad-article{min-height:250px}}
+.ad-article-top{min-height:250px}
+.ad-article-inline{min-height:250px}
+.ad-article-mid{min-height:250px}
+.ad-article-end{min-height:250px}
+.ad-footer{min-height:250px}
+@media(max-width:620px){.ad-article-top{display:none}}
