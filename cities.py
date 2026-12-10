@@ -95,8 +95,9 @@ def city_body(slug, articles):
 
     local = [a for a in articles if a["country_key"] == key and name in _blob(a)][:3]
     if local:
+        solo = " solo" if len(local) < 3 else ""
         city_news_block = ('<div class="sec-title"><h2>أخبار تخص ' + esc(name) + '</h2></div>'
-                           '<div class="newsgrid">' + "".join(card(a) for a in local) + '</div>')
+                           '<div class="newsgrid' + solo + '">' + "".join(card(a) for a in local) + '</div>')
     else:
         city_news_block = ''
     rows = [a for a in articles if a["country_key"] == key][:4]

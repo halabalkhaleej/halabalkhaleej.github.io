@@ -49,6 +49,7 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;paddin
 /* ---- news + article pages ---- */
 .count{color:var(--gold2);font-size:13px;font-weight:700}
 .newsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:6px 0 10px}
+.newsgrid.solo{grid-template-columns:minmax(0,360px)}
 .ncard{display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.45);transition:transform .15s ease,border-color .15s ease}
 .ncard:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.5)}
 .ncard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
