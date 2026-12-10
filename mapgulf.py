@@ -52,6 +52,7 @@ def path_for(geom, prec=2):
     return "".join(parts)
 
 
+CLABEL = {"SAU": (44.5, 23.5), "ARE": (54.6, 23.2), "QAT": (51.15, 25.1), "OMN": (56.2, 21.0)}
 COUNTRY_LINK = {"SAU": ("saudi.html", "السعودية"), "ARE": ("uae.html", "الإمارات"),
                 "QAT": ("qatar.html", "قطر"), "OMN": ("oman.html", "عُمان")}
 
@@ -72,20 +73,47 @@ def build_svg(articles):
         href, name = COUNTRY_LINK.get(code, ("index.html", f["name"]))
         svg.append(f'<a href="{href}"><path class="ctry" data-name="{esc(name)}" d="{path_for(f["geom"])}" '
                    f'fill="#161616" stroke="#C9A227" stroke-width="1.2" fill-rule="evenodd"></path></a>')
-        # اسم الدولة عند مركز تقريبي
-        ring = max(rings(f["geom"]), key=len)
-        cx = sum(p[0] for p in ring) / len(ring)
-        cy = sum(p[1] for p in ring) / len(ring)
+        # اسم الدولة عند نقطة داخلية مختارة
+        cx, cy = CLABEL.get(code, (45.0, 24.0))
         x, y = xy(cx, cy)
         svg.append(f'<text x="{x:.1f}" y="{y:.1f}" fill="#6b6b6b" font-size="15" text-anchor="middle" '
                    f'pointer-events="none">{esc(name)}</text>')
-    # المدن
+    # المدن: تسميات مع تفادي التراكب
+    placed = []
+    FS = 10.5
+
+    def fits(box):
+        for b in placed:
+            if not (box[2] < b[0] or box[0] > b[2] or box[3] < b[1] or box[1] > b[3]):
+                return False
+        return True
+
     for slug, cname, key, desc, lat, lon in C.CITIES:
         x, y = xy(lon, lat)
+        w = len(cname) * FS * 0.62
+        cands = [(-7, 3.5, "end"), (7, 3.5, "start"), (-7, -8, "end"), (7, -8, "start"),
+                 (0, -13, "middle"), (0, 15, "middle"), (-13, 3.5, "end"), (13, 3.5, "start")]
+        tx = ty = None
+        anchor = "end"
+        for dx, dy, an in cands:
+            lx = x + dx
+            if an == "end":
+                box = (lx - w, y + dy - 9, lx, y + dy + 3)
+            elif an == "start":
+                box = (lx, y + dy - 9, lx + w, y + dy + 3)
+            else:
+                box = (lx - w / 2, y + dy - 9, lx + w / 2, y + dy + 3)
+            if fits(box):
+                tx, ty, anchor = lx, y + dy, an
+                placed.append(box)
+                break
+        if tx is None:
+            tx, ty, anchor = x - 7, y + 3.5, "end"
         svg.append(f'<a href="{C.city_url(slug)}"><g class="citydot" data-name="{esc(cname)}" data-url="{C.city_url(slug)}">'
-                   f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="transparent"></circle>'
-                   f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="#C9A227" stroke="#0B0B0B" stroke-width="1.4"></circle>'
-                   f'<text x="{x + 9:.1f}" y="{y + 4:.1f}" fill="#E8E8E8" font-size="12" text-anchor="start">{esc(cname)}</text>'
+                   f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="transparent"></circle>'
+                   f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="#C9A227" stroke="#0B0B0B" stroke-width="1.2"></circle>'
+                   f'<text x="{tx:.1f}" y="{ty:.1f}" fill="#DADADA" font-size="{FS}" text-anchor="{anchor}" '
+                   f'paint-order="stroke" stroke="#0B0B0B" stroke-width="2.4">{esc(cname)}</text>'
                    f'</g></a>')
     svg.append("</svg>")
     return "".join(svg)
@@ -110,12 +138,12 @@ JS = """<script>
   var list=document.querySelectorAll('#citylist a');
   list.forEach(function(a){
     a.addEventListener('mouseenter',function(){
-      var g=map.querySelector('.citydot[data-url="'+a.getAttribute('href')+'"] circle:nth-child(2)');
-      if(g){ g.setAttribute('r','7'); }
+      var g=map.querySelector('.citydot[data-url="'+a.getAttribute('href')+'"] circle.dot');
+      if(g){ g.setAttribute('r','6'); }
     });
     a.addEventListener('mouseleave',function(){
-      var g=map.querySelector('.citydot[data-url="'+a.getAttribute('href')+'"] circle:nth-child(2)');
-      if(g){ g.setAttribute('r','4.2'); }
+      var g=map.querySelector('.citydot[data-url="'+a.getAttribute('href')+'"] circle.dot');
+      if(g){ g.setAttribute('r','3.4'); }
     });
   });
 })();
