@@ -81,6 +81,8 @@ def build_svg(articles):
     # المدن: تسميات مع تفادي التراكب
     placed = []
     FS = 10.5
+    # مدن صغيرة قريبة جدًا من بعضها في الإمارات: النقطة موجودة والتسمية عند المرور بالماوس
+    NO_LABEL = {"ajman", "umm-al-quwain", "fujairah", "ras-al-khaimah"}
 
     def fits(box):
         for b in placed:
@@ -109,14 +111,16 @@ def build_svg(articles):
                 tx, ty, anchor = lx, y + dy, an
                 placed.append(box)
                 break
+        if slug in NO_LABEL:
+            tx = ty = None
         if tx is None:
-            tx, ty, anchor = x - 7, y + 3.5, "end"
+            tx = None
+        label = (f'<text x="{tx:.1f}" y="{ty:.1f}" fill="#DADADA" font-size="{FS}" text-anchor="{anchor}" '
+                 f'paint-order="stroke" stroke="#0B0B0B" stroke-width="2.4">{esc(cname)}</text>') if tx is not None else ""
         svg.append(f'<a href="{C.city_url(slug)}"><g class="citydot" data-name="{esc(cname)}" data-url="{C.city_url(slug)}">'
                    f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="transparent"></circle>'
                    f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="3.4" fill="#C9A227" stroke="#0B0B0B" stroke-width="1.2"></circle>'
-                   f'<text x="{tx:.1f}" y="{ty:.1f}" fill="#DADADA" font-size="{FS}" text-anchor="{anchor}" '
-                   f'paint-order="stroke" stroke="#0B0B0B" stroke-width="2.4">{esc(cname)}</text>'
-                   f'</g></a>')
+                   f'{label}</g></a>')
     svg.append("</svg>")
     return "".join(svg)
 
