@@ -429,7 +429,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="brand"><div class="mark"></div><div><h1><a href="index.html">هلا بالخليج</a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
-<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="index.html#sa">السعودية</a></li><li><a href="index.html#ae">الإمارات</a></li><li><a href="index.html#qa">قطر</a></li><li><a href="index.html#om">عُمان</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="index.html#sections">الأقسام</a></li></ul></div></nav>
+<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="index.html#sections">الأقسام</a></li></ul></div></nav>
 """
 
 SHELL_FOOT = """<footer><div class="wrap">
@@ -639,6 +639,143 @@ def render_home(articles, breaking):
     return top + body + SHELL_FOOT
 
 
+COUNTRIES = {
+    "sa": {
+        "file": "saudi.html",
+        "name": "السعودية",
+        "title": "أخبار السعودية اليوم — آخر أخبار المملكة | هلا بالخليج",
+        "ogtitle": "أخبار السعودية اليوم — آخر أخبار المملكة",
+        "desc": "آخر أخبار السعودية اليوم من الرياض وجدة والمنطقة الشرقية: قرارات رسمية وأنظمة، اقتصاد واستثمار وطاقة، بنية تحتية وخدمات، وتعليم ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
+        "stand": "كل ما يخص المملكة في مكان واحد: القرارات الرسمية والأنظمة الجديدة، الاقتصاد والطاقة والاستثمار، المشروعات والبنية التحتية، والخدمات والتعليم والمجتمع. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
+    },
+    "ae": {
+        "file": "uae.html",
+        "name": "الإمارات",
+        "title": "أخبار الإمارات اليوم — آخر أخبار أبوظبي ودبي | هلا بالخليج",
+        "ogtitle": "أخبار الإمارات اليوم — آخر أخبار أبوظبي ودبي",
+        "desc": "آخر أخبار الإمارات اليوم من أبوظبي ودبي والشارقة: قرارات ومراسيم اتحادية، اقتصاد وأسواق وطاقة، بنية تحتية وخدمات، وسياحة ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
+        "stand": "تغطية مستمرة للإمارات: المراسيم والقرارات الاتحادية والمحلية، الاقتصاد والأسواق والاستثمار، الطاقة والمياه والبنية التحتية، والسياحة والمجتمع والخدمات. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
+    },
+    "qa": {
+        "file": "qatar.html",
+        "name": "قطر",
+        "title": "أخبار قطر اليوم — آخر أخبار الدوحة | هلا بالخليج",
+        "ogtitle": "أخبار قطر اليوم — آخر أخبار الدوحة",
+        "desc": "آخر أخبار قطر اليوم من الدوحة: قرارات أميرية وموازنة واقتصاد وطاقة، دبلوماسية ووساطة، بنية تحتية وخدمات ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
+        "stand": "أخبار قطر كما تُعلن: القرارات الأميرية والموازنة والسياسات المالية، الطاقة والاستثمار، الدبلوماسية والوساطة، والبنية التحتية والخدمات والمجتمع. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
+    },
+    "om": {
+        "file": "oman.html",
+        "name": "عُمان",
+        "title": "أخبار سلطنة عُمان اليوم — آخر أخبار مسقط | هلا بالخليج",
+        "ogtitle": "أخبار سلطنة عُمان اليوم — آخر أخبار مسقط",
+        "desc": "آخر أخبار سلطنة عُمان اليوم من مسقط وصلالة: قرارات رسمية ومراسيم سلطانية، اقتصاد وطاقة وصناعة ولوجستيات، رؤية عُمان 2040 وخدمات ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
+        "stand": "تغطية عُمان يومًا بيوم: المراسيم والقرارات الرسمية، الاقتصاد والطاقة والصناعة والموانئ والمناطق الحرة، رؤية عُمان 2040 ومشروعاتها، والخدمات والتعليم والمجتمع. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
+    },
+}
+COUNTRY_ORDER = ["sa", "ae", "qa", "om"]
+
+
+def country_head(key, rows):
+    c = COUNTRIES[key]
+    url = f"{SITE_URL}/{c['file']}"
+    items = [
+        {"@type": "ListItem", "position": i + 1,
+         "url": f"{SITE_URL}/article-{a['slug']}.html", "name": a["title"]}
+        for i, a in enumerate(rows)
+    ]
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": SITE_URL + "/#website",
+            "url": SITE_URL + "/",
+            "name": "هلا بالخليج",
+            "alternateName": "Hala Balkhaleej",
+            "inLanguage": "ar",
+            "publisher": {"@id": SITE_URL + "/#organization"},
+        },
+        {
+            "@type": "NewsMediaOrganization",
+            "@id": SITE_URL + "/#organization",
+            "name": "هلا بالخليج",
+            "alternateName": "Hala Balkhaleej",
+            "url": SITE_URL + "/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200},
+            "publishingPrinciples": f"{SITE_URL}/editorial.html",
+            "knowsLanguage": ["ar"],
+        },
+        {
+            "@type": "CollectionPage",
+            "@id": url + "#page",
+            "url": url,
+            "name": c["ogtitle"],
+            "description": c["desc"],
+            "inLanguage": "ar",
+            "isPartOf": {"@id": SITE_URL + "/#website"},
+            "publisher": {"@id": SITE_URL + "/#organization"},
+            "about": {"@type": "Place", "name": c["name"]},
+            "mainEntity": {
+                "@type": "ItemList",
+                "numberOfItems": len(items),
+                "itemListElement": items,
+            },
+        },
+    ]
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                         ensure_ascii=False, separators=(",", ":"))
+    img = f"{SITE_URL}/favicon.png"
+    return (
+        f'<link rel="canonical" href="{url}">'
+        f'<meta property="og:type" content="website">'
+        f'<meta property="og:site_name" content="هلا بالخليج">'
+        f'<meta property="og:locale" content="ar_AR">'
+        f'<meta property="og:url" content="{url}">'
+        f'<meta property="og:title" content="{esc(c["ogtitle"])}">'
+        f'<meta property="og:description" content="{esc(c["desc"])}">'
+        f'<meta property="og:image" content="{img}">'
+        f'<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:title" content="{esc(c["ogtitle"])}">'
+        f'<meta name="twitter:description" content="{esc(c["desc"])}">'
+        f'<meta name="twitter:image" content="{img}">'
+        f'<script type="application/ld+json">{ld_json}</script>'
+    )
+
+
+def render_country(articles, key, breaking):
+    c = COUNTRIES[key]
+    rows = [a for a in articles if a["country_key"] == key]
+    cards = []
+    for a in rows:
+        cards.append(f"""<a class="ncard" href="article-{a["slug"]}.html">
+<img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" loading="lazy" width="1200" height="675">
+<div class="nbody"><div class="chips small"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
+<h3>{esc(a["title"])}</h3><p>{esc(a["dek"])}</p>
+<span class="ntime">{ar_date(a["published"])} — {ar_time(a["published"])}</span></div></a>""")
+
+    others = "".join(
+        f'<li><a href="{COUNTRIES[k]["file"]}">أخبار {COUNTRIES[k]["name"]}</a></li>'
+        for k in COUNTRY_ORDER if k != key
+    )
+
+    top = SHELL_TOP.format(
+        title=c["title"],
+        desc=c["desc"],
+        breaking=breaking,
+        extra_head=country_head(key, rows),
+        ga_tag=GA_TAG,
+    )
+    body = f"""<div class="wrap">
+<div class="intro"><h2>أخبار {esc(c["name"])} اليوم</h2>
+<p>{esc(c["stand"])}</p></div>
+<div class="sec-title" id="news"><h2>آخر أخبار {esc(c["name"])}</h2><span class="count">{len(rows)} خبرًا</span></div>
+<div class="newsgrid">{''.join(cards)}</div>
+<div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
+<div class="cgrid"><div class="cbox"><h3>تغطية الدول الأربع</h3><ul>{others}</ul></div></div>
+</div>
+"""
+    return top + body + SHELL_FOOT
+
+
 def main():
     with open(os.path.join(HERE, "articles.json"), encoding="utf-8") as f:
         articles = json.load(f)
@@ -657,8 +794,13 @@ def main():
     with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_home(articles, breaking))
 
+    for key in COUNTRY_ORDER:
+        with open(os.path.join(HERE, COUNTRIES[key]["file"]), "w", encoding="utf-8") as f:
+            f.write(render_country(articles, key, breaking))
+
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
+    urls += [f"{SITE_URL}/{COUNTRIES[k]['file']}" for k in COUNTRY_ORDER]
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
