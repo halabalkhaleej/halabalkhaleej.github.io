@@ -514,7 +514,7 @@ SHELL_TOP = """<!DOCTYPE html>
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
 <div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
-<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="search.html">بحث</a></li><li><a href="favourites.html">المفضلة</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
 <div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
@@ -592,6 +592,8 @@ def nt(text):
 
 
 def render_article(a, breaking, related):
+    fav_btn = ('<p class="favwrap"><button id="favbtn" class="favbtn" data-u="article-' + a["slug"] +
+               '.html" data-t="' + esc(a["title"]) + '">☆ أضف إلى المفضلة</button></p>')
     src_items = []
     for s in a["sources"]:
         badge = '<span class="badge">مصدر رسمي</span>' if s.get("official") else ""
@@ -737,12 +739,16 @@ def render_article(a, breaking, related):
 <p class="note">هذا الخبر مبني على المصادر المذكورة أعلاه فقط. أي رقم أو تصريح لم يرد في المصادر لا ينشر على الموقع. راجع <a href="editorial.html">سياسة التحرير</a>.</p>
 {ad_slot("article-end")}
 <div class="relbox"><h3>اقرأ أيضًا</h3><ul>{rel}</ul>{rel_topics}</div>
+{fav_btn}
 <p class="backlink"><a href="index.html">← عودة إلى الرئيسية</a></p>
 </article>
+
 </div>
 """
-    return top + art + SHELL_FOOT
+    return top + art + FAV_SCRIPT + SHELL_FOOT
 
+
+FAV_SCRIPT = """<script>(function(){var K='hala_favs';function g(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}var b=document.getElementById('favbtn');if(!b)return;var u=b.getAttribute('data-u'),t=b.getAttribute('data-t');function p(){var on=g().some(function(x){return x.u===u});b.textContent=on?'★ محفوظ في المفضلة':'☆ أضف إلى المفضلة';b.classList.toggle('on',on)}b.addEventListener('click',function(){var v=g(),i=-1;v.forEach(function(x,k){if(x.u===u)i=k});if(i>=0){v.splice(i,1)}else{v.unshift({u:u,t:t,d:new Date().toISOString().slice(0,10)})}localStorage.setItem(K,JSON.stringify(v));p()});p();})();</script>"""
 
 HOME_DESC = ("هلا بالخليج — منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان: "
              "أخبار رسمية واقتصاد وسياحة ومجتمع وتقنية، كل خبر بمصدرين وتاريخ نشر.")
@@ -1153,6 +1159,8 @@ def main():
     astro_pages += _map.build(articles, breaking)
     import weekly as _weekly
     astro_pages += _weekly.build(articles, breaking)
+    import feat as _feat
+    astro_pages += _feat.build(articles, breaking)
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]

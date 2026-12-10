@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البحث في موقع هلا بالخليج</title>
+<meta name="description" content="ابحث في كل صفحات الموقع: الأخبار والمدن والذهب والعطلات والفلك.">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y61G8ESKR6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y61G8ESKR6');</script>
+<meta name='google-site-verification' content='A2PQcYmTbsro0hBmKK4HEa07rz4zurg2R3YtWi9ZWsA' />
+
+<link rel="canonical" href="https://halabalkhaleej.github.io/search.html"><meta property="og:type" content="website"><meta property="og:site_name" content="هلا بالخليج"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://halabalkhaleej.github.io/search.html"><meta property="og:title" content="البحث في موقع هلا بالخليج"><meta property="og:description" content="ابحث في كل صفحات الموقع: الأخبار والمدن والذهب والعطلات والفلك."><meta property="og:image" content="https://halabalkhaleej.github.io/favicon.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://halabalkhaleej.github.io/search.html#page","url":"https://halabalkhaleej.github.io/search.html","name":"البحث في موقع هلا بالخليج","description":"ابحث في كل صفحات الموقع: الأخبار والمدن والذهب والعطلات والفلك.","inLanguage":"ar","isPartOf":{"@id":"https://halabalkhaleej.github.io/#website"},"publisher":{"@id":"https://halabalkhaleej.github.io/#organization"}}</script>
+</head>
+<body>
+<div class="top"><div class="wrap"><span class="tag">نبض الخليج.. أخبارك أول بأول</span>
+<span><a href="about.html">من نحن</a> · <a href="editorial.html">سياسة التحرير</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span></div></div>
+<header class="mast"><div class="wrap">
+<div class="brand"><div class="mark"></div><div><h1><a href="index.html"><span class="notranslate" translate="no">هلا بالخليج</span></a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
+<div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
+</div></header>
+<div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker"><a href="article-sa-health-ai-warning.html">منصة «عش بصحة» تحذر من الاعتماد على الذكاء الاصطناعي في القرارات الطبية أو تناول مضادات حيوية متبقية</a></span></div></div>
+<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li></ul></div></nav>
+<div class="wrap"><p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>بحث</span></p>
+<h1 class="astro-h1">البحث في الموقع</h1>
+<p class="astro-lead">اكتب كلمة أو اسم مدينة أو موضوع، والبحث يشمل كل صفحات الموقع: الأخبار، المدن، الذهب والعملات، العطلات، الفلك والأبراج، والأقسام. البحث يعمل داخل متصفحك بدون أي خدمة خارجية.</p>
+<div class="searchbox"><input id="q" type="search" placeholder="ابحث… مثال: الرياض، الذهب، عطلات، هرمز" autocomplete="off" aria-label="بحث في الموقع"></div>
+<div class="switchbar" id="kinds"><a class="sw on" href="#" data-k="all">الكل</a><a class="sw" href="#" data-k="article">أخبار</a><a class="sw" href="#" data-k="city">مدن</a><a class="sw" href="#" data-k="page">صفحات</a></div>
+<div class="sec-title"><h2>النتائج</h2><span class="count" id="rcount">118</span></div>
+<div class="newsgrid" id="results"></div>
+<script>
+(function(){
+  var box=document.getElementById('q'), out=document.getElementById('results'), cnt=document.getElementById('rcount');
+  var data=null, kind='all';
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(d){data=d; render();});
+  function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');}
+  function render(){
+    if(!data) return;
+    var q=norm(box.value.trim()), rows=data;
+    if(kind!=='all') rows=rows.filter(function(r){return r.k===kind;});
+    if(q){ rows=rows.map(function(r){
+        var s=norm(r.t+' '+r.h+' '+r.d), i=s.indexOf(q);
+        return {r:r, score: i<0?-1:(r.t&&norm(r.t).indexOf(q)===0?100:(i<0?0:50-i/50))};
+      }).filter(function(x){return x.score>=0;}).sort(function(a,b){return b.score-a.score;}).map(function(x){return x.r;});
+    }
+    rows=rows.slice(0,60);
+    cnt.textContent=rows.length;
+    out.innerHTML=rows.map(function(r){
+      return '<a class="ncard plain" href="'+r.u+'"><div class="nbody"><h3>'+r.t.replace(/ \| هلا بالخليج$/,'')+'</h3><p>'+(r.d||'')+'</p><span class="ntime">'+r.u+'</span></div></a>';
+    }).join('') || '<p class="astro-line">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>';
+  }
+  box.addEventListener('input', render);
+  document.querySelectorAll('#kinds .sw').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      document.querySelectorAll('#kinds .sw').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); kind=b.getAttribute('data-k'); render();
+    });
+  });
+})();
+</script></div><footer><div class="wrap">
+<div class="cols">
+<div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="search.html">بحث</a></li><li><a href="favourites.html">المفضلة</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
+</div>
+<div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
+</div></footer>
+<div id="google_translate_element" class="gtrans"></div>
+<script>
+(function(){
+  function curLang(){
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    if(!m){ return 'ar'; }
+    var parts = decodeURIComponent(m[1]).split('/');
+    return parts[parts.length-1] === 'en' ? 'en' : 'ar';
+  }
+  function isProxy(){ return location.hostname.indexOf('translate.goog') > -1; }
+  function paint(){
+    var box = document.getElementById('langbox');
+    var b = document.getElementById('langbtn');
+    if(isProxy()){ if(box){ box.style.display = 'none'; } return; }
+    var l = curLang();
+    if(b){
+      b.textContent = (l === 'en') ? 'عربي' : 'English';
+      b.setAttribute('aria-label', (l === 'en') ? 'العودة إلى العربية' : 'Translate this page to English');
+    }
+    document.documentElement.setAttribute('lang', l);
+    document.documentElement.setAttribute('dir', (l === 'en') ? 'ltr' : 'rtl');
+  }
+  window.googleTranslateElementInit = function(){
+    try{
+      new google.translate.TranslateElement({pageLanguage:'ar', includedLanguages:'en', autoDisplay:false}, 'google_translate_element');
+      window.__halaGT = true;
+    }catch(e){}
+    paint();
+  };
+  window.halaToggleLang = function(){
+    if(curLang() === 'en'){
+      document.cookie = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    }else{
+      document.cookie = 'googtrans=/ar/en;path=/';
+    }
+    location.reload();
+  };
+  if(document.readyState !== 'loading'){ paint(); } else { document.addEventListener('DOMContentLoaded', paint); }
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      if(!isProxy() && curLang() === 'en' && !window.__halaGT){
+        location.replace('https://' + location.hostname.replace(/\./g,'-') + '.translate.goog' + location.pathname + '?_x_tr_sl=ar&_x_tr_tl=en&_x_tr_hl=en');
+      }
+    }, 3500);
+  });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+</body></html>

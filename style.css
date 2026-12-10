@@ -249,3 +249,8 @@ ul.links-list a{color:#C9A227;text-decoration:none;font-size:14.5px}
 .mapwrap .citydot{cursor:pointer}
 .mapwrap .citydot:hover text{fill:#C9A227}
 .maptip{position:absolute;background:#C9A227;color:#0B0B0B;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .12s}
+.searchbox input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #333;background:#131313;color:#fff;font-size:17px;font-family:inherit}
+.ncard.plain{background:#131313;border:1px solid #262626;border-radius:12px;padding:14px;text-decoration:none;display:block}
+.favbtn{background:#131313;border:1px solid #C9A227;color:#C9A227;border-radius:999px;padding:10px 20px;font-family:inherit;font-size:15px;cursor:pointer}
+.favbtn.on{background:#C9A227;color:#0B0B0B;font-weight:700}
+.favwrap{margin:18px 0}

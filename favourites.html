@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقالاتي المحفوظة | هلا بالخليج</title>
+<meta name="description" content="المفضلة محفوظة في متصفحك على هذا الجهاز فقط.">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y61G8ESKR6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y61G8ESKR6');</script>
+<meta name='google-site-verification' content='A2PQcYmTbsro0hBmKK4HEa07rz4zurg2R3YtWi9ZWsA' />
+
+<link rel="canonical" href="https://halabalkhaleej.github.io/favourites.html"><meta property="og:type" content="website"><meta property="og:site_name" content="هلا بالخليج"><meta property="og:locale" content="ar_AR"><meta property="og:url" content="https://halabalkhaleej.github.io/favourites.html"><meta property="og:title" content="مقالاتي المحفوظة | هلا بالخليج"><meta property="og:description" content="المفضلة محفوظة في متصفحك على هذا الجهاز فقط."><meta property="og:image" content="https://halabalkhaleej.github.io/favicon.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://halabalkhaleej.github.io/favourites.html#page","url":"https://halabalkhaleej.github.io/favourites.html","name":"مقالاتي المحفوظة | هلا بالخليج","description":"المفضلة محفوظة في متصفحك على هذا الجهاز فقط.","inLanguage":"ar","isPartOf":{"@id":"https://halabalkhaleej.github.io/#website"},"publisher":{"@id":"https://halabalkhaleej.github.io/#organization"}}</script>
+</head>
+<body>
+<div class="top"><div class="wrap"><span class="tag">نبض الخليج.. أخبارك أول بأول</span>
+<span><a href="about.html">من نحن</a> · <a href="editorial.html">سياسة التحرير</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span></div></div>
+<header class="mast"><div class="wrap">
+<div class="brand"><div class="mark"></div><div><h1><a href="index.html"><span class="notranslate" translate="no">هلا بالخليج</span></a></h1><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
+<div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
+</div></header>
+<div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker"><a href="article-sa-health-ai-warning.html">منصة «عش بصحة» تحذر من الاعتماد على الذكاء الاصطناعي في القرارات الطبية أو تناول مضادات حيوية متبقية</a></span></div></div>
+<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li></ul></div></nav>
+<div class="wrap"><p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>المفضلة</span></p>
+<h1 class="astro-h1">مقالاتي المحفوظة</h1>
+<p class="astro-lead">المفضلة محفوظة في متصفحك أنت فقط، على هذا الجهاز. لا نرسلها إلى أي خادم ولا نعرف ما تحفظه، ولو مسحت بيانات المتصفح تمسح معها.</p>
+<div class="sec-title"><h2>المحفوظات</h2><span class="count" id="favcount">0</span></div>
+<div class="cgrid"><div class="cbox"><ul id="favlist"><li>…</li></ul></div></div>
+<script>
+(function(){
+  var KEY='hala_favs';
+  function get(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
+  function set(v){localStorage.setItem(KEY, JSON.stringify(v));}
+  var btn=document.getElementById('favbtn');
+  if(btn){
+    var url=btn.getAttribute('data-u'), title=btn.getAttribute('data-t');
+    function paint(){
+      var on=get().some(function(x){return x.u===url;});
+      btn.textContent=on?'★ محفوظ في المفضلة':'☆ أضف إلى المفضلة';
+      btn.classList.toggle('on',on);
+    }
+    btn.addEventListener('click',function(){
+      var v=get(), i=-1;
+      v.forEach(function(x,k){if(x.u===url) i=k;});
+      if(i>=0){v.splice(i,1);} else {v.unshift({u:url,t:title,d:new Date().toISOString().slice(0,10)});}
+      set(v); paint();
+    });
+    paint();
+  }
+  var list=document.getElementById('favlist');
+  if(list){
+    function render(){
+      var v=get();
+      document.getElementById('favcount').textContent=v.length;
+      list.innerHTML=v.length?v.map(function(x){
+        return '<li><a href="'+x.u+'">'+x.t+'</a> <span class="srcdate">حُفظ في '+x.d+'</span> <a href="#" class="favdel" data-u="'+x.u+'">حذف</a></li>';
+      }).join(''):'<li>لا توجد مقالات محفوظة بعد. افتح أي خبر واضغط «أضف إلى المفضلة».</li>';
+      list.querySelectorAll('.favdel').forEach(function(a){
+        a.addEventListener('click',function(e){
+          e.preventDefault();
+          var u=a.getAttribute('data-u');
+          set(get().filter(function(x){return x.u!==u;}));
+          render();
+        });
+      });
+    }
+    render();
+  }
+})();
+</script></div><footer><div class="wrap">
+<div class="cols">
+<div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="search.html">بحث</a></li><li><a href="favourites.html">المفضلة</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
+</div>
+<div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
+</div></footer>
+<div id="google_translate_element" class="gtrans"></div>
+<script>
+(function(){
+  function curLang(){
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+    if(!m){ return 'ar'; }
+    var parts = decodeURIComponent(m[1]).split('/');
+    return parts[parts.length-1] === 'en' ? 'en' : 'ar';
+  }
+  function isProxy(){ return location.hostname.indexOf('translate.goog') > -1; }
+  function paint(){
+    var box = document.getElementById('langbox');
+    var b = document.getElementById('langbtn');
+    if(isProxy()){ if(box){ box.style.display = 'none'; } return; }
+    var l = curLang();
+    if(b){
+      b.textContent = (l === 'en') ? 'عربي' : 'English';
+      b.setAttribute('aria-label', (l === 'en') ? 'العودة إلى العربية' : 'Translate this page to English');
+    }
+    document.documentElement.setAttribute('lang', l);
+    document.documentElement.setAttribute('dir', (l === 'en') ? 'ltr' : 'rtl');
+  }
+  window.googleTranslateElementInit = function(){
+    try{
+      new google.translate.TranslateElement({pageLanguage:'ar', includedLanguages:'en', autoDisplay:false}, 'google_translate_element');
+      window.__halaGT = true;
+    }catch(e){}
+    paint();
+  };
+  window.halaToggleLang = function(){
+    if(curLang() === 'en'){
+      document.cookie = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    }else{
+      document.cookie = 'googtrans=/ar/en;path=/';
+    }
+    location.reload();
+  };
+  if(document.readyState !== 'loading'){ paint(); } else { document.addEventListener('DOMContentLoaded', paint); }
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      if(!isProxy() && curLang() === 'en' && !window.__halaGT){
+        location.replace('https://' + location.hostname.replace(/\./g,'-') + '.translate.goog' + location.pathname + '?_x_tr_sl=ar&_x_tr_tl=en&_x_tr_hl=en');
+      }
+    }, 3500);
+  });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+</body></html>
