@@ -228,7 +228,67 @@ def build(articles, breaking=""):
     pages.append(write_page("favourites.html", "مقالاتي المحفوظة | هلا بالخليج",
                             "المفضلة محفوظة في متصفحك على هذا الجهاز فقط.",
                             fav_body(), breaking))
+    pages.append(write_page("daily.html", "دليلك اليوم — الذهب والمناسبات وآخر الأخبار | هلا بالخليج",
+                            "أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب في الدول الأربع، أقرب مناسبة، آخر الأخبار، وحظك اليوم.",
+                            daily_body(articles), breaking))
     pages.append(write_page("gold-compare.html", "مقارنة أسعار الذهب والعملات بين السعودية والإمارات وقطر وعُمان | هلا بالخليج",
                             "سعر جرام الذهب بالعملة المحلية في الدول الأربع وأسعار عملاتها مقابل الدولار.",
                             compare_body(), breaking))
     return pages
+
+
+# ---------------------------------------------------------------- دليلك اليوم
+AR_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
+        "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+AR_D = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
+CN = {"sa": "السعودية", "ae": "الإمارات", "qa": "قطر", "om": "عُمان"}
+CUR = {"sa": "SAR", "ae": "AED", "qa": "QAR", "om": "OMR"}
+
+
+def daily_body(articles):
+    now = datetime.now(TZ)
+    today = now.date()
+    with open(os.path.join(HERE, "prices.json"), encoding="utf-8") as f:
+        p = json.load(f)
+    oz = (p.get("gold") or {}).get("usd_oz")
+    rates = (p.get("fx") or {}).get("rates") or {}
+    gold_cells = ""
+    if oz:
+        for k, name in CN.items():
+            r = rates.get(CUR[k])
+            if not r:
+                continue
+            g24 = oz / 31.1034768 * r
+            gold_cells += (f'<tr><td><a href="gold-{k}.html">{esc(name)}</a></td>'
+                           f'<td>{g24:,.2f}</td><td>{g24 * 21 / 24:,.2f}</td><td>{CUR[k]}</td></tr>')
+    with open(os.path.join(HERE, "holidays.json"), encoding="utf-8") as f:
+        hol = json.load(f)["holidays"]
+    occ = []
+    for k, name in CN.items():
+        fut = [x for x in hol.get(k, []) if datetime.strptime(x["date"], "%Y-%m-%d").date() >= today]
+        if not fut:
+            continue
+        nxt = min(fut, key=lambda x: x["date"])
+        d = datetime.strptime(nxt["date"], "%Y-%m-%d").date()
+        occ.append(f'<li><a href="holidays-{k}.html">{esc(name)}</a> — {esc(nxt["name"])}: '
+                   f'{d.day} {AR_M[d.month - 1]} (بعد {(d - today).days} يومًا) — '
+                   f'{"مؤكد" if nxt["status"] == "confirmed" else "متوقع"}</li>')
+    news = "".join(
+        f'<li><a href="article-{a["slug"]}.html">{esc(a["title"])}</a> '
+        f'<span class="srcdate">{esc(a["country"])} · {esc(a["section"])}</span></li>'
+        for a in articles[:8])
+    hfile = f"horoscope-{today.isoformat()}.html"
+    astro = (f'<li><a href="{hfile}">حظك اليوم لكل الأبراج — {today.day} {AR_M[today.month - 1]}</a></li>'
+             if os.path.exists(os.path.join(HERE, hfile)) else '<li><a href="astro.html">قسم الفلك والأبراج</a></li>')
+    return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>دليلك اليوم</span></p>
+<h1 class="astro-h1">دليلك اليوم</h1>
+<p class="astro-lead">أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب بالعملة المحلية في الدول الأربع، أقرب مناسبة رسمية، آخر الأخبار، وحظك اليوم. كل رقم هنا يأتي من نفس المصادر المنشورة في صفحاته.</p>
+<p class="astro-line">{AR_D[now.weekday()]} {today.day} {AR_M[today.month - 1]} {today.year} — آخر بناء {now.strftime("%H:%M")} بتوقيت القاهرة.</p>
+<div class="sec-title"><h2>الذهب اليوم</h2></div>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الدولة</th><th>جرام 24</th><th>جرام 21</th><th>العملة</th></tr></thead><tbody>{gold_cells or '<tr><td colspan="4">تعذّر حساب الأسعار الآن.</td></tr>'}</tbody></table></div>
+<p class="astro-line">سعر الأونصة العالمي المستخدم: {oz:,.2f} دولار. <a href="gold-compare.html">مقارنة الدول الأربع كاملة</a>.</p>
+<div class="cgrid">
+<div class="cbox"><h3>أقرب المناسبات</h3><ul>{''.join(occ) or '<li>لا مناسبات مسجلة قادمة.</li>'}</ul><p class="astro-line"><a href="holidays-sa.html">جدول العطلات الكامل</a></p></div>
+<div class="cbox"><h3>آخر الأخبار</h3><ul>{news}</ul></div>
+<div class="cbox"><h3>كل يوم</h3><ul>{astro}<li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="search.html">ابحث في الموقع</a></li></ul></div>
+</div>'''
