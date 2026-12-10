@@ -76,7 +76,9 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;paddin
 .meta{margin:0 0 18px;color:#8E8E8E;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:14px}
 .hero{margin:0 0 20px}
 .hero img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(201,162,39,.3)}
-.hero figcaption{color:#8E8E8E;font-size:12px;margin-top:8px}
+.hero figcaption{color:#8E8E8E;font-size:12px;margin-top:8px;line-height:1.7}
+.hero figcaption a{color:#C9A227;text-decoration:none}
+.hero figcaption a:hover{text-decoration:underline}
 .lead{font-size:18.5px;line-height:1.95;color:#F3F3F3;font-weight:700;border-right:4px solid var(--gold);padding-right:16px;margin:0 0 22px}
 .art h2{color:var(--gold2);font-size:20px;margin:26px 0 10px;font-weight:800}
 .art p{color:#DDD;font-size:16.5px;line-height:1.95;margin:0 0 14px}

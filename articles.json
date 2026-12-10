@@ -126,10 +126,23 @@
   ],
   "published": "2026-12-09T19:05:00+02:00",
   "updated": "2026-12-09T19:05:00+02:00",
-  "image_alt": "حائل اتفاقيات بأكثر من 500 مليون ريال لمشاريع سياحية وضيافة",
+  "image_alt": "جبال السمعة في منطقة حائل وقت الغروب",
   "visual": "tourism",
   "stat": "500 مليون ريال",
-  "stat_caption": "اتفاقيات سياحية في حائل"
+  "stat_caption": "اتفاقيات سياحية في حائل",
+  "photo": {
+   "file": "img/src/sa-hail-tourism.jpg",
+   "author": "Saudi Press Agency (SPA)",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:02_Al-Musamma_Mountains,_King_Salman_Royal_Reserve,_Hail_Region,_Saudi_Arabia_(2023).jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1177
+   ],
+   "title": "File:02 Al-Musamma Mountains, King Salman Royal Reserve, Hail Region, Saudi Arabia (2023).jpg"
+  }
  },
  {
   "slug": "ae-desalination-capacity",
@@ -170,10 +183,23 @@
   ],
   "published": "2026-12-09T19:10:00+02:00",
   "updated": "2026-12-09T19:10:00+02:00",
-  "image_alt": "الإمارات تضيف أكثر من 600 مليون جالون يومياً لقدرات تحلية المياه",
+  "image_alt": "منشأة لتحلية مياه البحر في الإمارات",
   "visual": "water",
   "stat": "600 مليون جالون",
-  "stat_caption": "قدرات تحلية إضافية يومياً"
+  "stat_caption": "قدرات تحلية إضافية يومياً",
+  "photo": {
+   "file": "img/src/ae-desalination-capacity.jpg",
+   "author": "Starsend",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Multi_Stage_Flash_Desalination_Plant_at_Jebel_Ali_G_Station.jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1306
+   ],
+   "title": "File:Multi Stage Flash Desalination Plant at Jebel Ali G Station.jpg"
+  }
  },
  {
   "slug": "ae-water-initiative-250m",
@@ -308,10 +334,23 @@
   ],
   "published": "2026-12-09T19:25:00+02:00",
   "updated": "2026-12-09T19:25:00+02:00",
-  "image_alt": "أمير قطر وملك هولندا يعقدان جلسة مباحثات رسمية في الديوان الأميري",
+  "image_alt": "الشيخ تميم بن حمد آل ثاني أمير دولة قطر",
   "visual": "flags",
   "stat": "3 أيام",
-  "stat_caption": "زيارة رسمية ومذكرات تفاهم"
+  "stat_caption": "زيارة رسمية ومذكرات تفاهم",
+  "photo": {
+   "file": "img/src/qa-netherlands-state-visit.jpg",
+   "author": "Press Service of the President of the Republic of Azerbaijan",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tamim_bin_Hamad_Al_Thani_in_October_2026.jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1678
+   ],
+   "title": "File:Tamim bin Hamad Al Thani in October 2026.jpg"
+  }
  },
  {
   "slug": "qa-doha-declaration-mediation",
@@ -396,10 +435,23 @@
   ],
   "published": "2026-12-09T19:35:00+02:00",
   "updated": "2026-12-09T19:35:00+02:00",
-  "image_alt": "عُمان توقّع اتفاقية مشروع حديد أخضر بـ1.5 مليار دولار في الدقم",
+  "image_alt": "ميناء الدقم على ساحل محافظة الوسطى في سلطنة عُمان",
   "visual": "industry",
   "stat": "1.5 مليار دولار",
-  "stat_caption": "استثمار الحديد الأخضر في الدقم"
+  "stat_caption": "استثمار الحديد الأخضر في الدقم",
+  "photo": {
+   "file": "img/src/om-duqm-green-iron.jpg",
+   "author": "AbdullahAlMaani",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AF%D9%82%D9%85_%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    940
+   ],
+   "title": "File:ميناء الدقم الجديد.jpg"
+  }
  },
  {
   "slug": "om-antakhib-app",
@@ -496,10 +548,23 @@
   ],
   "published": "2026-12-09T19:48:00+02:00",
   "updated": "2026-12-09T19:48:00+02:00",
-  "image_alt": "13 إصابة بعد استهداف برج في الرياض بمقذوف",
+  "image_alt": "أبراج وسط مدينة الرياض ليلاً",
   "visual": "security",
   "stat": "13 إصابة",
-  "stat_caption": "استهداف برج في الرياض"
+  "stat_caption": "استهداف برج في الرياض",
+  "photo": {
+   "file": "img/src/sa-riyadh-tower-strike.jpg",
+   "author": "B.alotaby",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1080
+   ],
+   "title": "File:Riyadh Skyline.jpg"
+  }
  },
  {
   "slug": "qa-umm-slal-tanker",
@@ -681,10 +746,23 @@
   ],
   "published": "2026-12-09T20:45:00+02:00",
   "updated": "2026-12-09T20:45:00+02:00",
-  "image_alt": "عُمان تطلق وسط مسقط باتفاقيات تطوير وتمويل بـ1.641 مليار ريال",
+  "image_alt": "منظر جوي لمدينة مسقط",
   "visual": "globe",
   "stat": "1.641 مليار ريال",
-  "stat_caption": "اتفاقيات تطوير وتمويل في حفل التدشين"
+  "stat_caption": "اتفاقيات تطوير وتمويل في حفل التدشين",
+  "photo": {
+   "file": "img/src/om-muscat-downtown.jpg",
+   "author": "Arne Müseler",
+   "license": "CC BY-SA 3.0 de",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Muscat_2016_1.jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1280
+   ],
+   "title": "File:Muscat 2016 1.jpg"
+  }
  },
  {
   "slug": "ae-unified-market-index",
@@ -1128,10 +1206,23 @@
   ],
   "published": "2026-12-10T00:55:00+02:00",
   "updated": "2026-12-10T00:55:00+02:00",
-  "image_alt": "قرقاش يدعو إلى إعادة بناء الثقة داخل منظومة مجلس التعاون",
+  "image_alt": "أنور قرقاش خلال لقاء رسمي مع مسؤول أميركي",
   "visual": "statement",
   "stat": "13 إصابة",
-  "stat_caption": "في استهداف برج المملكة بالرياض"
+  "stat_caption": "في استهداف برج المملكة بالرياض",
+  "photo": {
+   "file": "img/src/ae-gargash-gcc-trust.jpg",
+   "author": "U.S. Department of State from United States",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Deputy_Secretary_Sherman_Meets_With_UAE_Diplomatic_Advisor_to_the_President_Dr._Gargash_(51314643715).jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1280
+   ],
+   "title": "File:Deputy Secretary Sherman Meets With UAE Diplomatic Advisor to the President Dr. Gargash (51314643715).jpg"
+  }
  },
  {
   "slug": "ae-freezone-decree",
@@ -1282,9 +1373,22 @@
   ],
   "published": "2026-12-10T03:05:00+02:00",
   "updated": "2026-12-10T03:05:00+02:00",
-  "image_alt": "سنتكوم تقول إن 4500 سفينة تجارية عبرت هرمز تحت حماية أميركية",
+  "image_alt": "صورة فضائية لمضيق هرمز",
   "visual": "vessel",
   "stat": "4500 سفينة",
-  "stat_caption": "عبرت هرمز بحماية أميركية"
+  "stat_caption": "عبرت هرمز بحماية أميركية",
+  "photo": {
+   "file": "img/src/gcc-hormuz-centcom.jpg",
+   "author": "MODIS Land Rapid Response Team, NASA GSFC",
+   "license": "Public domain",
+   "license_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_(MODIS_2020-12-04).jpg",
+   "source": "Wikimedia Commons",
+   "size": [
+    1920,
+    1496
+   ],
+   "title": "File:Strait of Hormuz (MODIS 2020-12-04).jpg"
+  }
  }
 ]

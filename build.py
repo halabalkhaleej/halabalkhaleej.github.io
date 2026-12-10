@@ -359,6 +359,53 @@ SECTION_MOTIF = {
 }
 
 
+def build_photo_image(article, out_path):
+    """صورة حقيقية مرخّصة بمقاس 1200x675 مع إطار ذهبي وعلامة الموقع."""
+    W, H = IMG_W, IMG_H
+    src = os.path.join(HERE, article["photo"]["file"])
+    ph = Image.open(src).convert("RGB")
+    sw, sh = ph.size
+    target = W / H
+    if sw / sh > target:
+        nh = sh
+        nw = int(sh * target)
+        left = (sw - nw) // 2
+        top = 0
+    else:
+        nw = sw
+        nh = int(sw / target)
+        left = 0
+        top = int((sh - nh) * 0.30)
+    im = ph.crop((left, top, left + nw, top + nh)).resize((W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+
+    d.rectangle([0, 0, W - 1, H - 1], outline=GOLD, width=3)
+    d.rectangle([0, 0, W, 7], fill=GOLD)
+
+    sc = 130
+    top = H - sc
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(ov)
+    for yy in range(top, H):
+        od.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(232 * ((yy - top) / sc) ** 1.25)))
+    od.line([(0, top), (W, top)], fill=GOLD, width=2)
+    im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
+    d = ImageDraw.Draw(im)
+
+    my = H - 46
+    f1 = font(FONT_BLACK, 30)
+    f2 = font(FONT_REG_ALT, 18)
+    ww = d.textlength("هلا بالخليج", font=f1, direction="rtl", language="ar")
+    d.text((W - 40, my - 12), "هلا بالخليج", font=f1, fill=WHITE, anchor="rm", direction="rtl", language="ar")
+    d.text((W - 40, my + 22), "halabalkhaleej.github.io", font=f2, fill=(210, 210, 210), anchor="rm")
+    draw_mark(d, W - 40 - ww - 50, my - 16, 42)
+    d.text((46, my), "صورة حقيقية", font=font(FONT_REG, 19), fill=GOLD2, anchor="lm",
+           direction="rtl", language="ar")
+
+    im.save(out_path, quality=90, optimize=True)
+    return out_path
+
+
 def build_image(article, out_path):
     W, H = IMG_W, IMG_H
     im = Image.new("RGB", (W, H), (10, 10, 10))
@@ -563,6 +610,17 @@ def render_article(a, breaking, related):
     )
     page_url = f'{SITE_URL}/article-{a["slug"]}.html'
     img_url = f'{SITE_URL}/img/{a["slug"]}.jpg'
+    image_obj = {"@type": "ImageObject", "url": img_url, "width": 1200, "height": 675}
+    if a.get("photo"):
+        ph = a["photo"]
+        image_obj["creditText"] = ph["author"]
+        image_obj["copyrightNotice"] = ph["license"]
+        if ph.get("license_url"):
+            image_obj["license"] = ph["license_url"]
+        image_obj["contentUrl"] = img_url
+    else:
+        image_obj["creditText"] = "تصميم تعبيري — هلا بالخليج"
+
     ld = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
@@ -570,7 +628,7 @@ def render_article(a, breaking, related):
         "url": page_url,
         "headline": a["title"],
         "description": a["dek"],
-        "image": [{"@type": "ImageObject", "url": img_url, "width": 1200, "height": 675}],
+        "image": [image_obj],
         "datePublished": a["published"],
         "dateModified": a["updated"],
         "inLanguage": "ar",
@@ -620,6 +678,17 @@ def render_article(a, breaking, related):
         ga_tag=GA_TAG,
     )
     top += ad_slot("leaderboard")
+    if a.get("photo"):
+        ph = a["photo"]
+        fig_caption = (
+            esc(a["image_alt"]) + " — الصورة: "
+            f'<a href="{esc(ph["page"])}" target="_blank" rel="noopener nofollow">{esc(ph["author"])}</a>'
+            f' · <a href="{esc(ph["license_url"])}" target="_blank" rel="noopener nofollow">{esc(ph["license"])}</a>'
+            f' · ويكيميديا كومنز'
+        )
+    else:
+        fig_caption = esc(a["image_alt"])
+
     art = f"""<div class="wrap">
 <article class="art">
 <div class="chips"><span class="chip country">{esc(a["country"])}</span><span class="chip">{esc(a["section"])}</span></div>
@@ -627,7 +696,7 @@ def render_article(a, breaking, related):
 <p class="byline">بقلم <b>{esc(a["persona"])}</b> · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 {ad_slot("article-top")}
-<figure class="hero"><img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" width="1200" height="675"><figcaption>{esc(a["image_alt"])}</figcaption></figure>
+<figure class="hero"><img src="img/{a["slug"]}.jpg" alt="{esc(a["image_alt"])}" width="1200" height="675"><figcaption>{fig_caption}</figcaption></figure>
 {''.join(body)}
 <h2>المصادر</h2>
 <ul class="sources">{''.join(src_items)}</ul>
@@ -885,7 +954,10 @@ def main():
     breaking = f'<a href="article-{latest["slug"]}.html">{esc(latest["title"])}</a>'
 
     for a in articles:
-        build_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
+        if a.get("photo"):
+            build_photo_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
+        else:
+            build_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
         related = [x for x in articles if x["slug"] != a["slug"]][:3]
         with open(os.path.join(HERE, f'article-{a["slug"]}.html'), "w", encoding="utf-8") as f:
             f.write(render_article(a, breaking, related))
