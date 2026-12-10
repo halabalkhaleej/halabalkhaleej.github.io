@@ -91,8 +91,10 @@ def build_svg(articles):
     for slug, cname, key, desc, lat, lon in C.CITIES:
         x, y = xy(lon, lat)
         w = len(cname) * FS * 0.62
-        cands = [(-7, 3.5, "end"), (7, 3.5, "start"), (-7, -8, "end"), (7, -8, "start"),
-                 (0, -13, "middle"), (0, 15, "middle"), (-13, 3.5, "end"), (13, 3.5, "start")]
+        cands = []
+        for d in (7, 13, 20, 28, 36, 44):
+            cands += [(-d, 3.5, "end"), (d, 3.5, "start"), (-d, -8, "end"), (d, -8, "start"),
+                      (-d, 12, "end"), (d, 12, "start"), (0, -d + 4, "middle"), (0, d + 4, "middle")]
         tx = ty = None
         anchor = "end"
         for dx, dy, an in cands:
