@@ -69,6 +69,7 @@ SEARCH_JS = """<script>
 (function(){
   var box=document.getElementById('q'), out=document.getElementById('results'), cnt=document.getElementById('rcount');
   var data=null, kind='all';
+  var qp=new URLSearchParams(location.search).get('q'); if(qp){box.value=qp;}
   fetch('search-index.json').then(function(r){return r.json();}).then(function(d){data=d; render();});
   function norm(s){return (s||'').toLowerCase().replace(/[\\u064B-\\u065F\\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');}
   function render(){
@@ -80,8 +81,9 @@ SEARCH_JS = """<script>
         return {r:r, score: i<0?-1:(r.t&&norm(r.t).indexOf(q)===0?100:(i<0?0:50-i/50))};
       }).filter(function(x){return x.score>=0;}).sort(function(a,b){return b.score-a.score;}).map(function(x){return x.r;});
     }
+    var total=rows.length;
     rows=rows.slice(0,60);
-    cnt.textContent=rows.length;
+    cnt.textContent=total;
     out.innerHTML=rows.map(function(r){
       return '<a class="ncard plain" href="'+r.u+'"><div class="nbody"><h3>'+r.t.replace(/ \\| هلا بالخليج$/,'')+'</h3><p>'+(r.d||'')+'</p><span class="ntime">'+r.u+'</span></div></a>';
     }).join('') || '<p class="astro-line">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>';
