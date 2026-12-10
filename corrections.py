@@ -49,7 +49,8 @@ def build(breaking=""):
 <p class="astro-line">آخر تحديث لهذه الصفحة: {esc(ar_date(datetime.now(TZ).date().isoformat()))}.</p>'''
     url = f"{SITE}/corrections.html"
     title = "تصحيح الأخطاء والتحديثات | هلا بالخليج"
-    desc = "سجل تصحيحات هلا بالخليج: كل تعديل جوهري على خبر منشور بتاريخه وسببه."
+    desc = ("سجل تصحيحات هلا بالخليج: كل تعديل جوهري على خبر منشور بتاريخه وسببه، "
+            "وكيف تبلّغ عن خطأ في خبر أو رقم أو اسم لنراجعه ونصححه وننشر التصحيح.")
     extra = (f'<link rel="canonical" href="{esc(url)}">'
              f'<meta property="og:type" content="website">'
              f'<meta property="og:site_name" content="هلا بالخليج">'
