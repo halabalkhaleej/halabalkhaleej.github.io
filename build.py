@@ -725,7 +725,7 @@ def render_article(a, breaking, related):
 <article class="art">
 <div class="chips">{country_chip}<span class="chip">{esc(a["section"])}</span></div>
 <h1>{nt(esc(a["title"]))}</h1>
-<p class="byline">بقلم <b><span class="notranslate" translate="no">{esc(a["persona"])}</span></b> · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</p>
+<p class="byline">بقلم <b><span class="notranslate" translate="no">{esc(a["persona"])}</span></b> · <span class="notranslate" translate="no">محرر افتراضي – هلا بالخليج</span> · قسم {esc(a["section"])}</p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
