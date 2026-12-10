@@ -243,3 +243,9 @@ ul.links-list a{color:#C9A227;text-decoration:none;font-size:14.5px}
 .switchbar .sw{border:1px solid #333;border-radius:999px;padding:6px 16px;font-size:14px;color:#E4E4E4;text-decoration:none;background:#131313}
 .switchbar .sw:hover{border-color:#C9A227;color:#C9A227}
 .switchbar .sw.on{background:#C9A227;color:#0B0B0B;border-color:#C9A227;font-weight:700}
+.mapwrap{position:relative;background:#0B0B0B;border:1px solid #262626;border-radius:14px;padding:6px;margin:14px 0}
+.mapwrap svg{width:100%;height:auto;display:block}
+.mapwrap .ctry:hover{fill:#1f1f1f;cursor:pointer}
+.mapwrap .citydot{cursor:pointer}
+.mapwrap .citydot:hover text{fill:#C9A227}
+.maptip{position:absolute;background:#C9A227;color:#0B0B0B;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .12s}

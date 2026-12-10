@@ -1,0 +1,164 @@
+# -*- coding: utf-8 -*-
+"""خريطة الخليج التفاعلية: حدود الدول الأربع + مدنها، SVG مدمج بدون أي خدمة خارجية."""
+import json, os
+
+import build as B
+import cities as C
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+esc = B.esc
+SITE = B.SITE_URL
+
+W, H = 760, 620
+LON0, LON1 = 34.0, 60.5
+LAT0, LAT1 = 15.0, 33.0
+LAT_MID = (LAT0 + LAT1) / 2
+import math
+KX = math.cos(math.radians(LAT_MID))
+SPAN_X = (LON1 - LON0) * KX
+SPAN_Y = (LAT1 - LAT0)
+SCALE = min(W / SPAN_X, H / SPAN_Y)
+PAD_X = (W - SPAN_X * SCALE) / 2
+PAD_Y = (H - SPAN_Y * SCALE) / 2
+
+
+def xy(lon, lat):
+    x = PAD_X + (lon - LON0) * KX * SCALE
+    y = PAD_Y + (LAT1 - lat) * SCALE
+    return x, y
+
+
+def rings(geom):
+    if geom["type"] == "Polygon":
+        return [geom["coordinates"][0]]
+    return [poly[0] for poly in geom["coordinates"]]
+
+
+def path_for(geom, prec=2):
+    parts = []
+    for ring in rings(geom):
+        pts = []
+        last = None
+        for lon, lat in ring:
+            p = (round(lon, prec), round(lat, prec))
+            if p == last:
+                continue
+            last = p
+            x, y = xy(lon, lat)
+            pts.append(f"{x:.1f},{y:.1f}")
+        if len(pts) < 3:
+            continue
+        parts.append("M" + "L".join(pts) + "Z")
+    return "".join(parts)
+
+
+COUNTRY_LINK = {"SAU": ("saudi.html", "السعودية"), "ARE": ("uae.html", "الإمارات"),
+                "QAT": ("qatar.html", "قطر"), "OMN": ("oman.html", "عُمان")}
+
+
+def build_svg(articles):
+    data = json.load(open(os.path.join(HERE, "data", "gulf.geojson"), encoding="utf-8"))
+    svg = [f'<svg id="gulfmap" viewBox="0 0 {W} {H}" role="img" aria-label="خريطة الخليج: السعودية والإمارات وقطر وعُمان ومدنها" xmlns="http://www.w3.org/2000/svg">']
+    svg.append('<rect width="100%" height="100%" fill="#0B0B0B"/>')
+    # شبكة خفيفة
+    for lon in range(36, 60, 4):
+        x, _ = xy(lon, LAT0)
+        svg.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{H}" stroke="#1b1b1b" stroke-width="1"/>')
+    for lat in range(16, 33, 4):
+        _, y = xy(LON0, lat)
+        svg.append(f'<line x1="0" y1="{y:.1f}" x2="{W}" y2="{y:.1f}" stroke="#1b1b1b" stroke-width="1"/>')
+    for f in data:
+        code = f["code"]
+        href, name = COUNTRY_LINK.get(code, ("index.html", f["name"]))
+        svg.append(f'<a href="{href}"><path class="ctry" data-name="{esc(name)}" d="{path_for(f["geom"])}" '
+                   f'fill="#161616" stroke="#C9A227" stroke-width="1.2" fill-rule="evenodd"></path></a>')
+        # اسم الدولة عند مركز تقريبي
+        ring = max(rings(f["geom"]), key=len)
+        cx = sum(p[0] for p in ring) / len(ring)
+        cy = sum(p[1] for p in ring) / len(ring)
+        x, y = xy(cx, cy)
+        svg.append(f'<text x="{x:.1f}" y="{y:.1f}" fill="#6b6b6b" font-size="15" text-anchor="middle" '
+                   f'pointer-events="none">{esc(name)}</text>')
+    # المدن
+    for slug, cname, key, desc, lat, lon in C.CITIES:
+        x, y = xy(lon, lat)
+        svg.append(f'<a href="{C.city_url(slug)}"><g class="citydot" data-name="{esc(cname)}" data-url="{C.city_url(slug)}">'
+                   f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11" fill="transparent"></circle>'
+                   f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.2" fill="#C9A227" stroke="#0B0B0B" stroke-width="1.4"></circle>'
+                   f'<text x="{x + 9:.1f}" y="{y + 4:.1f}" fill="#E8E8E8" font-size="12" text-anchor="start">{esc(cname)}</text>'
+                   f'</g></a>')
+    svg.append("</svg>")
+    return "".join(svg)
+
+
+JS = """<script>
+(function(){
+  var map=document.getElementById('gulfmap'); if(!map) return;
+  var tip=document.getElementById('maptip');
+  function show(e,name){
+    if(!tip||!name) return;
+    tip.textContent=name; tip.style.opacity='1';
+    var r=map.getBoundingClientRect();
+    tip.style.left=(e.clientX-r.left+12)+'px';
+    tip.style.top=(e.clientY-r.top+12)+'px';
+  }
+  map.addEventListener('mousemove',function(e){
+    var t=e.target.closest('[data-name]');
+    show(e, t?t.getAttribute('data-name'):'');
+  });
+  map.addEventListener('mouseleave',function(){ if(tip) tip.style.opacity='0'; });
+  var list=document.querySelectorAll('#citylist a');
+  list.forEach(function(a){
+    a.addEventListener('mouseenter',function(){
+      var g=map.querySelector('.citydot[data-url="'+a.getAttribute('href')+'"] circle:nth-child(2)');
+      if(g){ g.setAttribute('r','7'); }
+    });
+    a.addEventListener('mouseleave',function(){
+      var g=map.querySelector('.citydot[data-url="'+a.getAttribute('href')+'"] circle:nth-child(2)');
+      if(g){ g.setAttribute('r','4.2'); }
+    });
+  });
+})();
+</script>"""
+
+
+def body(articles):
+    counts = {}
+    for a in articles:
+        counts[a["country_key"]] = counts.get(a["country_key"], 0) + 1
+    lists = []
+    for key, meta in C.CC.items():
+        items = "".join(f'<li><a href="{C.city_url(s)}">{esc(n)}</a></li>' for s, n, k, *_ in C.BY_COUNTRY[key])
+        lists.append(f'<div class="cbox"><h3><a href="{meta["page"]}">{esc(meta["name"])}</a></h3>'
+                     f'<p class="astro-line">{counts.get(key, 0)} خبرًا منشورًا · '
+                     f'<a href="gold-{key}.html">الذهب والعملات</a> · <a href="holidays-{key}.html">العطلات</a></p>'
+                     f'<ul>{items}</ul></div>')
+    return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>خريطة الخليج</span></p>
+<h1 class="astro-h1">خريطة الخليج</h1>
+<p class="astro-lead">خريطة السعودية والإمارات وقطر وعُمان مع مدنها الرئيسية. اضغط على أي مدينة للوصول إلى صفحتها، أو على اسم الدولة لصفحة أخبارها.</p>
+<div class="mapwrap">{build_svg(articles)}<div id="maptip" class="maptip"></div></div>
+<p class="astro-line">الحدود مرسومة من بيانات خرائط مفتوحة (Natural Earth)، والمدن معلّمة بإحداثيات مركز كل مدينة تقريبًا. الخريطة لا تعرض بيانات حية ولا تتصل بأي خدمة خارجية.</p>
+<div class="sec-title"><h2>مدن الخليج</h2></div>
+<div class="cgrid" id="citylist">{''.join(lists)}</div>
+{JS}'''
+
+
+def build(articles, breaking=""):
+    url = f"{SITE}/map.html"
+    title = "خريطة الخليج التفاعلية — السعودية والإمارات وقطر وعُمان | هلا بالخليج"
+    desc = "خريطة تفاعلية لدول الخليج الأربع مع مدنها الرئيسية، وروابط لصفحة كل مدينة وأخبار كل دولة."
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "url": url,
+          "name": title, "description": desc, "inLanguage": "ar",
+          "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"}}
+    extra = (f'<link rel="canonical" href="{esc(url)}">'
+             f'<meta property="og:type" content="website"><meta property="og:site_name" content="هلا بالخليج">'
+             f'<meta property="og:locale" content="ar_AR"><meta property="og:url" content="{esc(url)}">'
+             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
+             f'<meta property="og:image" content="{SITE}/favicon.png">'
+             f'<meta name="twitter:card" content="summary_large_image">'
+             f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>')
+    top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking, extra_head=extra, ga_tag=B.GA_TAG)
+    top += B.ad_slot("leaderboard")
+    with open(os.path.join(HERE, "map.html"), "w", encoding="utf-8") as f:
+        f.write(top + '<div class="wrap">' + body(articles) + "</div>" + B.SHELL_FOOT)
+    return ["map.html"]
