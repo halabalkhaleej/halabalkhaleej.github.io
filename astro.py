@@ -603,6 +603,21 @@ def build(articles, breaking=""):
         dd = d - timedelta(days=back)
         if os.path.exists(os.path.join(HERE, daily_name(dd))):
             pages.append(daily_name(dd))
+    # تنظيف: أي رابط لصفحة حظك غير موجودة يتحول لصفحة القسم
+    import re as _re, glob as _glob
+    missing = set()
+    for f in _glob.glob(os.path.join(HERE, "horoscope-*.html")):
+        pass
+    existing = {os.path.basename(x) for x in _glob.glob(os.path.join(HERE, "horoscope-*.html"))}
+    for f in _glob.glob(os.path.join(HERE, "*.html")):
+        h = open(f, encoding="utf-8").read()
+        def fix(m):
+            name = m.group(1)
+            return m.group(0) if name in existing else 'href="astro.html"'
+        nh = _re.sub(r'href="(horoscope-\d{4}-\d{2}-\d{2}\.html)"', fix, h)
+        if nh != h:
+            open(f, "w", encoding="utf-8").write(nh)
+            missing.add(os.path.basename(f))
     cutoff = d - timedelta(days=7)
     for f in os.listdir(HERE):
         if f.startswith("horoscope-") and f.endswith(".html"):
