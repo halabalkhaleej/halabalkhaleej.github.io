@@ -822,6 +822,7 @@ def render_home(articles, breaking):
     body = f"""<div class="wrap">
 <div class="intro"><h2>نبض الخليج.. أخبارك أول بأول</h2>
 <p>تغطية مستمرة للسعودية والإمارات وقطر وسلطنة عُمان: الأخبار الرسمية والقرارات، الاقتصاد والاستثمار، البنية التحتية والخدمات، السياحة والمجتمع، التقنية. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.</p></div>
+<a class="homestrip" href="horoscope-{__import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("Africa/Cairo")).date().isoformat()}.html"><b>حظك اليوم</b> — توقعات الأبراج الاثني عشر لهذا اليوم في الحب والعمل والمال. اضغط للقراءة</a>
 <div class="sec-title" id="news"><h2>آخر الأخبار</h2><span class="count">{len(articles)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>حسب الدولة</h2></div>

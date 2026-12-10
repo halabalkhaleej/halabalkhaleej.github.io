@@ -96,16 +96,48 @@ MONTH = [
 ]
 
 
+GEN_B = ["ابدأ بالأصعب قبل أن تتفرع بك المهام.", "لا تشرح قرارك أكثر من مرة؛ من فهم فهم.",
+ "خطوة صغيرة اليوم أفضل من خطة مؤجلة.", "اسأل سؤالًا واحدًا صريحًا بدل التخمين.",
+ "خصّص وقتًا لنفسك في وسط اليوم.", "أجّل ردًا غاضبًا ساعة واحدة فقط.",
+ "رتّب أولوياتك على ورقة قبل أن تبدأ.", "أنجز مهمة واحدة حتى النهاية قبل غيرها."]
+LOVE_B = ["اسمع أكثر مما تتكلم الليلة.", "اعتذار بسيط يفتح بابًا أُغلق بالصمت.",
+ "لا تقارن علاقتك بعلاقات الآخرين.", "وقت قصير لكنه حاضر أفضل من ساعات مشغولة.",
+ "وضّح ما تريده بدل أن تنتظر أن يُفهم.", "احترم مساحة الطرف الآخر وستعود العلاقة أقرب."]
+WORK_B = ["اطلب توضيحًا مكتوبًا لكل اتفاق شفهي.", "لا تحمل مسؤولية ليست لك.",
+ "أنهِ ما بدأته قبل أن تبدأ جديدًا.", "اكتب ما أنجزته اليوم؛ سيُفيدك قريبًا.",
+ "تعلّم أداة واحدة توفّر عليك وقتًا كل أسبوع.", "قارن بين خيارين لا بين عشرة."]
+MONEY_B = ["اكتب مصروف اليوم؛ الوعي وحده يوفّر.", "لا تشترِ تحت ضغط الوقت.",
+ "راجع اشتراكًا لا تستخدمه.", "خصّص مبلغًا صغيرًا للطوارئ كل أسبوع.",
+ "اسأل عن السعر النهائي قبل أن توافق.", "أجّل قرارًا ماليًا كبيرًا يومًا واحدًا."]
+GEN_C = ["النتيجة تظهر بعد أيام لا اليوم، فلا تحكم مبكرًا.",
+ "ما يبدو تعطيلًا اليوم قد يكون حماية.", "الهدوء في الرد يمنحك أفضلية.",
+ "التركيز على شيء واحد يصنع الفرق.", "من يسأل بوضوح يحصل على إجابة واضحة.",
+ "الصبر اليوم أرخص من الإصلاح غدًا.", "لا تتنازل عن وقت راحتك.", "الاعتراف بالخطأ يوفّر عليك أسبوعًا."]
+LOVE_C = ["الحديث المباشر يوفّر أسبوعًا من التخمين.", "التقدير المعلن يغيّر المزاج.",
+ "الثقة تُبنى بالتفاصيل الصغيرة.", "لا تُصدر حكمًا قبل أن تسمع.",
+ "المساحة المحترمة تقرّب أكثر من الملاحقة.", "الوضوح أرحم من الترقب."]
+WORK_C = ["الوقت الذي تحميه اليوم هو إنتاجك غدًا.", "لا تتنازل عن جودة ما تضع اسمك عليه.",
+ "الزميل الهادئ قد يحمل معلومة تحتاجها.", "خطة مكتوبة تنجو من يوم مزدحم.",
+ "اطلب مراجعة قبل التسليم لا بعده.", "التركيز على مهمة واحدة يضاعف الإنجاز."]
+MONEY_C = ["الميزانية المكتوبة تكشف ما لا تراه العين.", "الفرق بين الرغبة والحاجة واضح إن كتبته.",
+ "دخل إضافي صغير منتظم أفضل من دفعة عابرة.", "لا توقّع التزامًا وأنت غاضب.",
+ "الاستشارة قبل الشراء توفّر أكثر من الخصم.", "وفّر أولًا ثم اشترِ، لا العكس."]
+
+
+def compose(seed, a, b, c):
+    return f'{pick(seed + "1", a)} {pick(seed + "2", b)} {pick(seed + "3", c)}'
+
+
 def outlook(sign, d):
     s = sign["slug"]
     base = f"{s}-{d.isoformat()}"
     iso = d.isocalendar()
     return {
         "date": ar_day(d),
-        "gen": pick(base + "-g", GEN),
-        "love": pick(base + "-l", LOVE),
-        "work": pick(base + "-w", WORK),
-        "money": pick(base + "-m", MONEY),
+        "gen": compose(base + "-g", GEN, GEN_B, GEN_C),
+        "love": compose(base + "-l", LOVE, LOVE_B, LOVE_C),
+        "work": compose(base + "-w", WORK, WORK_B, WORK_C),
+        "money": compose(base + "-m", MONEY, MONEY_B, MONEY_C),
         "energy": score(base + "-e"),
         "week": pick(f"{s}-{iso[0]}-{iso[1]}", WEEK),
         "month": pick(f"{s}-{d.year}-{d.month}", MONTH),
@@ -266,6 +298,8 @@ def hub_body(d):
 <div class="hz-head"><h2>توقعات اليوم — {esc(ar_day(d))}</h2><span class="hz-energy">القمر: {esc(ph)}</span></div>
 <p class="hz-main">اختر برجك من القائمة، وسطر توقع اليوم مكتوب تحت اسم كل برج. التوقعات تتغير مع كل يوم جديد.</p>
 </div>
+<div class="sec-title"><h2>حظك اليوم</h2><span class="count">{esc(ar_day(d))}</span></div>
+<p class="daily-link"><a href="horoscope-{d.isoformat()}.html">اقرأ «حظك اليوم – {esc(ar_day(d))}» لكل الأبراج الاثني عشر</a></p>
 <div class="sec-title"><h2>توقعات الأبراج اليوم</h2><span class="count">12 برجًا</span></div>
 <div class="agrid">{sign_cards(d=d)}</div>
 <div class="sec-title"><h2>العناصر الأربعة</h2></div>
@@ -437,6 +471,62 @@ def compatibility_body():
 {disclaimer()}"""
 
 
+def daily_name(d):
+    return f"horoscope-{d.isoformat()}.html"
+
+
+def daily_body(d):
+    rows = []
+    for sg in SIGNS:
+        o = outlook(sg, d)
+        el = EL_BY[sg["element"]]
+        rows.append(f"""<div class="hz sign-row">
+<div class="hz-head"><h2><a href="burj-{sg["slug"]}.html">برج {esc(sg["name"])}</a></h2>
+<span class="hz-energy">الطاقة {o["energy"]}/5</span></div>
+<div class="hz-grid">
+<div><h3>الحب والعلاقات</h3><p>{esc(o["love"])}</p></div>
+<div><h3>العمل والمال</h3><p>{esc(o["work"])} {esc(o["money"])}</p></div>
+<div><h3>الحالة العامة</h3><p>{esc(o["gen"])}</p></div>
+</div>
+<p class="astro-line">العنصر: <a href="element-{el["slug"]}.html">{esc(el["name"])}</a> · <a href="burj-{sg["slug"]}.html">صفحة برج {esc(sg["name"])}</a></p>
+</div>""")
+    ph, age = moon_phase(d)
+    prev = d - timedelta(days=1)
+    return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("حظك اليوم", None)])}
+<h1 class="astro-h1">حظك اليوم – {esc(ar_day(d))}</h1>
+<p class="astro-sub">توقعات الأبراج الاثني عشر لليوم {esc(ar_day(d))} · القمر: {esc(ph)}</p>
+<p class="astro-lead">توقعات اليوم لكل برج في الحب والعلاقات والعمل والمال والحالة العامة، تُكتب لليوم الحالي وتتغير مع كل يوم جديد. اضغط على اسم البرج لصفحته الكاملة.</p>
+{disclaimer()}
+{"".join(rows)}
+<div class="hz">
+<div class="hz-head"><h2>روابط سريعة</h2></div>
+<p><a class="more" href="astro.html">كل الأبراج والتوقعات</a> · <a class="more" href="compatibility.html">التوافق بين الأبراج</a> · <a class="more" href="moon.html">أطوار القمر</a> · <a class="more" href="astronomy.html">الفلك الحقيقي</a></p>
+<p class="astro-line">حظك أمس: <a href="{daily_name(prev)}">{esc(ar_day(prev))}</a></p>
+</div>"""
+
+
+def daily_head(d):
+    url = f"{SITE}/{daily_name(d)}"
+    return {"@context": "https://schema.org", "@type": "NewsArticle",
+            "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+            "url": url,
+            "headline": f"حظك اليوم – {ar_day(d)}",
+            "description": f"توقعات الأبراج الاثني عشر ليوم {ar_day(d)} في الحب والعمل والمال والحالة العامة.",
+            "image": [f"{SITE}/favicon.png"],
+            "datePublished": f"{d.isoformat()}T05:00:00+02:00",
+            "dateModified": f"{d.isoformat()}T05:00:00+02:00",
+            "inLanguage": "ar",
+            "articleSection": "الأبراج",
+            "isAccessibleForFree": True,
+            "author": [{"@type": "Person", "name": "مرصد الخليج",
+                        "description": "محرر افتراضي – هلا بالخليج",
+                        "url": f"{SITE}/editorial.html"}],
+            "publisher": {"@type": "NewsMediaOrganization", "name": "هلا بالخليج",
+                          "url": SITE + "/",
+                          "logo": {"@type": "ImageObject", "url": f"{SITE}/favicon.png",
+                                   "width": 1200, "height": 1200}}}
+
+
 def build(articles, breaking=""):
     d = today()
     pages = []
@@ -504,4 +594,22 @@ def build(articles, breaking=""):
     write("compatibility.html", "التوافق بين الأبراج — جدول كامل | هلا بالخليج",
           "جدول التوافق بين الأبراج الاثني عشر: ممتاز وجيد وعادي ويحتاج مجهودًا، وقاعدة العناصر.",
           compatibility_body())
+
+    # حظك اليوم: صفحة جديدة كل يوم، وتبقى آخر 7 أيام فقط
+    write(daily_name(d), f"حظك اليوم – {ar_day(d)} | هلا بالخليج",
+          f"توقعات الأبراج الاثني عشر ليوم {ar_day(d)}: الحب والعلاقات والعمل والمال والحالة العامة.",
+          daily_body(d), daily_head(d))
+    for back in range(1, 7):
+        dd = d - timedelta(days=back)
+        if os.path.exists(os.path.join(HERE, daily_name(dd))):
+            pages.append(daily_name(dd))
+    cutoff = d - timedelta(days=7)
+    for f in os.listdir(HERE):
+        if f.startswith("horoscope-") and f.endswith(".html"):
+            try:
+                fd = datetime.strptime(f[10:20], "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            if fd < cutoff:
+                os.remove(os.path.join(HERE, f))
     return pages
