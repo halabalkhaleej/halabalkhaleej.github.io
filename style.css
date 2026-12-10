@@ -254,3 +254,4 @@ ul.links-list a{color:#C9A227;text-decoration:none;font-size:14.5px}
 .favbtn{background:#131313;border:1px solid #C9A227;color:#C9A227;border-radius:999px;padding:10px 20px;font-family:inherit;font-size:15px;cursor:pointer}
 .favbtn.on{background:#C9A227;color:#0B0B0B;font-weight:700}
 .favwrap{margin:18px 0}
+.enccard h4{margin:12px 0 6px;color:#C9A227;font-size:15px}
