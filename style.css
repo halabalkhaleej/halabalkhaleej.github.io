@@ -235,3 +235,7 @@ ul.links-list a{color:#C9A227;text-decoration:none;font-size:14.5px}
 .conv input{width:140px}
 .conv-out{color:#C9A227;font-size:15px}
 .conv-out b{font-size:19px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 18px}
+.filters input,.filters select{background:#111;border:1px solid #333;color:#F0F0F0;border-radius:8px;padding:9px 12px;font-size:14px;font-family:inherit}
+.filters input{min-width:220px}
+.fcount{color:#C9A227;font-size:13.5px}
