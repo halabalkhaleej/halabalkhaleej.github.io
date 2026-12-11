@@ -15,6 +15,15 @@ IMG_DIR = os.path.join(HERE, "img")
 SITE_URL = "https://halabalkhaleej.github.io"
 SITE_NAME = "هلا بالخليج"
 
+# حقول بيانات الصورة التي يطلبها جوجل في ImageObject (creator / copyrightNotice / license / acquireLicensePage).
+# الصور من إعداد الموقع، وصفحة سياسة التحرير هي المرجع لحقوق الصور واعتمادها.
+IMG_RIGHTS = {
+    "creator": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
+    "copyrightNotice": "© هلا بالخليج",
+    "license": SITE_URL + "/editorial.html",
+    "acquireLicensePage": SITE_URL + "/editorial.html",
+}
+
 # ===== مفاتيح الإعلانات =====
 # ADS_ENABLED هو المفتاح الوحيد: False = مفيش أي كود إعلانات في أي صفحة.
 # لما أدسنس يوافق: حط ADS_CLIENT = "ca-pub-..." و ADS_ENABLED = True وخلاص.
@@ -661,13 +670,16 @@ def render_article(a, breaking, related):
     )
     page_url = f'{SITE_URL}/article-{a["slug"]}.html'
     img_url = f'{SITE_URL}/img/{a["slug"]}.jpg'
-    image_obj = {"@type": "ImageObject", "url": img_url, "width": 1200, "height": 675}
+    image_obj = {"@type": "ImageObject", "url": img_url, "width": 1200, "height": 675, **IMG_RIGHTS}
     if a.get("photo"):
         ph = a["photo"]
         image_obj["creditText"] = ph["author"]
-        image_obj["copyrightNotice"] = ph["license"]
+        # الصورة لمصوّرها: يُنسب إليه الإبداع، ويبقى الترخيص كما هو في ملف المصدر
+        image_obj["creator"] = {"@type": "Person", "name": ph["author"]}
         if ph.get("license_url"):
             image_obj["license"] = ph["license_url"]
+        if ph.get("page"):
+            image_obj["acquireLicensePage"] = ph["page"]
         image_obj["contentUrl"] = img_url
     else:
         image_obj["creditText"] = "تصميم تعبيري — هلا بالخليج"
@@ -700,7 +712,7 @@ def render_article(a, breaking, related):
             "@type": "NewsMediaOrganization",
             "name": "هلا بالخليج",
             "url": SITE_URL + "/",
-            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200},
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **IMG_RIGHTS},
         },
     }
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
@@ -799,7 +811,7 @@ def home_head():
             "name": "هلا بالخليج",
             "alternateName": "Hala Balkhaleej",
             "url": SITE_URL + "/",
-            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200},
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **IMG_RIGHTS},
             "publishingPrinciples": f"{SITE_URL}/editorial.html",
             "knowsLanguage": ["ar"],
         },
@@ -968,7 +980,7 @@ def country_head(key, rows):
             "name": "هلا بالخليج",
             "alternateName": "Hala Balkhaleej",
             "url": SITE_URL + "/",
-            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200},
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **IMG_RIGHTS},
             "publishingPrinciples": f"{SITE_URL}/editorial.html",
             "knowsLanguage": ["ar"],
         },
