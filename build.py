@@ -23,7 +23,7 @@ ILLUS_RIGHTS = {
     "creator": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
     "copyrightNotice": "© هلا بالخليج",
 }
-LOGO_RIGHTS = dict(ILLUS_RIGHTS)
+LOGO_RIGHTS = dict(ILLUS_RIGHTS, creditText="شعار هلا بالخليج")
 
 # ===== مفاتيح الإعلانات =====
 # ADS_ENABLED هو المفتاح الوحيد: False = مفيش أي كود إعلانات في أي صفحة.
