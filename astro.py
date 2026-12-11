@@ -524,7 +524,7 @@ def daily_head(d):
             "publisher": {"@type": "NewsMediaOrganization", "name": "هلا بالخليج",
                           "url": SITE + "/",
                           "logo": {"@type": "ImageObject", "url": f"{SITE}/favicon.png",
-                                   "width": 1200, "height": 1200, **B.IMG_RIGHTS}}}
+                                   "width": 1200, "height": 1200, **B.LOGO_RIGHTS}}}
 
 
 def build(articles, breaking=""):
