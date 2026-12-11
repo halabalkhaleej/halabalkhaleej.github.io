@@ -1402,13 +1402,6 @@ def main():
     # الصور المصغّرة تتولد بعد تركيب صور المقالات، وإلا المقال الجديد يطلع بلا صورة في القوائم
     _thumbs.build_all()
     normalize_seo()
-    # إشعار IndexNow بعناوين المقالات الجديدة (لا يوقف البناء لو فشل)
-    try:
-        import indexnow
-        indexnow.main(articles)
-    except Exception as _e:
-        print("indexnow: تعذر الإشعار —", repr(_e)[:140])
-
     print(f"built {len(articles)} articles, news sitemap {len(recent)} urls "
           f"(window {window} from {cutoff.isoformat(timespec='minutes')})")
 
