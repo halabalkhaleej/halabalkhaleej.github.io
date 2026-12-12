@@ -374,3 +374,7 @@ html[data-theme="light"] .calc-card p,html[data-theme="light"] .calc-sub{color:#
   .ticker a{display:inline-block;padding:12px 2px}
   .astro-line a,.crumbs a{display:inline-block;padding:8px 2px}
 }
+
+/* فواصل الشريط العلوي: تظهر بين الروابط فقط، فلا تتدلى نقطة في آخر السطر */
+.toplinks{display:inline}
+.toplinks a + a::before{content:"·";margin:0 5px;color:#8A8A8A;font-weight:400}
