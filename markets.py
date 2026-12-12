@@ -223,7 +223,7 @@ def body(cc, data):
 <span class="conv-out"><b id="res">—</b> {esc(c["cur_ar"])}</span>
 </div>
 <p class="astro-line">اكتب المبلغ واختر العملة؛ التحويل يستخدم نفس الأسعار أعلاه.</p>
-<script>(function(){{var r={json.dumps({k: rates[k] for k,_,_ in FX_SHOW if k in rates})};
+<script>(function(){{var r={json.dumps({k: rate / rates[k] for k, _, _ in FX_SHOW if k in rates})};
 function go(){{var a=parseFloat(document.getElementById('amt').value||'0');
 var c=document.getElementById('cur').value;
 document.getElementById('res').textContent=(a*r[c]).toLocaleString('ar-EG',{{maximumFractionDigits:{c["dec"]}}});}}
