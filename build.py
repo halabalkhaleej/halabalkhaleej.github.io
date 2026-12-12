@@ -824,8 +824,8 @@ def render_article(a, breaking, related):
 
 FAV_SCRIPT = """<script>(function(){var K='hala_favs';function g(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}var b=document.getElementById('favbtn');if(!b)return;var u=b.getAttribute('data-u'),t=b.getAttribute('data-t');function p(){var on=g().some(function(x){return x.u===u});b.textContent=on?'★ محفوظ في المفضلة':'☆ أضف إلى المفضلة';b.classList.toggle('on',on)}b.addEventListener('click',function(){var v=g(),i=-1;v.forEach(function(x,k){if(x.u===u)i=k});if(i>=0){v.splice(i,1)}else{v.unshift({u:u,t:t,d:new Date().toISOString().slice(0,10)})}localStorage.setItem(K,JSON.stringify(v));p()});p();})();</script>"""
 
-HOME_DESC = ("هلا بالخليج — منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان: "
-             "أخبار رسمية واقتصاد وسياحة ومجتمع وتقنية، كل خبر بمصدرين وتاريخ نشر.")
+HOME_DESC = ("أخبار الخليج اليوم من هلا بالخليج: تغطية السعودية والإمارات وقطر وعُمان والبحرين والكويت، "
+             "بمصدرين مستقلين على الأقل وتاريخ نشر واضح لكل خبر، مع أسعار الذهب والعملات المحدَّثة.")
 
 
 def home_head():
@@ -908,14 +908,42 @@ def render_home(articles, breaking):
     )
     top += ad_slot("leaderboard")
     body = f"""<div class="wrap">
-<div class="intro"><h1>هلا بالخليج — أخبار السعودية والإمارات وقطر وعُمان اليوم</h1>
-<p>تغطية مستمرة للسعودية والإمارات وقطر وسلطنة عُمان: الأخبار الرسمية والقرارات، الاقتصاد والاستثمار، البنية التحتية والخدمات، السياحة والمجتمع، التقنية. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.</p></div>
+<div class="intro"><h1>أخبار الخليج اليوم — السعودية والإمارات وقطر وعُمان والبحرين والكويت</h1>
+<p>تغطية مستمرة لدول الخليج الست: الأخبار الرسمية والقرارات، الاقتصاد والاستثمار، البنية التحتية والخدمات، السياحة والمجتمع، التقنية. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.</p></div>
 <a class="homestrip" href="horoscope-{__import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("Africa/Cairo")).date().isoformat()}.html"><b>حظك اليوم</b> — توقعات الأبراج الاثني عشر لهذا اليوم في الحب والعمل والمال. اضغط للقراءة</a>
 <div class="sec-title" id="news"><h2>آخر الأخبار</h2><span class="count">{len(articles)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>حسب الدولة</h2></div>
 <div class="cgrid" id="sa">{country_boxes}</div>
 <p class="astro-line"><a href="cities.html"><b>مدن الخليج</b></a> — 21 صفحة مدينة في السعودية والإمارات وقطر وعُمان · <a href="map.html">خريطة الخليج</a> · <a href="sections.html">كل الأقسام</a></p>
+<div class="sec-title" id="services"><h2>أسعار الذهب والعملات وحاسبات الخليج</h2></div>
+<div class="cgrid">
+<div class="cbox"><h3>الذهب والعملات في دول الخليج</h3><ul>
+<li><a href="gold-sa.html">أسعار الذهب اليوم في السعودية</a></li>
+<li><a href="gold-ae.html">أسعار الذهب اليوم في الإمارات</a></li>
+<li><a href="gold-qa.html">أسعار الذهب اليوم في قطر</a></li>
+<li><a href="gold-om.html">أسعار الذهب اليوم في عُمان</a></li>
+<li><a href="gold-bh.html">أسعار الذهب اليوم في البحرين</a></li>
+<li><a href="gold-kw.html">أسعار الذهب اليوم في الكويت</a></li>
+<li><a href="gold-dubai.html">أسعار الذهب اليوم في دبي</a></li>
+<li><a href="gold-compare.html">مقارنة أسعار الذهب بين الدول الست</a></li>
+</ul></div>
+<div class="cbox"><h3>حاسبات الخليج</h3><ul>
+<li><a href="calc-end-of-service.html">حاسبة نهاية الخدمة ومكافأة نهاية الخدمة</a></li>
+<li><a href="calc-net-salary.html">حاسبة صافي الراتب بعد التأمينات</a></li>
+<li><a href="calc-zakat.html">حاسبة الزكاة على المال والذهب</a></li>
+<li><a href="calc-currency.html">محوّل العملات الخليجية</a></li>
+<li><a href="section-calc.html">كل حاسبات الخليج</a></li>
+</ul></div>
+<div class="cbox"><h3>أخبار الدول</h3><ul>
+<li><a href="saudi.html">أخبار السعودية اليوم</a></li>
+<li><a href="uae.html">أخبار الإمارات اليوم</a></li>
+<li><a href="qatar.html">أخبار قطر اليوم</a></li>
+<li><a href="oman.html">أخبار عُمان اليوم</a></li>
+<li><a href="bahrain.html">أخبار البحرين اليوم</a></li>
+<li><a href="kuwait.html">أخبار الكويت اليوم</a></li>
+</ul></div>
+</div>
 {ad_slot("footer")}
 </div>
 """
