@@ -1,5 +1,5 @@
 /* هلا بالخليج — service worker (مولّد آليًا، لا يُعدّل يدويًا) */
-const VERSION = '202612122106-b12feda2';
+const VERSION = '202612122134-aac8ee7f';
 const SHELL = 'hala-shell-' + VERSION;
 const RUNTIME = 'hala-runtime-' + VERSION;
 const SAVED = 'hala-saved-v1';

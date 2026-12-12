@@ -550,13 +550,17 @@
     "name": "CNN Arabic",
     "url": "https://arabic.cnn.com/middle-east/article/2026/12/09/gargash-calls-for-rebuilding-trust-gcc-countries",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: رسالة قرقاش على إكس عن إعادة بناء الثقة داخل منظومة مجلس التعاون"
    },
    {
     "name": "Khaleej Times",
     "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-9-2026",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "صفحة تغطية مباشرة (live updates) وليست خبرًا مستقلًا — لا تُحتسب مصدرًا ثانيًا"
    }
   ],
   "published": "2026-12-10T00:55:00+02:00",
@@ -662,7 +666,9 @@
     "name": "Sky News Arabia",
     "url": "https://www.skynewsarabia.com/live-story/1855676/69334-%D9%82%D8%B7%D8%B1-%D9%85%D8%AD%D8%A7%D8%AF%D8%AB%D8%A7%D8%AA-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%88%D9%82%D9%81-%D8%A7%D9%84%D9%87%D8%AC%D9%85%D8%A7%D8%AA",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "رابط تغطية مباشرة (live story) — لا يصلح مصدرًا أساسيًا لأن محتواه يتغيّر"
    },
    {
     "name": "جراءة نيوز",
@@ -1870,7 +1876,9 @@
     "name": "سكاي نيوز عربية",
     "url": "https://www.skynewsarabia.com/live-story/1855676/77114-%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%84-%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D9%85%D8%B3%D9%82%D8%B7-%D8%A8%D8%B4%D8%A3%D9%86-%D9%85%D8%B6%D9%8A%D9%82-%D9%87%D8%B1%D9%85%D8%B2",
     "date": "10 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "رابط تغطية مباشرة (live story) — لا يصلح مصدرًا أساسيًا لأن محتواه يتغيّر"
    },
    {
     "name": "MarineLog — Infomarine",
@@ -2709,7 +2717,9 @@
     "name": "Xinhua — الحوثيون يحذرون من هجوم على ميناء جدة السعودي (بالإنجليزية)",
     "url": "https://english.news.cn/20261211/c85905c1c9324dc18cef46f0559c956a/c.html",
     "date": "11 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: تحذير لشركات الملاحة من ميناء جدة على البحر الأحمر، 11 ديسمبر 21:10"
    },
    {
     "name": "Anadolu — الحوثيون يصدرون تحذيرات إخلاء لميناء جدة ومركز الرياض المالي (بالإنجليزية)",
