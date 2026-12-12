@@ -1771,7 +1771,9 @@
     "name": "Zawya",
     "url": "https://www.zawya.com/en/business/swf/saudi-pif-launches-logistics-company-targets-13.2bln-in-private-sector-investments-2838106",
     "date": "7 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: 50 مليار ريال (13.2 مليار دولار) على خمس سنوات — تحويلنا كتب 13.3 وهو تقريب لنفس الرقم"
    },
    {
     "name": "Arab News",
@@ -3277,16 +3279,20 @@
   ],
   "sources": [
    {
-    "name": "الإمارات اليوم — الدفاع المدني بدبي في جيتكس 2026",
-    "url": "https://www.emaratalyoum.com/",
+    "name": "الإمارات اليوم — 9 مساعدين بالذكاء الاصطناعي للتنبؤ بالحرائق قبل وقوعها في دبي",
+    "url": "https://www.emaratalyoum.com/local-section/other/UFM2AX52YNJ55CBM2CDWMKPRU4/",
     "date": "12 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: تسعة مساعدين بالذكاء الاصطناعي لغرفة العمليات، زمن استجابة 4 دقائق أو أقل"
    },
    {
-    "name": "رسالة السلام — المساعد الذكي «سند» في جيتكس جلوبال 2026",
-    "url": "https://resaltalsalam.com/",
+    "name": "رسالة السلام — الدفاع المدني في دبي يكشف عن المساعد الذكي «سند» في جيتكس",
+    "url": "https://www.resaltalsalam.com/%D8%AC%D9%8A%D8%AA%D9%83%D8%B3-%D8%AC%D9%84%D9%88%D8%A8%D8%A7%D9%84-2026-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A-%D9%8A%D9%83%D8%B4/",
     "date": "10 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "رابط مقال لا صفحة رئيسية — لم يُقرأ نصه بعد"
    }
   ],
   "published": "2026-12-12T07:15:00+02:00",
