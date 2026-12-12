@@ -1370,7 +1370,15 @@ def main():
     urls += [f"{SITE_URL}/{COUNTRIES[k]['file']}" for k in COUNTRY_ORDER]
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
-    urls += [f"{SITE_URL}/{p}" for p in astro_pages]
+    # صفحات معلّمة noindex ما تدخلش الـsitemap (تعارض بيظهر في Search Console كخطأ)
+    _noindex = set()
+    for _p in astro_pages:
+        try:
+            if 'content="noindex' in open(os.path.join(HERE, _p), encoding="utf-8").read():
+                _noindex.add(_p)
+        except Exception:
+            pass
+    urls += [f"{SITE_URL}/{p}" for p in astro_pages if p not in _noindex]
     seen = set()
     uniq = []
     for u in urls:
