@@ -15,6 +15,7 @@
     import calc as _calc
     pages += _calc.build(articles, breaking)
 """
+import hashlib
 import json
 import os
 from datetime import datetime, timezone
@@ -129,6 +130,19 @@ def ld_script(obj):
             + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "</script>")
 
 
+
+def _asset_ver():
+    """بصمة قصيرة لملفات القسم: تغييرها في الرابط يمنع تقديم نسخة قديمة بعد النشر."""
+    h = hashlib.md5()
+    for fn in ("calc.css", "calc-currency.js", "calc-eos.js", "calc-salary.js"):
+        try:
+            with open(os.path.join(_MODDIR, fn), "rb") as f:
+                h.update(f.read())
+        except Exception:
+            pass
+    return h.hexdigest()[:8]
+
+
 def page_head(url, title, desc, ld_nodes):
     """وسوم الرأس الخاصة بالصفحة: canonical وog وtwitter وبيانات منظمة."""
     extra = (
@@ -143,7 +157,7 @@ def page_head(url, title, desc, ld_nodes):
         '<meta name="twitter:card" content="summary_large_image">'
         f'<meta name="twitter:title" content="{esc(title)}">'
         f'<meta name="twitter:description" content="{esc(desc)}">'
-        '<link rel="stylesheet" href="calc.css">'
+        f'<link rel="stylesheet" href="calc.css?v={_asset_ver()}">'
     )
     for node in ld_nodes:
         extra += ld_script(node)
@@ -297,14 +311,15 @@ CARD_CURRENCY = (
 )
 
 CARD_SALARY = (
-    '<div class="calc-card is-soon">'
-    '<span class="calc-soon">قيد الإعداد</span>'
+    '<a class="calc-card" href="calc-net-salary.html">'
+    '<span class="calc-live">متاح الآن</span>'
     '<h2>صافي الراتب</h2>'
-    '<p>من الراتب الإجمالي إلى الصافي، مع تفصيل كل استقطاع بندًا بندًا وبيان الافتراضات.</p>'
-    '<ul><li>الأساسي والبدلات والمكافآت الشهرية الثابتة</li>'
-    '<li>التأمينات الاجتماعية وما يطبق قانونًا على الحالة</li>'
-    '<li>لا نطبق ضريبة دخل خليجية موحدة ولا نظام تأمينات واحد على كل الدول</li></ul>'
-    '</div>'
+    '<p>من الراتب الإجمالي إلى الصافي، مع تفصيل كل استقطاع بندًا بندًا وبيان النسبة ومصدرها.</p>'
+    '<ul><li>السعودية والإمارات وقطر وعُمان، كل دولة بنظامها وفئة العامل فيها</li>'
+    '<li>لا نطبق ضريبة دخل خليجية موحدة ولا نظام تأمينات واحد على الجميع</li>'
+    '<li>كل نسبة مع مصدرها الرسمي وتاريخ قراءتها والسنة التي تنطبق عليها</li></ul>'
+    '<span class="go">افتح الحاسبة</span>'
+    '</a>'
 )
 
 CARD_ZAKAT = (
@@ -518,7 +533,7 @@ def build_currency(breaking):
                               ("محوّل العملات", url)]),
         app,
     ])
-    extra += '<script src="calc-currency.js" defer></script>'
+    extra += f'<script src="calc-currency.js?v={_asset_ver()}" defer></script>'
     top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
                              extra_head=extra, ga_tag=B.GA_TAG)
     top += B.ad_slot("leaderboard")
@@ -754,7 +769,7 @@ def build_eos(breaking=""):
                               ("مكافأة نهاية الخدمة", url)]),
         app,
     ])
-    extra += '<script src="calc-eos.js" defer></script>'
+    extra += f'<script src="calc-eos.js?v={_asset_ver()}" defer></script>'
     top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
                              extra_head=extra, ga_tag=B.GA_TAG)
     top += B.ad_slot("leaderboard")
@@ -762,10 +777,165 @@ def build_eos(breaking=""):
     return "calc-end-of-service.html", html
 
 
+# =========================== صافي الراتب ===========================
+SALARY_CODES = ["sa", "ae", "qa", "om"]
+
+
+def salary_rules():
+    out = []
+    for c in SALARY_CODES:
+        try:
+            with open(os.path.join(HERE, "calc-salary-%s.json" % c), encoding="utf-8") as f:
+                out.append(json.load(f))
+        except Exception:
+            continue
+    return out
+
+
+def salary_rates_table(r):
+    rows = []
+    for c in r.get("categories", []):
+        rows.append(
+            f'<tr><td>{esc(c["label_ar"])}</td>'
+            f'<td class="num">{esc(str(c.get("employee_rate", 0)))}%</td>'
+            f'<td class="num">{esc(str(c.get("employer_rate", 0)))}%</td>'
+            f'<td>{esc(c.get("employee_note_ar", ""))}</td></tr>')
+    return ('<div class="tablewrap"><table class="atable"><thead><tr><th>فئة العامل</th>'
+            '<th class="num">حصتك</th><th class="num">حصة صاحب العمل</th><th>ملاحظة</th>'
+            '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div>')
+
+
+def salary_schedule_table(r):
+    """جدول النسب المتعاقبة بالسنوات، حتى يرى القارئ أن النسبة ما زالت تتدرج."""
+    rows = r.get("schedule") or []
+    if not rows:
+        return ""
+    out = []
+    for row in rows:
+        out.append(f'<tr><td class="num">{esc(row["from"])}</td>'
+                   f'<td class="num">{esc(str(row["employee"]))}%</td>'
+                   f'<td class="num">{esc(str(row["employer"]))}%</td></tr>')
+    return ('<h3>جدول النسب بالسنة</h3><div class="tablewrap"><table class="atable"><thead><tr>'
+            '<th class="num">يبدأ من</th><th class="num">حصة العامل</th><th class="num">حصة صاحب العمل</th>'
+            '</tr></thead><tbody>' + "".join(out) + '</tbody></table></div>'
+            '<p class="calc-src">النسبة تتدرج في كل يوليو حتى 2028، فمن يقرأ قسيمة راتبه بعد التحديث سيجد رقمًا مختلفًا.</p>')
+
+
+def salary_section(r):
+    code = r["id"]
+    limits = "".join(f"<li>{esc(x)}</li>" for x in r.get("limitations_ar", []))
+    assum = "".join(f"<li>{esc(x)}</li>" for x in r.get("assumptions_ar", []))
+    return (
+        f'<details class="calc-country" data-salary-section="{code}" id="sal-{code}">'
+        f'<summary>صافي الراتب في {esc(r["name_ar"])}</summary>'
+        f'<h3>السند والنسب</h3>'
+        f'<p>{esc(r["law"]["title_ar"])} · {esc(r["law"]["instrument_ar"])} '
+        f'<a href="{esc(r["law"]["url"])}" rel="nofollow noopener" target="_blank">'
+        f'{esc(r["law"].get("url_label_ar", "المصدر"))}</a></p>'
+        f'<p>{esc(r.get("rates_note_ar", ""))}</p>'
+        f'{salary_schedule_table(r)}'
+        f'{salary_rates_table(r)}'
+        f'<h3>الافتراضات</h3><ul>{assum}</ul>'
+        f'<h3>ما لا تحسبه هذه الصفحة</h3><ul>{limits}</ul>'
+        f'<h3>المصادر</h3>{sources_html(r)}'
+        f'<p class="calc-src">{esc(r["law"].get("verified_how_ar", ""))}</p>'
+        f'</details>'
+    )
+
+
+def salary_body(rules):
+    tabs = "".join(
+        f'<button type="button" class="calc-tab{" on" if r["id"] == "sa" else ""}" '
+        f'data-country="{r["id"]}" aria-pressed="{"true" if r["id"] == "sa" else "false"}">'
+        f'{esc(r["name_ar"])}</button>' for r in rules)
+    sections = "".join(salary_section(r) for r in rules)
+    return (
+        '<section class="calc-hero">'
+        '<p class="calc-crumb"><a href="index.html">الرئيسية</a> › '
+        '<a href="section-calc.html">حاسبات الخليج</a> › صافي الراتب</p>'
+        '<h1>حاسبة صافي الراتب في دول الخليج</h1>'
+        '<p>من الراتب الإجمالي إلى الصافي، مع كل استقطاع بندًا بندًا والنسبة التي جاء منها. '
+        'لكل دولة نظامها: لا نطبّق ضريبة دخل خليجية موحدة ولا نظام تأمينات واحد على الجميع، '
+        'والنسبة تختلف بحسب فئة العامل وبالسنة، فكل نسبة في الصفحة مذكورة مع مصدرها وتاريخها.</p>'
+        '</section>'
+
+        '<div class="calc-tabs" id="sal-tabs" role="group" aria-label="اختر الدولة">' + tabs + '</div>'
+
+        '<div class="calc-grid">'
+        '<div class="calc-panel" id="sal-form">'
+        '<h2>بيانات الراتب</h2>'
+        '<noscript><div class="astro-note">الحساب يحتاج جافاسكربت. النسب والمصادر منشورة نصًا أسفل الصفحة.</div></noscript>'
+        '</div>'
+        '<div class="calc-result" aria-live="polite">'
+        '<div class="head"><h2>الصافي التقديري</h2></div>'
+        '<div class="calc-big"><span id="sal-big">–</span> <span class="unit" id="sal-unit"></span></div>'
+        '<ol class="calc-steps" id="sal-steps"></ol>'
+        '<div class="calc-flag" id="sal-flag"></div>'
+        '<ul class="calc-limits" id="sal-note"></ul>'
+        '<p class="calc-law" id="sal-law"></p>'
+        '<p class="calc-meta" id="sal-meta"></p>'
+        '</div>'
+        '</div>'
+
+        '<div class="calc-notes">'
+        '<h2>كيف تُقرأ النتيجة</h2>'
+        '<p>الرقم تقديري، مبني على الأجر الذي تدخله وعلى النسبة المنشورة للفئة التي تختارها. '
+        'وهو لا يشمل استقطاعات لم تذكرها، ولا يغني عن قسيمة الراتب أو حساب جهة التأمينات.</p>'
+        '<h3>قواعد بنينا عليها</h3>'
+        '<ul>'
+        '<li>لا توجد ضريبة دخل على الأفراد في الدول الأربع، والصفحة تقول ذلك بدل أن تفترض ضريبة.</li>'
+        '<li>الاشتراك يُخصم من فئة العامل المشمولة وحدها؛ فالمقيم في الإمارات وقطر وعُمان لا تُخصم منه اشتراكات معاشات، وغير السعودي في السعودية لا تُخصم منه.</li>'
+        '<li>كل نسبة تحمل تاريخ نشرها وتاريخ قراءتها، لأن النسب تتغير بالسنوات.</li>'
+        '<li>حصة صاحب العمل تظهر كمعلومة ولا تُخصم من راتبك.</li>'
+        '</ul>'
+        '</div>'
+
+        '<div class="calc-notes"><h2>دولتان خارج الصفحة الآن</h2>'
+        '<p>الكويت والبحرين لا تحسبهما هذه الصفحة، وليس لأنهما بلا نظام، بل لأنني لم أقرأ جدول النسب '
+        'للسنة الحالية من مصدره الرسمي: جدول المؤسسة العامة للتأمينات الاجتماعية في الكويت لم يظهر في '
+        'القسم الذي وصلت إليه، وجدول الهيئة العامة للتأمين الاجتماعي في البحرين يتغير سنويًا ولم أحصل على '
+        'نسخته النافذة. أفضل من رقم غير متحقق: لا رقم. وستُضافان حين يُقرأ الجدولان من مصدرهما.</p></div>'
+        '<div class="sec-title"><h2>النسب ومصادرها لكل دولة</h2></div>'
+        '<div class="calc-country-list">' + sections + '</div>'
+        + disclaimer()
+    )
+
+
+def build_salary(breaking=""):
+    rules = salary_rules()
+    if not rules:
+        return None
+    url = f"{SITE}/calc-net-salary.html"
+    title = "حاسبة صافي الراتب في السعودية والإمارات وقطر وعُمان | حاسبات الخليج"
+    desc = ("احسب صافي راتبك بعد التأمينات الاجتماعية والاستقطاعات، مع تفصيل كل بند والنسبة "
+            "التي جاء منها ومصدرها الرسمي وتاريخ قراءتها.")
+    app = {"@context": "https://schema.org", "@type": "WebApplication",
+           "name": "حاسبة صافي الراتب", "url": url,
+           "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
+           "inLanguage": "ar", "isPartOf": {"@id": SITE + "/#website"},
+           "publisher": {"@id": SITE + "/#organization"},
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+           "description": desc}
+    extra = page_head(url, title, desc, [
+        web_page_node(url, title, desc),
+        breadcrumb_node(url, [("الرئيسية", SITE + "/"),
+                              ("حاسبات الخليج", SITE + "/section-calc.html"),
+                              ("صافي الراتب", url)]),
+        app,
+    ])
+    extra += f'<script src="calc-salary.js?v={_asset_ver()}" defer></script>'
+    top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
+                             extra_head=extra, ga_tag=B.GA_TAG)
+    top += B.ad_slot("leaderboard")
+    html = top + '<div class="wrap">' + salary_body(rules) + "</div>" + B.SHELL_FOOT
+    return "calc-net-salary.html", html
+
+
 # ============================ نقطة الدخول ============================
 def build(articles=None, breaking=""):
     pages = []
-    built = [build_section(breaking), build_currency(breaking), build_eos(breaking)]
+    built = [build_section(breaking), build_currency(breaking), build_eos(breaking),
+             build_salary(breaking)]
     for item in built:
         if not item:
             continue
