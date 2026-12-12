@@ -322,3 +322,46 @@ html[data-theme="light"] .calc-meta,html[data-theme="light"] .calc-src,html[data
 html[data-theme="light"] .calc-disclaimer{background:#F3EFE3;border-color:rgba(154,122,24,.35);color:#3A3A3A}
 html[data-theme="light"] .calc-btn-ghost,html[data-theme="light"] .calc-swap{color:#7A5F10;border-color:rgba(154,122,24,.5)}
 html[data-theme="light"] .calc-card p,html[data-theme="light"] .calc-sub{color:#4A4A4A}
+
+
+/* ================= استجابة الجوال (12 ديسمبر) ================= */
+.navtoggle{display:none;width:100%;background:linear-gradient(180deg,rgba(201,162,39,.16),rgba(201,162,39,.04));border:0;border-bottom:1px solid rgba(201,162,39,.3);color:#E2C77E;font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;padding:15px 18px;text-align:right;cursor:pointer}
+@media(min-width:821px){.navtoggle{display:none!important}}
+@media(max-width:820px){
+  .navtoggle{display:block}
+  nav ul{display:none;flex-direction:column;flex-wrap:nowrap}
+  nav.open ul{display:flex}
+  nav a{display:block;padding:15px 18px;font-size:16px;min-height:50px;border-bottom:1px solid rgba(255,255,255,.07)}
+  header.mast .wrap{flex-wrap:wrap;gap:12px;padding:12px 16px}
+  .brand{min-width:0;gap:10px}
+  .mark{width:52px;height:52px}
+  .brand .brandname{font-size:24px}
+  .brand p{font-size:12px}
+  .langbox{flex-wrap:wrap;gap:8px;width:100%}
+  .langbtn{min-height:44px;padding:11px 16px;font-size:13px}
+  .top .wrap{padding:8px 16px;gap:8px}
+  .top a{display:inline-block;padding:7px 3px;min-height:34px}
+  .top{font-size:12.5px}
+  .breaking .wrap{gap:10px;padding:10px 16px}
+  .ticker{font-size:13px;white-space:normal}
+  table.atable th,table.atable td{white-space:normal;padding:8px 9px;font-size:12.5px}
+  .sw{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  button,.btn{min-height:44px}
+  .wrap{padding:0 14px}
+  footer .cols{grid-template-columns:1fr;gap:18px}
+  footer{padding:26px 0 0}
+  footer .bottom{flex-wrap:wrap;gap:6px;padding:14px 0}
+  .intro{padding:16px 16px}
+  .intro h1,.intro h2{font-size:20px}
+  .ncard h3{font-size:16px}
+  .page{padding:18px 16px}
+  .cbox{padding:14px 14px}
+  img{max-width:100%;height:auto}
+}
+@media(max-width:400px){
+  .brand .brandname{font-size:21px}
+  .mark{width:46px;height:46px}
+  nav a{padding:14px 14px;font-size:15px}
+  .art h1{font-size:19px}
+  table.atable th,table.atable td{padding:7px 7px;font-size:12px}
+}

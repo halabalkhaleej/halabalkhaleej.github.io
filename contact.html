@@ -22,7 +22,7 @@
 <div class="brand"><div class="mark"></div><div><div class="brandname"><a href="index.html">هلا بالخليج</a></div><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">لا توجد أخبار عاجلة الآن — سيظهر هنا أول خبر عاجل فور نشره</span></div></div>
-<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="#">السعودية</a></li><li><a href="#">الإمارات</a></li><li><a href="#">قطر</a></li><li><a href="#">عُمان</a></li><li><a href="#">الاقتصاد</a></li><li><a href="#">الرياضة</a></li><li><a href="#">التقنية</a></li><li><a href="#">السياحة</a></li><li><a href="#">المجتمع</a></li><li><a href="#">الذهب</a></li><li><a href="#">عاجل</a></li></ul></div></nav>
+<nav id="mainnav"><div class="wrap"><button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navlist">☰ القائمة</button><ul id="navlist"><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="bahrain.html">البحرين</a></li><li><a href="kuwait.html">الكويت</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="section-calc.html">حاسبات الخليج</a></li></ul></div></nav>
 <div class="wrap">
 <div class="page"><h1>اتصل بنا</h1>
 <div class="cbox" style="border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:18px 20px;margin:16px 0"><p style="margin:0 0 6px;font-size:15px">راسلنا مباشرة على</p><p style="margin:0 0 8px"><a href="mailto:halabalkhaleej@proton.me" dir="ltr" style="display:inline-block;unicode-bidi:embed;font-size:19px;font-weight:700;color:#C9A227;text-decoration:none">halabalkhaleej@proton.me</a></p><p style="margin:0;color:#9C9C9C;font-size:13.5px">للتصحيحات والتواصل التحريري. تصحيحات الأخبار تُعالج أولًا وقبل أي رسالة أخرى.</p></div><p>نرحب بملاحظاتك، ونأخذ تصحيحات الأخبار بجدية. راسلنا على البريد أعلاه، ونقرأ كل رسالة تصلنا.</p>
@@ -47,4 +47,25 @@
 </div>
 <div class="bottom"><span>© 2026 هلا بالخليج — جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
 </div></footer>
+<script>
+(function(){
+  var nav=document.getElementById('mainnav'), btn=document.getElementById('navtoggle');
+  if(!nav||!btn) return;
+  btn.addEventListener('click', function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.textContent = open ? '✕ إغلاق' : '☰ القائمة';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.closest('a') && nav.classList.contains('open')){
+      nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='☰ القائمة';
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && nav.classList.contains('open')){
+      nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent='☰ القائمة';
+    }
+  });
+})();
+</script>
 </body></html>
