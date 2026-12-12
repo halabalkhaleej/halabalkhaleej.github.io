@@ -1,5 +1,5 @@
 /* هلا بالخليج — service worker (مولّد آليًا، لا يُعدّل يدويًا) */
-const VERSION = '202612120417-ee6be911';
+const VERSION = '202612120418-ee6be911';
 const SHELL = 'hala-shell-' + VERSION;
 const RUNTIME = 'hala-runtime-' + VERSION;
 const SAVED = 'hala-saved-v1';
@@ -59,7 +59,25 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // الصور والملفات الثابتة: كاش فوري مع تحديث في الخلفية
+  // الأكواد والأنماط والبيانات: الشبكة أولًا حتى ما تظهرش نسخة قديمة بعد النشر
+  const isCode = /\.(css|js|json|webmanifest)$/.test(url.pathname);
+  if (isCode) {
+    e.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const c = await caches.open(RUNTIME);
+          c.put(req, fresh.clone());
+        }
+        return fresh;
+      } catch (err) {
+        return (await caches.match(req)) || new Response('', {status: 504});
+      }
+    })());
+    return;
+  }
+
+  // الصور: كاش فوري مع تحديث في الخلفية
   e.respondWith((async () => {
     const cached = await caches.match(req);
     const network = fetch(req).then(async (res) => {
