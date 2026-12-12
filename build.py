@@ -1355,7 +1355,10 @@ def main():
         _ver = _pwa.build()
         top = SHELL_TOP.format(title="أنت غير متصل بالإنترنت | هلا بالخليج",
                                desc="صفحة بديلة تظهر عند انقطاع الإنترنت: المقالات المحفوظة والصفحات التي زرتها تفتح من غير شبكة.",
-                               breaking=breaking, extra_head="", ga_tag=GA_TAG)
+                               breaking=breaking,
+                               extra_head=('<link rel="canonical" href="' + SITE_URL + '/offline.html">'
+                                           '<meta name="robots" content="noindex, follow">'),
+                               ga_tag=GA_TAG)
         with open(os.path.join(HERE, "offline.html"), "w", encoding="utf-8") as f:
             f.write(top + '<div class="wrap">' + _pwa.OFFLINE_BODY + "</div>" + SHELL_FOOT)
         print("pwa", _ver)

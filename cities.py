@@ -81,6 +81,34 @@ def country_switch(cur):
     return '<div class="switchbar">' + "".join(out) + "</div>"
 
 
+
+CLIMATE = {}
+try:
+    with open(os.path.join(HERE, "cities_climate.json"), encoding="utf-8") as _cf:
+        CLIMATE = json.load(_cf)
+except Exception:
+    CLIMATE = {}
+
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
+             "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def climate_block(slug, name):
+    """مناخ المدينة: متوسط أعلى وأدنى حرارة لكل شهر من بيانات ERA5 عبر Open-Meteo."""
+    d = CLIMATE.get(slug)
+    if not d:
+        return ""
+    m = d["months"]
+    cells = "".join(
+        f'<tr><td>{AR_MONTHS[int(k) - 1]}</td><td>{m[k][0]:.0f}°</td><td>{m[k][1]:.0f}°</td></tr>'
+        for k in sorted(m, key=int))
+    highs = {k: m[k][0] for k in m}
+    best = [AR_MONTHS[int(k) - 1] for k in sorted(highs, key=int) if highs[k] <= 33]
+    best_txt = ("أشهر ألطف جوًا بحسب نفس البيانات: " + "، ".join(best)) if best else ""
+    return f'''<div class="sec-title"><h2>مناخ {esc(name)} على مدار السنة</h2></div>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الشهر</th><th>متوسط أعلى حرارة</th><th>متوسط أدنى حرارة</th></tr></thead><tbody>{cells}</tbody></table></div>
+<p class="astro-line">المصدر: Open-Meteo (بيانات ERA5)، متوسط يومي لكل شهر خلال {d["period"]} عند إحداثيات {d["lat"]:.2f} شمالًا و{d["lon"]:.2f} شرقًا. الأرقام متوسطات مناخية وليست توقعات، وقد يختلف الطقس الفعلي في أي يوم. {esc(best_txt)}</p>'''
+
 def city_body(slug, articles, faq_html=""):
     c = next(x for x in CITIES if x[0] == slug)
     _, name, key, desc, lat, lon = c
@@ -103,6 +131,7 @@ def city_body(slug, articles, faq_html=""):
         city_news_block = ''
     rows = [a for a in articles if a["country_key"] == key][:4]
     news = "".join(card(a) for a in rows) or '<p class="astro-line">لا توجد أخبار منشورة عن هذه الدولة بعد.</p>'
+    climate_html = climate_block(slug, name)
     others = "".join(f'<li><a href="{city_url(s)}">{esc(n)}</a></li>'
                      for s, n, k, *_ in BY_COUNTRY[key] if s != slug)
     otherc = "".join(f'<li><a href="{cc2["page"]}">أخبار {esc(cc2["name"])}</a></li>'
@@ -117,6 +146,7 @@ def city_body(slug, articles, faq_html=""):
 <div class="cbox"><h3>المناسبات والعطلات</h3><p>العطلات الرسمية والمناسبات القادمة في {esc(cc["name"])}، مؤكدة ومتوقعة.</p><ul><li><a href="holidays-{key}.html">المناسبات والعطلات في {esc(cc["name"])}</a></li></ul></div>
 <div class="cbox"><h3>تغطية الدولة</h3><p>كل ما نُشر عن {esc(cc["name"])} في صفحة واحدة.</p><ul><li><a href="{cc["page"]}">أخبار {esc(cc["name"])}</a></li></ul></div>
 </div>
+{climate_html}
 {city_news_block}
 <div class="sec-title"><h2>آخر أخبار {esc(cc["name"])}</h2></div>
 <div class="newsgrid">{news}</div>

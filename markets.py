@@ -249,6 +249,8 @@ document.getElementById('amt').addEventListener('input',go);document.getElementB
 def head(cc, data):
     c = MK[cc]
     url = f"{SITE}/gold-{cc}.html"
+    # دبي سوق داخل سوق الإمارات: مفيش مصدر رسمي يفرّق سعرها، فالcanonical لصفحة الإمارات
+    canon = f"{SITE}/gold-ae.html" if cc == "dubai" else url
     title = f"أسعار الذهب والعملات في {c['name']} اليوم | هلا بالخليج"
     desc = (f"سعر جرام الذهب في {c['name']} بعيارات 24 و22 و21 و18 و14 بالريال/الدرهم، "
             f"وسعر الأونصة، وأسعار العملات مقابل {c['cur_ar']}، مع وقت آخر تحديث.")
@@ -257,6 +259,8 @@ def head(cc, data):
           "url": url, "name": title, "description": desc, "inLanguage": "ar",
           "isPartOf": {"@id": SITE + "/#website"},
           "publisher": {"@id": SITE + "/#organization"}}
+    if canon != url:
+        ld["mainEntityOfPage"] = canon
     if gold_ts(gold):
         ld["dateModified"] = gold_ts(gold)
     faq_ld = ""
@@ -266,7 +270,7 @@ def head(cc, data):
         faq_ld = f'<script type="application/ld+json">{json.dumps(_faq.ld(url, _pairs), ensure_ascii=False, separators=(",", ":"))}</script>'
 
     extra = (
-        f'<link rel="canonical" href="{esc(url)}">'
+        f'<link rel="canonical" href="{esc(canon)}">'
         f'<meta property="og:type" content="website">'
         f'<meta property="og:site_name" content="هلا بالخليج">'
         f'<meta property="og:locale" content="ar_AR">'

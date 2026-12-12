@@ -81,14 +81,31 @@ def now_body(articles):
 <p class="more-links"><a href="archive.html">أرشيف كل الأخبار والبحث فيها</a> · <a href="index.html">الصفحة الرئيسية</a></p>'''
 
 
-def archive_body(articles):
+def archive_body(articles, page_no=1, per_page=24):
     cs = "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in COUNTRIES)
     secs = sorted({(a["section_key"], a["section"]) for a in articles})
     ss = "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in secs)
-    cards = "".join(card(a) for a in articles)
+    total = len(articles)
+    pages_total = max(1, (total + per_page - 1) // per_page)
+    page_no = max(1, min(page_no, pages_total))
+    start = (page_no - 1) * per_page
+    chunk = articles[start:start + per_page]
+    cards = "".join(card(a) for a in chunk)
+    pager = []
+    if pages_total > 1:
+        prev_u = "archive.html" if page_no == 2 else f"archive-{page_no - 1}.html"
+        next_u = f"archive-{page_no + 1}.html"
+        if page_no > 1:
+            pager.append(f'<a class="sw" href="{prev_u}">الأحدث</a>')
+        pager.append(f'<span class="sw on">صفحة {page_no} من {pages_total}</span>')
+        if page_no < pages_total:
+            pager.append(f'<a class="sw" href="{next_u}">الأقدم</a>')
+    pager_html = f'<div class="switchbar">{"".join(pager)}</div>' if pager else ""
+    head_no = "" if page_no == 1 else f" — صفحة {page_no}"
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>الأرشيف</span></p>
-<h1 class="astro-h1">أرشيف الأخبار</h1>
-<p class="astro-lead">كل ما نُشر على الموقع، مع البحث بالكلمة وتصفية النتائج حسب الدولة أو القسم. الأرشيف كامل ومفتوح، ولا يُحذف منه خبر منشور.</p>
+<h1 class="astro-h1">أرشيف الأخبار{head_no}</h1>
+<p class="astro-lead">كل ما نُشر على الموقع، مع البحث بالكلمة وتصفية النتائج حسب الدولة أو القسم. الأرشيف كامل ومفتوح، ولا يُحذف منه خبر منشور. إجمالي المنشور: {total} خبرًا في {pages_total} صفحة.</p>
+{pager_html}
 <div class="filters">
 <input id="q" type="search" placeholder="ابحث بكلمة…" inputmode="search">
 <select id="fc"><option value="">كل الدول</option>{cs}</select>
@@ -98,6 +115,7 @@ def archive_body(articles):
 </div>
 <div class="newsgrid" id="grid">{cards}</div>
 <p class="astro-line" id="empty" style="display:none">لا نتائج مطابقة. جرّب كلمة أخرى أو أزل التصفية.</p>
+{pager_html}
 <script>(function(){{
 var grid=document.getElementById('grid'),q=document.getElementById('q'),fc=document.getElementById('fc'),
 fs=document.getElementById('fs'),fd=document.getElementById('fd'),cnt=document.getElementById('cnt'),
@@ -120,9 +138,14 @@ def build(articles, breaking=""):
                       "آخر ما نُشر عن السعودية والإمارات وقطر وعُمان في الساعات الماضية، وأهم ما يجري في كل دولة.",
                       "now.html", now_body(articles), breaking))
     pages.append("now.html")
-    with open(os.path.join(HERE, "archive.html"), "w", encoding="utf-8") as f:
-        f.write(shell("أرشيف أخبار هلا بالخليج — بحث وتصفية",
-                      "أرشيف كل الأخبار المنشورة، مع البحث بالكلمة والتصفية حسب الدولة والقسم والتاريخ.",
-                      "archive.html", archive_body(articles), breaking))
-    pages.append("archive.html")
+    per_page = 24
+    total_pages = max(1, (len(articles) + per_page - 1) // per_page)
+    for pno in range(1, total_pages + 1):
+        name = "archive.html" if pno == 1 else f"archive-{pno}.html"
+        label = "أرشيف أخبار هلا بالخليج — بحث وتصفية" if pno == 1 else f"أرشيف أخبار هلا بالخليج — صفحة {pno}"
+        with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
+            f.write(shell(label,
+                          "أرشيف كل الأخبار المنشورة، مع البحث بالكلمة والتصفية حسب الدولة والقسم والتاريخ.",
+                          name, archive_body(articles, pno, per_page), breaking))
+        pages.append(name)
     return pages

@@ -162,6 +162,7 @@ def section_body(sec, articles):
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="sections.html">الأقسام</a> ‹ <span>{esc(sec["name"])}</span></p>
 <h1 class="astro-h1">{esc(sec["name"])}</h1>
 <p class="astro-lead">{esc(sec["lead"])}</p>
+<div class="astro-note"><b>عن القسم:</b> {esc(sec.get("about") or sec["lead"])} الصفحة تعرض ما نُشر في هذا القسم فعلًا، مرتبًا من الأحدث، ويمكن تصفيته حسب الدولة. ولو لم يكن في القسم أخبار كافية بعد، نعرض الجهات الرسمية التي نتابعها فيه بدلًا من صفحات فارغة.</div>
 {filter_bar(rows) if rows else ""}
 {('<div class="sec-title"><h2>آخر ما نُشر</h2><span class="count" id="seccount">' + str(len(rows)) + ' خبرًا</span></div>') if rows else '<div class="sec-title"><h2>عن هذا القسم</h2></div>'}
 <div class="newsgrid" id="secgrid">{cards}</div>
@@ -185,7 +186,7 @@ def index_body(articles):
 <div class="cgrid"><div class="cbox"><h3>ملفات أخرى</h3><ul><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li></ul></div></div>'''
 
 
-def page(name, title, desc, body, breaking):
+def page(name, title, desc, body, breaking, noindex=False):
     url = f"{SITE}/{name}"
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": url + "#page",
           "url": url, "name": title, "description": desc, "inLanguage": "ar",
@@ -197,7 +198,8 @@ def page(name, title, desc, body, breaking):
         {"@type": "ListItem", "position": 3, "name": title.split("|")[0].strip(), "item": url}]}
     extra = (
         f'<link rel="canonical" href="{esc(url)}">'
-        f'<meta property="og:type" content="website">'
+        + ('<meta name="robots" content="noindex, follow">' if noindex else '')
+        + f'<meta property="og:type" content="website">'
         f'<meta property="og:site_name" content="هلا بالخليج">'
         f'<meta property="og:locale" content="ar_AR">'
         f'<meta property="og:url" content="{esc(url)}">'
@@ -220,7 +222,10 @@ def page(name, title, desc, body, breaking):
 def build(articles, breaking=""):
     pages = []
     for s in SECTIONS:
-        pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"], section_body(s, articles), breaking))
+        n = len(rows_for(s, articles))
+        # قسم بأقل من 5 أخبار: مقدمة تحريرية حقيقية + استبعاد مؤقت من الفهرس
+        pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"],
+                          section_body(s, articles), breaking, noindex=(n < 5)))
     pages.append(page("sections.html", "أقسام موقع هلا بالخليج — الأخبار والخدمات", 
                       "أقسام موقع هلا بالخليج: الاقتصاد والأعمال، المواصلات والطرق، الصحة والحياة اليومية، المجتمع والتراث، البيئة، التعليم، المستهلك، والتاريخ.",
                       index_body(articles), breaking))
