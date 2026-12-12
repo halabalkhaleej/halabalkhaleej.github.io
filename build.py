@@ -791,7 +791,10 @@ def render_article(a, breaking, related):
         )
     else:
         # رسم تعبيري من إنتاج الموقع: النسبة لنا صريحة على الصفحة
-        fig_caption = esc(a["image_alt"]) + " — تصميم: هلا بالخليج"
+        _alt = a["image_alt"]
+        if _alt.startswith("تصميم تعبيري عن "):
+            _alt = _alt[len("تصميم تعبيري عن "):]
+        fig_caption = esc(_alt) + " — تصميم: هلا بالخليج"
 
     if a["country_key"] in COUNTRIES:
         country_chip = (f'<a class="chip country" href="{COUNTRIES[a["country_key"]]["file"]}">'
