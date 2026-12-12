@@ -48,6 +48,17 @@
     } catch (e) { return v.toFixed(dec === undefined ? 2 : dec); }
   }
 
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+                   'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function arDate(iso) {
+    if (!iso || iso.indexOf('-') < 0) { return ''; }
+    var p = iso.split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) { return ''; }
+    return d + ' ' + MONTHS_AR[m - 1] + ' ' + y;
+  }
+
   function esc(s) {
     return String(s === undefined || s === null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -297,9 +308,11 @@
     return field(
       '<div class="calc-row">' +
       '<div class="calc-field"><label for="eos-start">تاريخ بداية الخدمة</label>' +
-      '<input id="eos-start" type="date" dir="ltr" max="' + iso + '"></div>' +
+      '<input id="eos-start" type="date" dir="ltr" max="' + iso + '">' +
+      '<span class="hint" id="eos-start-echo"></span></div>' +
       '<div class="calc-field"><label for="eos-end">تاريخ نهاية الخدمة</label>' +
-      '<input id="eos-end" type="date" dir="ltr" max="' + iso + '" value="' + iso + '"></div>' +
+      '<input id="eos-end" type="date" dir="ltr" max="' + iso + '" value="' + iso + '">' +
+      '<span class="hint" id="eos-end-echo"></span></div>' +
       '</div>'
     );
   }
@@ -321,6 +334,19 @@
     el.copy = document.getElementById('eos-copy');
     el.calc.addEventListener('click', function () { run(true); });
     if (el.copy) { el.copy.addEventListener('click', copyResult); }
+    function echoDates() {
+      [['eos-start', 'eos-start-echo'], ['eos-end', 'eos-end-echo']].forEach(function (pair) {
+        var inp = document.getElementById(pair[0]);
+        var out = document.getElementById(pair[1]);
+        if (!inp || !out) { return; }
+        out.textContent = inp.value ? ('التاريخ كما فهمه المتصفح: ' + arDate(inp.value)) : '';
+      });
+    }
+    ['eos-start', 'eos-end'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) { n.addEventListener('change', echoDates); n.addEventListener('input', echoDates); }
+    });
+    echoDates();
     ['eos-basic', 'eos-allow', 'eos-start', 'eos-end', 'eos-reason', 'eos-variant', 'eos-agreed'].forEach(function (id) {
       var n = document.getElementById(id);
       if (n) { n.addEventListener('input', function () { run(false); }); n.addEventListener('change', function () { run(false); }); }
