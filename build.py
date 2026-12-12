@@ -1235,7 +1235,15 @@ def render_country(articles, key, breaking):
         _serv.append(f'<a href="holidays-{key}.html">المناسبات والعطلات والرواتب</a>')
     if c.get("cities", True):
         _serv.append(f'<a href="cities.html#{key}">مدن {esc(c["name"])}</a>')
-    country_topics += '<p class="topics"><b>خدمات:</b> ' + " · ".join(_serv) + '</p>' 
+    country_topics += '<p class="topics"><b>خدمات:</b> ' + " · ".join(_serv) + '</p>'
+    # روابط داخلية: صفحة الذهب + الحاسبات المتاحة لهذه الدولة + دولتان مجاورتان
+    _gold = f'<a href="gold-{key}.html">أسعار الذهب والعملات في {esc(c["name"])}</a>'
+    _calc = f'<a href="calc-end-of-service.html">حاسبة نهاية الخدمة</a>'
+    if key in ("sa", "ae", "qa", "om"):
+        _calc += f' · <a href="calc-net-salary.html">حاسبة صافي الراتب</a>'
+    _neigh = [k for k in COUNTRY_ORDER if k != key][:2]
+    _neigh_links = " · ".join(f'<a href="{COUNTRIES[k]["file"]}">أخبار {esc(COUNTRIES[k]["name"])}</a>' for k in _neigh)
+    country_topics += (f'<p class="topics"><b>اقرأ أيضًا:</b> {_gold} · {_calc} · {_neigh_links}</p>') 
 
     _ch = country_head(key, rows)
     if len(rows) < 5:

@@ -365,3 +365,12 @@ html[data-theme="light"] .calc-card p,html[data-theme="light"] .calc-sub{color:#
   .art h1{font-size:19px}
   table.atable th,table.atable td{padding:7px 7px;font-size:12px}
 }
+
+/* أهداف لمس 44px على الهاتف مع الحفاظ على حجم النص (طلب main، 12 ديسمبر) */
+@media(max-width:820px){
+  .top a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+  footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+  footer li{padding:0}
+  .ticker a{display:inline-block;padding:12px 2px}
+  .astro-line a,.crumbs a{display:inline-block;padding:8px 2px}
+}
