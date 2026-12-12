@@ -1397,8 +1397,8 @@
     "url": "https://www.arabnews.com/energy/oman-signs-agreement-for-15bn-low-carbon-iron-plant-in-duqm-3015778",
     "date": "9 ديسمبر 2026",
     "official": false,
-    "checked": "12 ديسمبر 2026",
-    "verified": "العنوان والتاريخ فقط"
+    "checked": "13 ديسمبر 2026",
+    "verified": "النص يطابق: 1.5 مليار دولار، حديد منخفض الكربون، الدقم، 6.1 مليون طن سنويًا"
    }
   ],
   "published": "2026-12-09T19:35:00+02:00",
@@ -2497,7 +2497,9 @@
     "name": "Xinhua — التحالف بقيادة السعودية يعلن تدمير معسكر تدريبي وموقع عسكري حوثي (بالإنجليزية)",
     "url": "https://english.news.cn/20261211/acc8f7f1782a41078bd291e2587342b2/c.html",
     "date": "11 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "النص يطابق: تدمير معسكر تدريبي وموقع إطلاق، ونقل عن المتحدث المالكي"
    },
    {
     "name": "Al Arabiya English — التحالف يدمر معسكرًا تدريبيًا وموقع إطلاق حوثي (فيديو)",
@@ -3475,12 +3477,12 @@
   ],
   "sources": [
    {
-    "name": "وكالة أنباء البحرين — مجلس إدارة هيئة تنظيم سوق العمل يعقد اجتماعه الدوري",
-    "url": "https://www.bna.bh/en/HMKingissuesdecrees50,51,52/LMRABoardofDirectorsholdsregularmeeting.aspx",
+    "name": "وكالة أنباء البحرين (بنا) — مجلس إدارة هيئة تنظيم سوق العمل يعقد اجتماعه الدوري",
+    "url": "https://www.bna.bh/En/LMRABoardofDirectorsholdsregularmeeting.aspx?cms=q8FmFJgiscL2fwIzON1%2BDvagK8O83wQEtoBeZOYE6tM%3D",
     "date": "12 ديسمبر 2026",
     "official": true,
-    "checked": "12 ديسمبر 2026",
-    "verified": "تعذّر الفتح: الرابط فيه فواصل والأداة ترفضه، والحالة 403"
+    "checked": "13 ديسمبر 2026",
+    "verified": "النص يطابق: الاجتماع برئاسة يوسف بن عبدالحسين خلف، ومراجعة مبادرات 2027 ومنها تحسين آلية الإعلان المسبق عن الوظائف"
    },
    {
     "name": "صحيفة البلاد البحرينية — مجلس إدارة هيئة تنظيم سوق العمل يستعرض مستهدفات الاستراتيجية ومشاريع 2027",
