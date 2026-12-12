@@ -1,5 +1,5 @@
 /* هلا بالخليج — service worker (مولّد آليًا، لا يُعدّل يدويًا) */
-const VERSION = '202612120419-0855424f';
+const VERSION = '202612120420-93b15cfd';
 const SHELL = 'hala-shell-' + VERSION;
 const RUNTIME = 'hala-runtime-' + VERSION;
 const SAVED = 'hala-saved-v1';
@@ -109,4 +109,14 @@ self.addEventListener('message', (e) => {
     })());
   }
   if (d.type === 'SKIP_WAITING') self.skipWaiting();
+  if (d.type === 'CLEAN') {
+    e.waitUntil((async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => {
+        if (k === SHELL || k === RUNTIME || k === SAVED) return null;
+        if (k.indexOf('hala-shell-') === 0 || k.indexOf('hala-runtime-') === 0) return caches.delete(k);
+        return null;
+      }));
+    })());
+  }
 });

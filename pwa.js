@@ -199,6 +199,11 @@
       navigator.serviceWorker.addEventListener('message', function (e) {
         if (e.data && e.data.type === 'SAVED') paintSaveBtn();
       });
+      navigator.serviceWorker.ready.then(function () {
+        if (navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({type: 'CLEAN'});
+        }
+      });
     });
   }
 
