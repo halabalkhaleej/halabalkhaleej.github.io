@@ -295,3 +295,14 @@ html[data-theme="light"] .atable td{border-color:rgba(0,0,0,.08);color:#1E1E1E}
 .pwa-date{color:#7C7C7C;font-size:12px;margin-inline-start:8px}
 body.pwa-standalone .top{display:none}
 @media(max-width:760px){.pwabtn{font-size:12.5px;padding:6px 10px}}
+
+html[data-theme="light"] .ncard,html[data-theme="light"] .ncard.plain,html[data-theme="light"] .intro,html[data-theme="light"] .cbox,html[data-theme="light"] .hz{background:#FFFFFF;border-color:rgba(0,0,0,.10);box-shadow:0 3px 14px rgba(0,0,0,.06)}
+html[data-theme="light"] .ncard h3,html[data-theme="light"] .card h3,html[data-theme="light"] .intro h1,html[data-theme="light"] .intro h2,html[data-theme="light"] .sec-title h2,html[data-theme="light"] .astro-h1,html[data-theme="light"] .art h1,html[data-theme="light"] .art h2,html[data-theme="light"] .cbox h3{color:#141414}
+html[data-theme="light"] .ncard p,html[data-theme="light"] .intro p,html[data-theme="light"] .card p,html[data-theme="light"] .art p,html[data-theme="light"] .lead,html[data-theme="light"] .meta{color:#4A4A4A}
+html[data-theme="light"] .ntime,html[data-theme="light"] .crumbs a{color:#7A5F10}
+html[data-theme="light"] .sec-title{border-color:rgba(0,0,0,.14)}
+html[data-theme="light"] .art{background:#FFFFFF;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .astro-note{background:#F3EFE3;border-color:rgba(154,122,24,.35);color:#3A3A3A}
+html[data-theme="light"] .switchbar .sw{background:#FFFFFF;color:#2A2A2A;border-color:rgba(0,0,0,.12)}
+html[data-theme="light"] .switchbar .sw.on{background:rgba(201,162,39,.22);color:#5A4610;border-color:#9A7A18}
+html[data-theme="light"] .langbtn{background:#FFFFFF;color:#141414;border-color:rgba(0,0,0,.14)}
