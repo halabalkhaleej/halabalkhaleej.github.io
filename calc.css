@@ -223,3 +223,13 @@ details.calc-country p,details.calc-country li{color:#CFCFCF;font-size:14px;line
 details.calc-country ul{margin:6px 0;padding-inline-start:20px}
 details.calc-country a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 details.calc-country .tablewrap{margin:10px 0 16px}
+
+/* مبالغ خطوات صافي الراتب */
+.calc-steps .amt{float:left;color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums;font-size:12.5px}
+
+/* نقاط الخلاف في الزكاة */
+.zk-point{border-top:1px solid rgba(255,255,255,.1);padding:14px 0 4px;margin:0}
+.zk-point:first-child{border-top:none;padding-top:0}
+.zk-point h3{margin:0 0 8px;font-size:16px;color:var(--gold2)}
+.zk-point ul{margin:0 0 6px;padding-inline-start:20px}
+.zk-point li{color:#CFCFCF;font-size:14px;line-height:1.9}

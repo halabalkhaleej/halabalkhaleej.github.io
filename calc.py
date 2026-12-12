@@ -134,7 +134,7 @@ def ld_script(obj):
 def _asset_ver():
     """بصمة قصيرة لملفات القسم: تغييرها في الرابط يمنع تقديم نسخة قديمة بعد النشر."""
     h = hashlib.md5()
-    for fn in ("calc.css", "calc-currency.js", "calc-eos.js", "calc-salary.js"):
+    for fn in ("calc.css", "calc-currency.js", "calc-eos.js", "calc-salary.js", "calc-zakat.js"):
         try:
             with open(os.path.join(_MODDIR, fn), "rb") as f:
                 h.update(f.read())
@@ -323,14 +323,15 @@ CARD_SALARY = (
 )
 
 CARD_ZAKAT = (
-    '<div class="calc-card is-soon">'
-    '<span class="calc-soon">قيد الإعداد</span>'
+    '<a class="calc-card" href="calc-zakat.html">'
+    '<span class="calc-live">متاح الآن</span>'
     '<h2>حاسبة الزكاة</h2>'
-    '<p>زكاة النقد والذهب والفضة والمدخرات والأموال المرجوة والديون، مع النصاب والحول.</p>'
+    '<p>زكاة النقد والمدخرات والذهب والفضة والأموال المرجوة، مع النصاب بالذهب أو الفضة وسعر المعدن ووقته.</p>'
     '<ul><li>اختيار نصاب الذهب أو الفضة صريحًا، لا مفروضًا</li>'
-    '<li>سعر الذهب والفضة المستخدم مع وقت تحديثه</li>'
-    '<li>المذهب والمرجع مذكوران، والمسائل الخلافية تُعرض خلافًا لا حكمًا واحدًا</li></ul>'
-    '</div>'
+    '<li>سعر الذهب والفضة مع وقت تحديثه، والحول كشرط معلن</li>'
+    '<li>المسائل الخلافية بأسمائها وأصحاب كل قول، لا حكم واحد مفروض</li></ul>'
+    '<span class="go">افتح الحاسبة</span>'
+    '</a>'
 )
 
 
@@ -931,11 +932,107 @@ def build_salary(breaking=""):
     return "calc-net-salary.html", html
 
 
+# ============================== الزكاة ==============================
+def zakat_rules():
+    try:
+        with open(os.path.join(HERE, "calc-zakat.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def zakat_contested(r):
+    out = []
+    for c in r.get("contested", []):
+        pos = "".join(f"<li>{esc(x)}</li>" for x in c.get("positions_ar", []))
+        out.append(f'<div class="zk-point"><h3>{esc(c["title_ar"])}</h3><ul>{pos}</ul>'
+                   f'<p class="calc-src">{esc(c.get("note_ar", ""))}</p></div>')
+    return "".join(out)
+
+
+def zakat_body(r):
+    limits = "".join(f"<li>{esc(x)}</li>" for x in r.get("limitations_ar", []))
+    assum = "".join(f"<li>{esc(x)}</li>" for x in r.get("assumptions_ar", []))
+    return (
+        '<section class="calc-hero">'
+        '<p class="calc-crumb"><a href="index.html">الرئيسية</a> › '
+        '<a href="section-calc.html">حاسبات الخليج</a> › الزكاة</p>'
+        '<h1>حاسبة الزكاة</h1>'
+        '<p>احسب الوعاء الزكوي والنصاب والزكاة المستحقة، بسعر ذهب وفضة محدَّث يظهر معه وقت تحديثه. '
+        'النصاب بالذهب أو بالفضة اختيار صريح لك، والحول شرط معلن، والمسائل الخلافية معروضة '
+        'بأسمائها وأصحاب كل قول، لا محسومة برأي واحد.</p>'
+        '</section>'
+        '<div class="calc-grid">'
+        '<div class="calc-panel" id="zk-form"><h2>بيانات المال</h2>'
+        '<noscript><div class="astro-note">الحساب يحتاج جافاسكربت. القواعد والنصاب والمصادر منشورة نصًا أسفل الصفحة.</div></noscript>'
+        '</div>'
+        '<div class="calc-result" aria-live="polite">'
+        '<div class="head"><h2>الزكاة التقديرية</h2></div>'
+        '<div class="calc-big"><span id="zk-big">–</span> <span class="unit" id="zk-unit"></span></div>'
+        '<ol class="calc-steps" id="zk-steps"></ol>'
+        '<div class="calc-flag" id="zk-flag"></div>'
+        '<ul class="calc-limits" id="zk-note"></ul>'
+        '<p class="calc-law" id="zk-meta"></p>'
+        '</div>'
+        '</div>'
+        '<div class="hz"><div class="hz-head"><h2>الأسعار المستخدمة</h2>'
+        '<span class="hz-energy">وقت التحديث مع كل سعر</span></div>'
+        '<ul class="calc-src" id="zk-prices"><li>جارٍ جلب أسعار الذهب والفضة…</li></ul>'
+        '<p class="astro-line">المصدر: Gold-API لسعر الأونصة بالدولار، وExchangeRate-API لسعر الصرف. '
+        'السعر لحظة الحساب، وسعر المصنعية غير داخل فيه.</p></div>'
+        '<div class="calc-notes"><h2>كيف تُحسب</h2>'
+        f'<p>الزكاة ربع العشر، أي {r["rate_percent"]}% من الوعاء الزكوي. والوعاء = النقد والمدخرات '
+        'والأموال المرجوة وقيمة الذهب والفضة، ناقص الديون الحالة التي عليك. والنصاب '
+        f'{r["nisab"]["gold_grams"]} جرامًا من الذهب أو {r["nisab"]["silver_grams"]} جرامًا من الفضة، '
+        'ويُقارن به الوعاء، ولا زكاة قبل اكتمال الحول.</p>'
+        f'<h3>الافتراضات</h3><ul>{assum}</ul>'
+        f'<h3>ما لا تحسبه هذه الحاسبة</h3><ul>{limits}</ul>'
+        f'<span class="calc-review">آخر مراجعة للقواعد: {esc(r["reviewed"])}</span></div>'
+        '<div class="sec-title"><h2>المسائل الخلافية، كما هي</h2></div>'
+        '<div class="calc-notes">' + zakat_contested(r) +
+        '<p class="calc-src">الحاسبة لا تفتي ولا تختار عنك في هذه المسائل؛ تعرض الاثنين حيث يمكن الحساب، '
+        'وتترك الباقي لجهة تثق بعلمها.</p>'
+        '<h3>جهات الزكاة الرسمية في الخليج</h3>' + sources_html(r) + '</div>'
+        + disclaimer()
+    )
+
+
+def build_zakat(breaking=""):
+    r = zakat_rules()
+    if not r:
+        return None
+    url = f"{SITE}/calc-zakat.html"
+    title = "حاسبة الزكاة: النصاب والوعاء والمستحق بسعر الذهب والفضة اليوم | حاسبات الخليج"
+    desc = ("احسب زكاة النقد والمدخرات والذهب والفضة والأموال المرجوة، مع النصاب بالذهب أو الفضة، "
+            "وسعر المعدن ووقت تحديثه، وشرط الحول، والمسائل الخلافية معروضة بأسمائها.")
+    app = {"@context": "https://schema.org", "@type": "WebApplication",
+           "name": "حاسبة الزكاة", "url": url,
+           "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
+           "inLanguage": "ar", "isPartOf": {"@id": SITE + "/#website"},
+           "publisher": {"@id": SITE + "/#organization"},
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+           "description": desc}
+    extra = page_head(url, title, desc, [
+        web_page_node(url, title, desc),
+        breadcrumb_node(url, [("الرئيسية", SITE + "/"),
+                              ("حاسبات الخليج", SITE + "/section-calc.html"),
+                              ("الزكاة", url)]),
+        app,
+    ])
+    extra += f'<script src="calc-zakat.js?v={_asset_ver()}" defer></script>'
+    top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
+                             extra_head=extra, ga_tag=B.GA_TAG)
+    top += B.ad_slot("leaderboard")
+    html = top + '<div class="wrap">' + zakat_body(r) + "</div>" + B.SHELL_FOOT
+    return "calc-zakat.html", html
+
+
 # ============================ نقطة الدخول ============================
 def build(articles=None, breaking=""):
     pages = []
     built = [build_section(breaking), build_currency(breaking), build_eos(breaking),
-             build_salary(breaking)]
+             build_salary(breaking),
+             build_zakat(breaking)]
     for item in built:
         if not item:
             continue
