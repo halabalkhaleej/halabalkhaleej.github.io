@@ -512,15 +512,22 @@ SHELL_TOP = """<!DOCTYPE html>
 {extra_head}
 </head>
 <body>
+<div id="offlinebar" class="offlinebar" hidden>أنت غير متصل بالإنترنت — الصفحات المحفوظة بتفتح عادي.</div>
 <div class="top"><div class="wrap"><span class="tag">نبض الخليج.. أخبارك أول بأول</span>
 <span><a href="about.html">من نحن</a> · <a href="editorial.html">سياسة التحرير</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></span></div></div>
 <header class="mast"><div class="wrap">
 <div class="brand"><div class="mark"></div><div><div class="brandname"><a href="index.html"><span class="notranslate" translate="no">هلا بالخليج</span></a></div><p>نبض الخليج.. أخبارك أول بأول</p></div></div>
-<div class="langbox" id="langbox"><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
+<div class="langbox" id="langbox"><button class="langbtn pwabtn" id="installbtn" type="button" hidden>ثبّت تطبيق هلا بالخليج</button><button class="langbtn pwabtn" id="setbtn" type="button" aria-label="إعدادات التطبيق">⚙ الإعدادات</button><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
 <nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li></ul></div></nav>
 """
+
+import pwa as _pwa
+
+# وسوم PWA (مانيفست، أيقونات، شاشات افتتاحية) + سكربت العميل — بتتحقن في كل صفحة
+SHELL_TOP = SHELL_TOP.replace("{extra_head}", "{extra_head}\n" + _pwa.head_tags() +
+                              '<script src="pwa.js" defer></script>')
 
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
@@ -630,7 +637,8 @@ def seo_desc(text, limit=158):
 
 def render_article(a, breaking, related):
     fav_btn = ('<p class="favwrap"><button id="favbtn" class="favbtn" data-u="article-' + a["slug"] +
-               '.html" data-t="' + esc(a["title"]) + '">☆ أضف إلى المفضلة</button></p>')
+               '.html" data-t="' + esc(a["title"]) + '">☆ أضف إلى المفضلة</button>'
+               '<button id="savebtn" class="favbtn savebtn" type="button">⤓ حفظ للقراءة دون إنترنت</button></p>')
     src_items = []
     for s in a["sources"]:
         badge = '<span class="badge">مصدر رسمي</span>' if s.get("official") else ""
@@ -1342,6 +1350,18 @@ def main():
     import encyclopedia as _enc
     astro_pages += _enc.build(articles, breaking)
     _enc.build_feed(articles)
+
+    # PWA: أيقونات + شاشات افتتاحية + مانيفست + service worker + صفحة عدم الاتصال
+    try:
+        _ver = _pwa.build()
+        top = SHELL_TOP.format(title="أنت غير متصل بالإنترنت | هلا بالخليج",
+                               desc="صفحة بديلة تظهر عند انقطاع الإنترنت: المقالات المحفوظة والصفحات التي زرتها تفتح من غير شبكة.",
+                               breaking=breaking, extra_head="", ga_tag=GA_TAG)
+        with open(os.path.join(HERE, "offline.html"), "w", encoding="utf-8") as f:
+            f.write(top + '<div class="wrap">' + _pwa.OFFLINE_BODY + "</div>" + SHELL_FOOT)
+        print("pwa", _ver)
+    except Exception as _e:
+        print("pwa FAILED", _e)
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]

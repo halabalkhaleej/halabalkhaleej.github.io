@@ -62,7 +62,11 @@ def build_index():
         desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", d.group(1))).strip() if d else ""
         head1 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else ""
         kind = "article" if fn.startswith("article-") else ("city" if fn.startswith("city-") else "page")
-        rows.append({"u": fn, "t": title, "h": head1, "d": desc[:220], "k": kind})
+        cc = ""
+        m2 = re.match(r"article-(sa|ae|qa|om|gcc)-", fn)
+        if m2:
+            cc = m2.group(1)
+        rows.append({"u": fn, "t": title, "h": head1, "d": desc[:220], "k": kind, "c": cc})
     with open(os.path.join(HERE, "search-index.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
     return rows
@@ -71,7 +75,7 @@ def build_index():
 SEARCH_JS = """<script>
 (function(){
   var box=document.getElementById('q'), out=document.getElementById('results'), cnt=document.getElementById('rcount');
-  var data=null, kind='all';
+  var data=null, kind='all', country='all';
   var qp=new URLSearchParams(location.search).get('q'); if(qp){box.value=qp;}
   fetch('search-index.json').then(function(r){return r.json();}).then(function(d){data=d; render();});
   function norm(s){return (s||'').toLowerCase().replace(/[\\u064B-\\u065F\\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');}
@@ -79,6 +83,7 @@ SEARCH_JS = """<script>
     if(!data) return;
     var q=norm(box.value.trim()), rows=data;
     if(kind!=='all') rows=rows.filter(function(r){return r.k===kind;});
+    if(country!=='all') rows=rows.filter(function(r){return r.c===country;});
     if(q){ rows=rows.map(function(r){
         var s=norm(r.t+' '+r.h+' '+r.d), i=s.indexOf(q);
         return {r:r, score: i<0?-1:(r.t&&norm(r.t).indexOf(q)===0?100:(i<0?0:50-i/50))};
@@ -99,6 +104,13 @@ SEARCH_JS = """<script>
       b.classList.add('on'); kind=b.getAttribute('data-k'); render();
     });
   });
+  document.querySelectorAll('#countries .sw').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      document.querySelectorAll('#countries .sw').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); country=b.getAttribute('data-c'); render();
+    });
+  });
 })();
 </script>"""
 
@@ -109,6 +121,7 @@ def search_body(rows):
 <p class="astro-lead">اكتب كلمة أو اسم مدينة أو موضوع، والبحث يشمل كل صفحات الموقع: الأخبار، المدن، الذهب والعملات، العطلات، الفلك والأبراج، والأقسام. البحث يعمل داخل متصفحك بدون أي خدمة خارجية.</p>
 <div class="searchbox"><input id="q" type="search" placeholder="ابحث… مثال: الرياض، الذهب، عطلات، هرمز" autocomplete="off" aria-label="بحث في الموقع"></div>
 <div class="switchbar" id="kinds"><a class="sw on" href="#" data-k="all">الكل</a><a class="sw" href="#" data-k="article">أخبار</a><a class="sw" href="#" data-k="city">مدن</a><a class="sw" href="#" data-k="page">صفحات</a></div>
+<div class="switchbar" id="countries"><a class="sw on" href="#" data-c="all">كل الدول</a><a class="sw" href="#" data-c="sa">السعودية</a><a class="sw" href="#" data-c="ae">الإمارات</a><a class="sw" href="#" data-c="qa">قطر</a><a class="sw" href="#" data-c="om">عُمان</a><a class="sw" href="#" data-c="gcc">الخليج</a></div>
 <div class="sec-title"><h2>النتائج</h2><span class="count" id="rcount">{len(rows)}</span></div>
 <div class="newsgrid" id="results"></div>
 {SEARCH_JS}'''
@@ -165,6 +178,9 @@ def fav_body():
 <p class="astro-lead">المفضلة محفوظة في متصفحك أنت فقط، على هذا الجهاز. لا نرسلها إلى أي خادم ولا نعرف ما تحفظه، ولو مسحت بيانات المتصفح تمسح معها.</p>
 <div class="sec-title"><h2>المحفوظات</h2><span class="count" id="favcount">0</span></div>
 <div class="cgrid"><div class="cbox"><ul id="favlist"><li>…</li></ul></div></div>
+<div class="sec-title"><h2>محفوظ للقراءة دون إنترنت</h2></div>
+<div class="cgrid"><div class="cbox"><ul id="offlinelist"><li class="pwa-empty">…</li></ul></div></div>
+<p class="astro-line">الحفظ للقراءة دون إنترنت بيخزّن الخبر وصورته على جهازك، ويفتح من غير شبكة. المحفوظات والمفضلة على الجهاز ده فقط، ومش بتترفع لأي خادم.</p>
 {FAV_JS}'''
 
 
