@@ -306,3 +306,19 @@ html[data-theme="light"] .astro-note{background:#F3EFE3;border-color:rgba(154,12
 html[data-theme="light"] .switchbar .sw{background:#FFFFFF;color:#2A2A2A;border-color:rgba(0,0,0,.12)}
 html[data-theme="light"] .switchbar .sw.on{background:rgba(201,162,39,.22);color:#5A4610;border-color:#9A7A18}
 html[data-theme="light"] .langbtn{background:#FFFFFF;color:#141414;border-color:rgba(0,0,0,.14)}
+
+/* ---------- حاسبات الخليج: وضع فاتح ---------- */
+html[data-theme="light"] .calc-hero{background:linear-gradient(180deg,#FFFFFF,#F4F1E9);border-color:rgba(0,0,0,.10)}
+html[data-theme="light"] .calc-hero p,html[data-theme="light"] .calc-crumb{color:#4A4A4A}
+html[data-theme="light"] .calc-panel,html[data-theme="light"] .calc-card{background:#FFFFFF;border-color:rgba(0,0,0,.10)}
+html[data-theme="light"] .calc-panel > h2{color:#7A5F10}
+html[data-theme="light"] .calc-field label{color:#1E1E1E}
+html[data-theme="light"] .calc-field input,html[data-theme="light"] .calc-field select{background:#FFFFFF;color:#141414;border-color:rgba(0,0,0,.18)}
+html[data-theme="light"] .calc-field .hint{color:#5A5A5A}
+html[data-theme="light"] .calc-result{background:linear-gradient(160deg,#FBF9F4,#F1EDE2)}
+html[data-theme="light"] .calc-result .head h2{color:#7A5F10}
+html[data-theme="light"] .calc-big,html[data-theme="light"] .calc-result strong{color:#141414}
+html[data-theme="light"] .calc-meta,html[data-theme="light"] .calc-src,html[data-theme="light"] .calc-notes{color:#4A4A4A}
+html[data-theme="light"] .calc-disclaimer{background:#F3EFE3;border-color:rgba(154,122,24,.35);color:#3A3A3A}
+html[data-theme="light"] .calc-btn-ghost,html[data-theme="light"] .calc-swap{color:#7A5F10;border-color:rgba(154,122,24,.5)}
+html[data-theme="light"] .calc-card p,html[data-theme="light"] .calc-sub{color:#4A4A4A}
