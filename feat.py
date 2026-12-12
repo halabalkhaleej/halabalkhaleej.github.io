@@ -12,10 +12,12 @@ SITE = B.SITE_URL
 TZ = ZoneInfo("Africa/Cairo")
 
 
-def head(title, desc, url, ld_type="WebPage", extra_ld=None):
+def head(title, desc, url, ld_type="WebPage", extra_ld=None, date_modified=None):
     ld = {"@context": "https://schema.org", "@type": ld_type, "@id": url + "#page", "url": url,
           "name": title, "description": desc, "inLanguage": "ar",
           "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#organization"}}
+    if date_modified:
+        ld["dateModified"] = date_modified
     out = (f'<link rel="canonical" href="{esc(url)}">'
            f'<meta property="og:type" content="website"><meta property="og:site_name" content="هلا بالخليج">'
            f'<meta property="og:locale" content="ar_AR"><meta property="og:url" content="{esc(url)}">'
@@ -28,9 +30,10 @@ def head(title, desc, url, ld_type="WebPage", extra_ld=None):
     return out
 
 
-def write_page(name, title, desc, body, breaking, extra_head=None, ld_type="WebPage", extra_ld=None):
+def write_page(name, title, desc, body, breaking, extra_head=None, ld_type="WebPage", extra_ld=None,
+               date_modified=None):
     url = f"{SITE}/{name}"
-    eh = head(title, desc, url, ld_type, extra_ld) + (extra_head or "")
+    eh = head(title, desc, url, ld_type, extra_ld, date_modified) + (extra_head or "")
     top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking, extra_head=eh, ga_tag=B.GA_TAG)
     top += B.ad_slot("leaderboard")
     with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
@@ -214,6 +217,7 @@ def compare_body():
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="gold-sa.html">الذهب والعملات</a> ‹ <span>مقارنة الدول الأربع</span></p>
 <h1 class="astro-h1">مقارنة أسعار الذهب والعملات بين الدول الأربع</h1>
 <p class="astro-lead">سعر جرام الذهب بالعملة المحلية في السعودية والإمارات وقطر وعُمان، محسوبًا من سعر أونصة عالمي واحد وسعر صرف كل عملة. الأرقام إرشادية ولا تشمل المصنعية ولا الضريبة.</p>
+<p class="astro-line">المقارنة بالريال السعودي والدرهم الإماراتي والريال القطري والريال العُماني، وأسعار كل عملة مقابل الدولار في الجدول الثاني.</p>
 <p class="astro-line">سعر الأونصة المستخدم: {oz:,.2f} دولار — وقت التسعيرة: {esc(_stamp(ts))}</p>
 <p class="astro-line">أساس السعر: {esc(_basis_desc)} · المصدر: {esc(_basis_src)}</p>
 {_stale_note}
@@ -239,9 +243,15 @@ def build(articles, breaking=""):
     pages.append(write_page("daily.html", "دليلك اليوم — الذهب والمناسبات وآخر الأخبار | هلا بالخليج",
                             "أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب في الدول الأربع، أقرب مناسبة، آخر الأخبار، وحظك اليوم.",
                             daily_body(articles), breaking))
+    try:
+        _pr = json.load(open(os.path.join(HERE, "prices.json"), encoding="utf-8"))
+        _gld = _pr.get("gold") or {}
+        _dm = _gld.get("quote_time") or _gld.get("fetched_at")
+    except Exception:
+        _dm = None
     pages.append(write_page("gold-compare.html", "مقارنة أسعار الذهب والعملات بين السعودية والإمارات وقطر وعُمان | هلا بالخليج",
                             "سعر جرام الذهب بالعملة المحلية في الدول الأربع وأسعار عملاتها مقابل الدولار.",
-                            compare_body(), breaking))
+                            compare_body(), breaking, date_modified=_dm))
     return pages
 
 
