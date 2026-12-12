@@ -1406,6 +1406,11 @@ def main():
     with open(os.path.join(HERE, "articles.json"), encoding="utf-8") as f:
         articles = json.load(f)
     articles.sort(key=lambda a: a["published"], reverse=True)
+    # بوابات النشر: المقال الجديد لا يُبنى إلا إذا اجتاز الفحوص (gates.py)
+    import gates as _gates
+    articles, _blocked = _gates.filter_articles(articles)
+    if not articles:
+        raise SystemExit("بوابات النشر رفضت كل المقالات — لا بناء")
     os.makedirs(IMG_DIR, exist_ok=True)
     import thumbs as _thumbs
 
