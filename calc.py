@@ -710,7 +710,7 @@ def eos_body(rules):
 
         '<div class="calc-tabs" id="eos-tabs" role="group" aria-label="اختر الدولة">' + tabs + '</div>'
 
-        '<div class="calc-grid">'
+        '<div class="calc-grid notranslate" translate="no">'
         '<div class="calc-panel" id="eos-form">'
         '<h2>بيانات الحساب</h2>'
         '<noscript><div class="astro-note">الحساب التفاعلي يحتاج جافاسكربت. قواعد كل دولة '
@@ -879,7 +879,7 @@ def salary_body(rules):
 
         '<div class="calc-tabs" id="sal-tabs" role="group" aria-label="اختر الدولة">' + tabs + '</div>'
 
-        '<div class="calc-grid">'
+        '<div class="calc-grid notranslate" translate="no">'
         '<div class="calc-panel" id="sal-form">'
         '<h2>بيانات الراتب</h2>'
         '<noscript><div class="astro-note">الحساب يحتاج جافاسكربت. النسب والمصادر منشورة نصًا أسفل الصفحة.</div></noscript>'
@@ -981,7 +981,7 @@ def zakat_body(r):
         'النصاب بالذهب أو بالفضة اختيار صريح لك، والحول شرط معلن، والمسائل الخلافية معروضة '
         'بأسمائها وأصحاب كل قول، لا محسومة برأي واحد.</p>'
         '</section>'
-        '<div class="calc-grid">'
+        '<div class="calc-grid notranslate" translate="no">'
         '<div class="calc-panel" id="zk-form"><h2>بيانات المال</h2>'
         '<noscript><div class="astro-note">الحساب يحتاج جافاسكربت. القواعد والنصاب والمصادر منشورة نصًا أسفل الصفحة.</div></noscript>'
         '</div>'
