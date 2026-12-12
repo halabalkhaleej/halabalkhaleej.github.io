@@ -940,7 +940,9 @@
     "name": "World Nuclear News",
     "url": "https://www.world-nuclear-news.org/articles/westinghouse-ready-to-make-reactor-offer-to-saudi-arabia",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: موافقة المجلس على عرض مفاعلين AP1000 بقدرة نحو 2.3 غيغاواط"
    },
    {
     "name": "Arab News",
@@ -1816,7 +1818,9 @@
     "name": "Arab News",
     "url": "https://www.arabnews.com/business/saudi-arabias-fixed-investment-rises-39-in-q3-3015743",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: 3.9% إلى 361.9 مليار ريال (96.5 مليار دولار)، غير الحكومي 7% إلى 316.6، الحكومي -13.6% إلى 45.3"
    },
    {
     "name": "Zawya — عن صحيفة سعودي جازيت (بيانات الهيئة العامة للإحصاء)",
@@ -2241,7 +2245,9 @@
     "name": "Gulf News — إنجاز 60 في المئة من مشروع حفيت للقطارات (بالإنجليزية)",
     "url": "https://gulfnews.com/uae/hafeet-rail-passes-60-completion-on-omanuae-railway-project-1.500778452",
     "date": "10 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: 238 كم، تجاوز 60% إنجاز"
    },
    {
     "name": "Oman Observer — حفيت للقطارات 60 في المئة و59 جسرًا (بالإنجليزية)",
@@ -2406,7 +2412,9 @@
     "name": "مباشر — مؤشر سوق دبي المالي يسجل أعلى مستوى منذ 21 عامًا",
     "url": "https://www.mubasher.info/news/21592287/",
     "date": "10 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: 0.91% و6839.95 نقطة و+61.89 نقطة، أعلى مستوى منذ فبراير 2006"
    },
    {
     "name": "البيان — سوق دبي يحلّق لأعلى قمة منذ فبراير 2006",
@@ -2861,7 +2869,9 @@
     "name": "The Peninsula — قطر تخصص 26.2 مليار ريال للصحة و21.8 مليار للتعليم (بالإنجليزية)",
     "url": "https://thepeninsulaqatar.com/article/11/12/2026/qatar-allocates-qr262bn-to-health-and-qr218bn-to-education-in-2027-budget",
     "date": "11 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "النص يطابق: 26.2 مليار ريال للصحة و21.8 للتعليم، إنفاق 208.7، إيرادات 189، عجز 19.7"
    },
    {
     "name": "الراية — وزير المالية: 26.2 مليار ريال مخصصات الصحة و21.8 مليار للتعليم",
