@@ -86,7 +86,7 @@ def check(article, published, now_iso):
 
     # 1) اكتمال الحقول الأساسية
     for k in ("slug", "title", "dek", "lead", "country_key", "section", "sources",
-              "published", "updated", "image_alt"):
+              "published", "updated", "image_alt", "detected_at"):
         if not article.get(k):
             bad.append(f"حقل ناقص: {k}")
 
