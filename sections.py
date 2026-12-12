@@ -181,8 +181,9 @@ def index_body(articles):
                       f'<p>{esc(s["lead"])}</p><p class="astro-line">{n} خبرًا منشورًا</p></div>')
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>الأقسام</span></p>
 <h1 class="astro-h1">أقسام الموقع</h1>
-<p class="astro-lead">أقسام تغطي ما يهم القارئ في السعودية والإمارات وقطر وعُمان، وكل قسم يعرض ما نُشر فيه فعلًا، مع روابط الجهات الرسمية في كل ملف.</p>
+<p class="astro-lead">أقسام تغطي ما يهم القارئ في السعودية والإمارات وقطر وعُمان والبحرين والكويت، وكل قسم يعرض ما نُشر فيه فعلًا، مع روابط الجهات الرسمية في كل ملف.</p>
 <div class="cgrid">{''.join(blocks)}</div>
+<div class="cgrid"><div class="cbox"><h3>الدول</h3><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="bahrain.html">البحرين</a></li><li><a href="kuwait.html">الكويت</a></li></ul></div></div>
 <div class="cgrid"><div class="cbox"><h3>ملفات أخرى</h3><ul><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li></ul></div></div>'''
 
 

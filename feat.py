@@ -200,7 +200,8 @@ def compare_body():
     ts = gold_d.get("quote_time") or gold_d.get("fetched_at") or ""
     rows = []
     gold = {"sa": ("السعودية", "SAR", 2), "ae": ("الإمارات", "AED", 2),
-            "qa": ("قطر", "QAR", 2), "om": ("عُمان", "OMR", 3)}
+            "qa": ("قطر", "QAR", 2), "om": ("عُمان", "OMR", 3),
+            "bh": ("البحرين", "BHD", 3), "kw": ("الكويت", "KWD", 3)}
     per_gram = {}
     for k, (name, cur, dec) in gold.items():
         r = fx.get(cur)
@@ -216,7 +217,7 @@ def compare_body():
             cells = "".join(
                 f"<td>{g24 * kar / 24:,.{dec}f}</td>" for kar in (24, 22, 21, 18, 14))
             rows.append(f'<tr><td><a href="gold-{k}.html">{esc(name)}</a></td><td>{cur}</td>{cells}</tr>')
-        lowest = (f'<p class="astro-line">أقل سعر للجرام عيار 24 بين الدول الأربع الآن: '
+        lowest = (f'<p class="astro-line">أقل سعر للجرام عيار 24 بين الدول الست الآن: '
                   f'<b>{esc(gold[best][0])}</b>. الفرق بين الدول يأتي من سعر صرف عملتها مقابل الدولار، '
                   f'لأن سعر الأونصة العالمي واحد للجميع.</p>')
     else:
@@ -230,10 +231,10 @@ def compare_body():
             rate = fx.get(c)
             cells.append(f"<td>{(rate / fx[cur]):,.{dec}f}</td>" if rate and fx.get(cur) else "<td>—</td>")
         fx_rows += f'<tr><td>{esc(label)}</td>{"".join(cells)}</tr>'
-    return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="gold-sa.html">الذهب والعملات</a> ‹ <span>مقارنة الدول الأربع</span></p>
-<h1 class="astro-h1">مقارنة أسعار الذهب والعملات بين الدول الأربع</h1>
-<p class="astro-lead">سعر جرام الذهب بالعملة المحلية في السعودية والإمارات وقطر وعُمان، محسوبًا من سعر أونصة عالمي واحد وسعر صرف كل عملة. الأرقام إرشادية ولا تشمل المصنعية ولا الضريبة.</p>
-<p class="astro-line">المقارنة بالريال السعودي والدرهم الإماراتي والريال القطري والريال العُماني، وأسعار كل عملة مقابل الدولار في الجدول الثاني.</p>
+    return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="gold-sa.html">الذهب والعملات</a> ‹ <span>مقارنة الدول الست</span></p>
+<h1 class="astro-h1">مقارنة أسعار الذهب والعملات بين الدول الست</h1>
+<p class="astro-lead">سعر جرام الذهب بالعملة المحلية في السعودية والإمارات وقطر وعُمان والبحرين والكويت، محسوبًا من سعر أونصة عالمي واحد وسعر صرف كل عملة. الأرقام إرشادية ولا تشمل المصنعية ولا الضريبة.</p>
+<p class="astro-line">المقارنة بالريال السعودي والدرهم الإماراتي والريال القطري والريال العُماني والدينار البحريني والدينار الكويتي، وأسعار كل عملة مقابل الدولار في الجدول الثاني.</p>
 <p class="astro-line">سعر الأونصة المستخدم: {oz:,.2f} دولار — وقت التسعيرة: {esc(_stamp(ts))}</p>
 <p class="astro-line">أساس السعر: {esc(_basis_desc)} · المصدر: {esc(_basis_src)}</p>
 {_stale_note}
@@ -241,8 +242,8 @@ def compare_body():
 <div class="tablewrap"><table class="atable"><thead><tr><th>الدولة</th><th>العملة</th><th>عيار 24</th><th>عيار 22</th><th>عيار 21</th><th>عيار 18</th><th>عيار 14</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 {lowest}
 <div class="sec-title"><h2>العملات مقابل الدولار</h2></div>
-<div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th><th>السعودية (ريال)</th><th>الإمارات (درهم)</th><th>قطر (ريال)</th><th>عُمان (ريال)</th></tr></thead><tbody>{fx_rows}</tbody></table></div>
-<p class="astro-line">كل خلية تعني: كم من عملة الدولة يعادل وحدة واحدة من عملة العمود. مثال: 1 يورو = الرقم المكتوب بالريال السعودي أو الدرهم أو الريال القطري أو العُماني.</p>
+<div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th>{"".join(f"<th>{esc(n)} ({c})</th>" for n, c, _d in gold.values())}</tr></thead><tbody>{fx_rows}</tbody></table></div>
+<p class="astro-line">كل خلية تعني: كم من عملة الدولة يعادل وحدة واحدة من عملة العمود. مثال: 1 يورو = الرقم المكتوب بعملة كل دولة في الجدول.</p>
 <p class="astro-line">المصدر: سعر أونصة الذهب العالمي وأسعار الصرف اليومية من مزوّدين مجانيين بدون مفتاح، ونفس البيانات التي تُبنى منها صفحات الذهب. الصفحة تتحدث مع كل بناء بعد تحديث الأسعار.</p>
 <div class="cgrid"><div class="cbox"><h3>تفاصيل كل دولة</h3><ul><li><a href="gold-sa.html">الذهب في السعودية</a></li><li><a href="gold-ae.html">الذهب في الإمارات</a></li><li><a href="gold-dubai.html">الذهب في دبي</a></li><li><a href="gold-qa.html">الذهب في قطر</a></li><li><a href="gold-om.html">الذهب في عُمان</a></li></ul></div></div>'''
 
@@ -257,7 +258,7 @@ def build(articles, breaking=""):
                             "المفضلة: احفظ أي مقال أو صفحة في متصفحك على هذا الجهاز، وارجع إليها في أي وقت بدون حساب ولا تسجيل دخول.",
                             fav_body(), breaking))
     pages.append(write_page("daily.html", "دليلك اليوم — الذهب والمناسبات وآخر الأخبار | هلا بالخليج",
-                            "أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب في الدول الأربع، أقرب مناسبة، آخر الأخبار، وحظك اليوم.",
+                            "أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب في دول الخليج الست، أقرب مناسبة، آخر الأخبار، وحظك اليوم.",
                             daily_body(articles), breaking))
     try:
         _pr = json.load(open(os.path.join(HERE, "prices.json"), encoding="utf-8"))
@@ -265,8 +266,8 @@ def build(articles, breaking=""):
         _dm = _gld.get("quote_time") or _gld.get("fetched_at")
     except Exception:
         _dm = None
-    pages.append(write_page("gold-compare.html", "مقارنة أسعار الذهب والعملات بين السعودية والإمارات وقطر وعُمان | هلا بالخليج",
-                            "سعر جرام الذهب بالعملة المحلية في الدول الأربع وأسعار عملاتها مقابل الدولار.",
+    pages.append(write_page("gold-compare.html", "مقارنة أسعار الذهب والعملات بين السعودية والإمارات وقطر وعُمان والبحرين والكويت | هلا بالخليج",
+                            "سعر جرام الذهب بالعملة المحلية في دول الخليج الست وأسعار عملاتها مقابل الدولار.",
                             compare_body(), breaking, date_modified=_dm))
     return pages
 
@@ -275,8 +276,9 @@ def build(articles, breaking=""):
 AR_M = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس",
         "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 AR_D = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
-CN = {"sa": "السعودية", "ae": "الإمارات", "qa": "قطر", "om": "عُمان"}
-CUR = {"sa": "SAR", "ae": "AED", "qa": "QAR", "om": "OMR"}
+CN = {"sa": "السعودية", "ae": "الإمارات", "qa": "قطر", "om": "عُمان",
+      "bh": "البحرين", "kw": "الكويت"}
+CUR = {"sa": "SAR", "ae": "AED", "qa": "QAR", "om": "OMR", "bh": "BHD", "kw": "KWD"}
 
 
 def daily_body(articles):
@@ -300,8 +302,9 @@ def daily_body(articles):
             if not r:
                 continue
             g24 = oz / 31.1034768 * r
+            _dec = 3 if CUR[k] in ("OMR", "BHD", "KWD") else 2
             gold_cells += (f'<tr><td><a href="gold-{k}.html">{esc(name)}</a></td>'
-                           f'<td>{g24:,.2f}</td><td>{g24 * 21 / 24:,.2f}</td><td>{CUR[k]}</td></tr>')
+                           f'<td>{g24:,.{_dec}f}</td><td>{g24 * 21 / 24:,.{_dec}f}</td><td>{CUR[k]}</td></tr>')
     with open(os.path.join(HERE, "holidays.json"), encoding="utf-8") as f:
         hol = json.load(f)["holidays"]
     occ = []
@@ -323,11 +326,11 @@ def daily_body(articles):
              if os.path.exists(os.path.join(HERE, hfile)) else '<li><a href="astro.html">قسم الفلك والأبراج</a></li>')
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <span>دليلك اليوم</span></p>
 <h1 class="astro-h1">دليلك اليوم</h1>
-<p class="astro-lead">أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب بالعملة المحلية في الدول الأربع، أقرب مناسبة رسمية، آخر الأخبار، وحظك اليوم. كل رقم هنا يأتي من نفس المصادر المنشورة في صفحاته.</p>
+<p class="astro-lead">أهم المعلومات اليومية في صفحة واحدة: أسعار الذهب بالعملة المحلية في دول الخليج الست، أقرب مناسبة رسمية، آخر الأخبار، وحظك اليوم. كل رقم هنا يأتي من نفس المصادر المنشورة في صفحاته.</p>
 <p class="astro-line">{AR_D[now.weekday()]} {today.day} {AR_M[today.month - 1]} {today.year} — آخر بناء {now.strftime("%H:%M")} بتوقيت القاهرة.</p>
 <div class="sec-title"><h2>الذهب اليوم</h2></div>
 <div class="tablewrap"><table class="atable"><thead><tr><th>الدولة</th><th>جرام 24</th><th>جرام 21</th><th>العملة</th></tr></thead><tbody>{gold_cells or '<tr><td colspan="4">تعذّر حساب الأسعار الآن.</td></tr>'}</tbody></table></div>
-<p class="astro-line">سعر الأونصة العالمي المستخدم: {oz:,.2f} دولار — وقت التسعيرة: {esc(_stamp2)} · أساس السعر: {esc(_basis2)} · المصدر: {esc(_src2)}. <a href="gold-compare.html">مقارنة الدول الأربع كاملة</a>.</p>
+<p class="astro-line">سعر الأونصة العالمي المستخدم: {oz:,.2f} دولار — وقت التسعيرة: {esc(_stamp2)} · أساس السعر: {esc(_basis2)} · المصدر: {esc(_src2)}. <a href="gold-compare.html">مقارنة الدول الست كاملة</a>.</p>
 {_stale2}
 <div class="cgrid">
 <div class="cbox"><h3>أقرب المناسبات</h3><ul>{''.join(occ) or '<li>لا مناسبات مسجلة قادمة.</li>'}</ul><p class="astro-line"><a href="holidays-sa.html">جدول العطلات الكامل</a></p></div>

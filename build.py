@@ -930,8 +930,28 @@ COUNTRIES = {
         "desc": "آخر أخبار سلطنة عُمان اليوم من مسقط وصلالة: قرارات رسمية ومراسيم سلطانية، اقتصاد وطاقة وصناعة ولوجستيات، رؤية عُمان 2040 وخدمات ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
         "stand": "تغطية عُمان يومًا بيوم: المراسيم والقرارات الرسمية، الاقتصاد والطاقة والصناعة والموانئ والمناطق الحرة، رؤية عُمان 2040 ومشروعاتها، والخدمات والتعليم والمجتمع. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
     },
+    "bh": {
+        "file": "bahrain.html",
+        "name": "البحرين",
+        "title": "أخبار البحرين اليوم — آخر أخبار المنامة | هلا بالخليج",
+        "ogtitle": "أخبار البحرين اليوم — آخر أخبار المنامة",
+        "desc": "آخر أخبار البحرين اليوم من المنامة والمحرق والرفاع: أوامر ملكية وقرارات رسمية، اقتصاد ومالية ومصارف، بنية تحتية وخدمات، ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
+        "stand": "تغطية البحرين كما تُعلن: الأوامر الملكية والقرارات الرسمية، الاقتصاد والمالية والمصارف، البنية التحتية والمواصلات والخدمات، والمجتمع. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
+        "holidays": False,
+        "cities": False,
+    },
+    "kw": {
+        "file": "kuwait.html",
+        "name": "الكويت",
+        "title": "أخبار الكويت اليوم — آخر أخبار مدينة الكويت | هلا بالخليج",
+        "ogtitle": "أخبار الكويت اليوم — آخر أخبار مدينة الكويت",
+        "desc": "آخر أخبار الكويت اليوم من مدينة الكويت وحولي والفروانية والأحمدي: مراسيم وقرارات رسمية، نفط واقتصاد ومالية عامة، بنية تحتية وخدمات، ومجتمع، بمصادر معلنة وتاريخ واضح لكل خبر.",
+        "stand": "تغطية الكويت يومًا بيوم: المراسيم والقرارات الرسمية ومجلس الأمة، النفط والاقتصاد والمالية العامة، البنية التحتية والخدمات، والمجتمع والتعليم. كل خبر بمصدرين مستقلين على الأقل، وباسم المصدر وتاريخ نشره.",
+        "holidays": False,
+        "cities": False,
+    },
 }
-COUNTRY_ORDER = ["sa", "ae", "qa", "om"]
+COUNTRY_ORDER = ["sa", "ae", "qa", "om", "bh", "kw"]
 
 with open(os.path.join(HERE, "topics.json"), encoding="utf-8") as _f:
     TOPICS = json.load(_f)
@@ -1144,16 +1164,22 @@ def render_country(articles, key, breaking):
         " · ".join(f'<a href="{topic_url(k)}">{esc(TOPICS[k]["label"])}</a>' for k in tk) +
         "</p>"
     ) if tk else ""
-    country_topics += (f'<p class="topics"><b>خدمات:</b> '
-                       f'<a href="gold-{key}.html">أسعار الذهب والعملات</a> · '
-                       f'<a href="holidays-{key}.html">المناسبات والعطلات والرواتب</a> · '
-                       f'<a href="cities.html#{key}">مدن {esc(c["name"])}</a></p>')
+    _serv = [f'<a href="gold-{key}.html">أسعار الذهب والعملات</a>']
+    if c.get("holidays", True):
+        _serv.append(f'<a href="holidays-{key}.html">المناسبات والعطلات والرواتب</a>')
+    if c.get("cities", True):
+        _serv.append(f'<a href="cities.html#{key}">مدن {esc(c["name"])}</a>')
+    country_topics += '<p class="topics"><b>خدمات:</b> ' + " · ".join(_serv) + '</p>' 
 
+    _ch = country_head(key, rows)
+    if len(rows) < 5:
+        # صفحة دولة بأقل من 5 أخبار موثّقة: تبقى متاحة للقارئ لكن خارج الفهرس
+        _ch += '<meta name="robots" content="noindex, follow">'
     top = SHELL_TOP.format(
         title=c["title"],
         desc=c["desc"],
         breaking=breaking,
-        extra_head=country_head(key, rows),
+        extra_head=_ch,
         ga_tag=GA_TAG,
     )
     top += ad_slot("leaderboard")
@@ -1169,7 +1195,7 @@ def render_country(articles, key, breaking):
 <div class="sec-title" id="news"><h2>آخر أخبار {esc(c["name"])}</h2><span class="count">{len(rows)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
-<div class="cgrid"><div class="cbox"><h3>تغطية الدول الأربع</h3><ul>{others}</ul></div></div>
+<div class="cgrid"><div class="cbox"><h3>تغطية بقية الدول</h3><ul>{others}</ul></div></div>
 {faq_html}
 {cities_line(c_key)}
 {ad_slot("footer")}
@@ -1369,7 +1395,14 @@ def main():
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
-    urls += [f"{SITE_URL}/{COUNTRIES[k]['file']}" for k in COUNTRY_ORDER]
+    for _k in COUNTRY_ORDER:
+        _cf = COUNTRIES[_k]["file"]
+        try:
+            if 'content="noindex' in open(os.path.join(HERE, _cf), encoding="utf-8").read():
+                continue
+        except Exception:
+            pass
+        urls.append(f"{SITE_URL}/{_cf}")
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
     # صفحات معلّمة noindex ما تدخلش الـsitemap (تعارض بيظهر في Search Console كخطأ)

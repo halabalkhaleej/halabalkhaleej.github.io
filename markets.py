@@ -17,6 +17,8 @@ CC = {
     "ae": {"name": "الإمارات", "cur": "AED", "cur_ar": "درهم إماراتي", "dec": 2, "page": "uae.html"},
     "qa": {"name": "قطر", "cur": "QAR", "cur_ar": "ريال قطري", "dec": 2, "page": "qatar.html"},
     "om": {"name": "عُمان", "cur": "OMR", "cur_ar": "ريال عُماني", "dec": 3, "page": "oman.html"},
+    "bh": {"name": "البحرين", "cur": "BHD", "cur_ar": "دينار بحريني", "dec": 3, "page": "bahrain.html"},
+    "kw": {"name": "الكويت", "cur": "KWD", "cur_ar": "دينار كويتي", "dec": 3, "page": "kuwait.html"},
 }
 DUBAI = {"name": "دبي", "cur": "AED", "cur_ar": "درهم إماراتي", "dec": 2, "page": "uae.html",
          "hol": "ae"}
@@ -24,7 +26,8 @@ MK = dict(CC)
 MK["dubai"] = DUBAI
 SWITCH = [("sa", "السعودية", "gold-sa.html"), ("ae", "الإمارات", "gold-ae.html"),
           ("dubai", "دبي", "gold-dubai.html"), ("qa", "قطر", "gold-qa.html"),
-          ("om", "عُمان", "gold-om.html")]
+          ("om", "عُمان", "gold-om.html"),
+          ("bh", "البحرين", "gold-bh.html"), ("kw", "الكويت", "gold-kw.html")]
 
 
 def switch_bar(cur, prefix):
@@ -237,11 +240,15 @@ document.getElementById('amt').addEventListener('input',go);document.getElementB
 
     others = "".join(
         f'<li><a href="gold-{k}.html">الذهب والعملات في {esc(MK[k]["name"])}</a></li>' for k in MK if k != cc)
+    # صفحات العطلات موجودة للدول الأربع فقط: ما نربطش لصفحة غير موجودة
+    _hol_key = c.get("hol", cc)
+    _hol_link = (f'<li><a href="holidays-{_hol_key}.html">المناسبات والرواتب والعطلات في {esc(c["name"])}</a></li>'
+                 if _hol_key in ("sa", "ae", "qa", "om") else "")
     parts.append(f'''<div class="sec-title"><h2>روابط</h2></div>
 <div class="cgrid"><div class="cbox"><h3>بقية الدول</h3><ul>{others}</ul></div>
 <div class="cbox"><h3>من الموقع</h3><ul>
 <li><a href="{c["page"]}">أخبار {esc(c["name"])}</a></li>
-<li><a href="holidays-{c.get("hol", cc)}.html">المناسبات والرواتب والعطلات في {esc(c["name"])}</a></li>
+{_hol_link}
 <li><a href="index.html">الصفحة الرئيسية</a></li></ul></div></div>''')
     return "".join(parts)
 
