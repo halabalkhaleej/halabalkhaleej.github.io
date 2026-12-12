@@ -202,7 +202,23 @@
     });
   }
 
+  function offlineBar(on) {
+    var el = document.getElementById('offlinebar');
+    if (on && !el) {
+      el = document.createElement('div');
+      el.id = 'offlinebar';
+      el.className = 'offlinebar';
+      el.textContent = 'أنت غير متصل بالإنترنت — الصفحات المحفوظة بتفتح عادي.';
+      document.body.insertBefore(el, document.body.firstChild);
+    } else if (!on && el) {
+      el.remove();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    offlineBar(!navigator.onLine);
+    window.addEventListener('offline', function () { offlineBar(true); });
+    window.addEventListener('online', function () { offlineBar(false); });
     if (standalone) document.body.classList.add('pwa-standalone');
     if (isIOS() && isSafari()) showInstall();
     paintSaveBtn();
