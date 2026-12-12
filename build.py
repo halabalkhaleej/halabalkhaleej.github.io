@@ -783,11 +783,15 @@ def render_article(a, breaking, related):
     top += ad_slot("leaderboard")
     if a.get("photo"):
         ph = a["photo"]
+        # العمل المنشور معدّل (قص وإطار وعلامة مائية): CC BY و CC BY-SA يفرضان
+        # بيان التعديل، وتراخيص المشاركة بالمثل تفرض نشر النسخة المعدّلة بنفس الترخيص
+        _sa = (" · النسخة المعدّلة منشورة بنفس الترخيص"
+               if "sa" in ph["license"].lower() else "")
         fig_caption = (
             esc(a["image_alt"]) + " — الصورة: "
             f'<a href="{esc(ph["page"])}" target="_blank" rel="noopener nofollow">{esc(ph["author"])}</a>'
             f' · <a href="{esc(ph["license_url"])}" target="_blank" rel="noopener nofollow">{esc(ph["license"])}</a>'
-            f' · ويكيميديا كومنز'
+            f' · ويكيميديا كومنز · معدّلة: قص وإطار' + _sa
         )
     else:
         # رسم تعبيري من إنتاج الموقع: النسبة لنا صريحة على الصفحة
