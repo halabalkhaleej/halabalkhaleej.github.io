@@ -63,7 +63,7 @@ def build_index():
         head1 = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else ""
         kind = "article" if fn.startswith("article-") else ("city" if fn.startswith("city-") else "page")
         cc = ""
-        m2 = re.match(r"article-(sa|ae|qa|om|gcc)-", fn)
+        m2 = re.match(r"article-(sa|ae|qa|om|bh|kw|gcc)-", fn)
         if m2:
             cc = m2.group(1)
         rows.append({"u": fn, "t": title, "h": head1, "d": desc[:220], "k": kind, "c": cc})
@@ -121,7 +121,7 @@ def search_body(rows):
 <p class="astro-lead">اكتب كلمة أو اسم مدينة أو موضوع، والبحث يشمل كل صفحات الموقع: الأخبار، المدن، الذهب والعملات، العطلات، الفلك والأبراج، والأقسام. البحث يعمل داخل متصفحك بدون أي خدمة خارجية.</p>
 <div class="searchbox"><input id="q" type="search" placeholder="ابحث… مثال: الرياض، الذهب، عطلات، هرمز" autocomplete="off" aria-label="بحث في الموقع"></div>
 <div class="switchbar" id="kinds"><a class="sw on" href="#" data-k="all">الكل</a><a class="sw" href="#" data-k="article">أخبار</a><a class="sw" href="#" data-k="city">مدن</a><a class="sw" href="#" data-k="page">صفحات</a></div>
-<div class="switchbar" id="countries"><a class="sw on" href="#" data-c="all">كل الدول</a><a class="sw" href="#" data-c="sa">السعودية</a><a class="sw" href="#" data-c="ae">الإمارات</a><a class="sw" href="#" data-c="qa">قطر</a><a class="sw" href="#" data-c="om">عُمان</a><a class="sw" href="#" data-c="gcc">الخليج</a></div>
+<div class="switchbar" id="countries"><a class="sw on" href="#" data-c="all">كل الدول</a><a class="sw" href="#" data-c="sa">السعودية</a><a class="sw" href="#" data-c="ae">الإمارات</a><a class="sw" href="#" data-c="qa">قطر</a><a class="sw" href="#" data-c="om">عُمان</a><a class="sw" href="#" data-c="bh">البحرين</a><a class="sw" href="#" data-c="kw">الكويت</a><a class="sw" href="#" data-c="gcc">الخليج</a></div>
 <div class="sec-title"><h2>النتائج</h2><span class="count" id="rcount">{len(rows)}</span></div>
 <div class="newsgrid" id="results"></div>
 {SEARCH_JS}'''

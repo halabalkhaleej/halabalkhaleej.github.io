@@ -208,8 +208,8 @@ def body(cc, data):
     if rates:
         fxrows = "".join(
             f'<tr><td>{esc(ar)} ({esc(code)})</td>'
-            f'<td>{fmt(rates[code] / rate, 4)}</td>'
-            f'<td>{fmt(rate / rates[code], 4)}</td></tr>'
+            f'<td>{fmt(rate / rates[code], 4)}</td>'
+            f'<td>{fmt(rates[code] / rate, 4)}</td></tr>'
             for code, ar, _ in FX_SHOW if code in rates)
         parts.append(f'''<div class="hz">
 <div class="hz-head"><h2>سعر الدولار في {esc(c["name"])} اليوم</h2><span class="hz-energy">آخر تحديث: {esc(stamp(fx.get("fetched_at")))}</span></div>
