@@ -1,0 +1,161 @@
+{
+  "id": "sa",
+  "name_ar": "السعودية",
+  "currency": "SAR",
+  "currency_ar": "ريال سعودي",
+  "status": "ready",
+  "reviewed": "2026-12-12",
+  "law": {
+    "title_ar": "نظام العمل",
+    "instrument_ar": "المرسوم الملكي رقم م/51 وتاريخ 1426/8/23هـ، وآخر تعديل له بالمرسوم الملكي رقم م/44 وتاريخ 1446/2/8هـ (نافذ من 19 فبراير 2025)",
+    "articles": [
+      "المادة 84",
+      "المادة 85",
+      "المادة 86",
+      "المادة 87",
+      "المادة 88"
+    ],
+    "url": "https://www.hrsd.gov.sa/sites/default/files/2025-05/hrsd.pdf",
+    "url_label_ar": "نظام العمل، النسخة المجمعة على موقع وزارة الموارد البشرية والتنمية الاجتماعية",
+    "verified_how_ar": "قُرئ النص العربي المجمع كاملًا (المواد 84 إلى 88) من ملف الوزارة نفسه، لا من صفحة إنجليزية."
+  },
+  "base_wage": {
+    "label_ar": "الأجر الأخير",
+    "includes_allowances": true,
+    "rule_ar": "الأجر الأخير أساس الحساب، وهو الأساسي مضافًا إليه سائر الزيادات المستحقة المنتظمة التي تُقرر مقابل العمل أو المخاطر أو بموجب العقد أو لائحة العمل.",
+    "excluded_ar": "يجوز الاتفاق على ألا تُحسب في الأجر جميع العمولات أو بعضها والنسب المئوية عن المبيعات وما أشبهها من عناصر قابلة للزيادة والنقص (المادة 86).",
+    "articles": [
+      "المادة 84",
+      "المادة 86",
+      "المادة الثانية (تعريف الأجر)"
+    ],
+    "source_url": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/317",
+    "source_note_ar": "تعريف الأجر منشور أيضًا في صفحة الوزارة الرسمية عن تنظيم مكافأة نهاية الخدمة."
+  },
+  "calc": {
+    "model": "days_per_year",
+    "days_per_month": 30,
+    "tiers": [
+      {
+        "up_to_years": 5,
+        "days_per_year": 15,
+        "article": "المادة 84"
+      },
+      {
+        "up_to_years": null,
+        "days_per_year": 30,
+        "article": "المادة 84"
+      }
+    ],
+    "pro_rata_fractions": true,
+    "min_service_months": 0,
+    "cap_months_of_wage": null
+  },
+  "reasons": [
+    {
+      "id": "resignation",
+      "label_ar": "استقالة (العامل أنهى العلاقة)",
+      "kind": "tiered",
+      "tiers": [
+        {
+          "up_to_years": 2,
+          "factor": 0
+        },
+        {
+          "up_to_years": 5,
+          "factor": 0.333333,
+          "frac": [
+            1,
+            3
+          ]
+        },
+        {
+          "up_to_years": 10,
+          "factor": 0.666667,
+          "frac": [
+            2,
+            3
+          ]
+        },
+        {
+          "up_to_years": null,
+          "factor": 1
+        }
+      ],
+      "article": "المادة 85",
+      "note_ar": "لا شيء قبل سنتين، والثلث من سنتين إلى خمس، والثلثان لما زاد على خمس ولم يبلغ عشرًا، والمكافأة كاملة عند عشر سنوات فأكثر."
+    },
+    {
+      "id": "employer",
+      "label_ar": "إنهاء من صاحب العمل",
+      "factor": 1,
+      "article": "المادة 84",
+      "note_ar": "المكافأة كاملة، ولا تنقص بسبب الإنهاء."
+    },
+    {
+      "id": "expiry",
+      "label_ar": "انتهاء مدة العقد دون تجديد",
+      "factor": 1,
+      "article": "المادة 84",
+      "note_ar": "المكافأة مستحقة سواء كان العقد محدد المدة أو غير محددها."
+    },
+    {
+      "id": "mutual",
+      "label_ar": "اتفاق الطرفين على إنهاء العلاقة",
+      "factor": 1,
+      "article": "المادة 84",
+      "note_ar": "الأصل استحقاق المكافأة كاملة عند انتهاء العلاقة بغير استقالة."
+    },
+    {
+      "id": "force_majeure",
+      "label_ar": "ترك العمل لقوة قاهرة",
+      "factor": 1,
+      "article": "المادة 87",
+      "note_ar": "المكافأة كاملة."
+    },
+    {
+      "id": "woman_marriage_birth",
+      "label_ar": "إنهاء العاملة للعقد خلال 6 أشهر من الزواج أو 3 أشهر من الوضع",
+      "factor": 1,
+      "article": "المادة 87",
+      "note_ar": "المكافأة كاملة."
+    },
+    {
+      "id": "probation",
+      "label_ar": "انتهت العلاقة خلال فترة التجربة",
+      "factor": 0,
+      "article": "دليل الوزارة 2025",
+      "note_ar": "لا يستحق العامل مكافأة إذا أُنهي العقد خلال فترة التجربة.",
+      "source_url": "https://www.hrsd.gov.sa/sites/default/files/2025-12/awareness-guide-on-the-rights-and-duties-of-employers-and-workers.pdf"
+    }
+  ],
+  "limitations_ar": [
+    "الخلاف على ما يُعد زيادة منتظمة في الأجر يُحسم أمام المحكمة العمالية، والحاسبة تأخذ ما تدخله أنت.",
+    "إذا كان عقدك يتضمن اتفاقًا باستبعاد العمولات من الأجر (المادة 86)، فالمبلغ يقل عن ناتج الحاسبة.",
+    "الحاسبة لا تحسب بدلات لم تُذكر، ولا تعويضات أخرى مثل بدل الإجازة أو التعويض عن الفصل التعسفي."
+  ],
+  "sources": [
+    {
+      "label_ar": "نظام العمل (المواد 84-88)",
+      "url": "https://www.hrsd.gov.sa/sites/default/files/2025-05/hrsd.pdf",
+      "reviewed": "2026-12-12"
+    },
+    {
+      "label_ar": "وزارة الموارد البشرية: تنظيم مكافأة نهاية الخدمة (تعريف الأجر)",
+      "url": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/317",
+      "reviewed": "2026-12-12"
+    },
+    {
+      "label_ar": "دليل الوزارة 2025: الحقوق والواجبات (حالة فترة التجربة)",
+      "url": "https://www.hrsd.gov.sa/sites/default/files/2025-12/awareness-guide-on-the-rights-and-duties-of-employers-and-workers.pdf",
+      "reviewed": "2026-12-12"
+    },
+    {
+      "label_ar": "حاسبة الوزارة الرسمية (للمقارنة)",
+      "url": "https://www.hrsd.gov.sa/ministry-services/services/end-service-benefit-calculator",
+      "reviewed": "2026-12-12"
+    }
+  ],
+  "reason_input": true,
+  "reason_field_ar": "سبب انتهاء الخدمة يغيّر المبلغ في نظام العمل السعودي، فهو حقل إدخال."
+}

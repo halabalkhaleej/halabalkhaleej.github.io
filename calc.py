@@ -272,14 +272,15 @@ def static_result(fx):
 
 # ============================ صفحة القسم ============================
 CARD_EOS = (
-    '<div class="calc-card is-soon">'
-    '<span class="calc-soon">قيد الإعداد</span>'
+    '<a class="calc-card" href="calc-end-of-service.html">'
+    '<span class="calc-live">متاح الآن</span>'
     '<h2>مكافأة نهاية الخدمة</h2>'
-    '<p>مكافأة نهاية الخدمة حسب قانون العمل في كل دولة، مع خطوات الحساب والمعادلة المستخدمة.</p>'
+    '<p>مكافأة نهاية الخدمة حسب قانون العمل في كل دولة، مع خطوات الحساب والمعادلة ورقم المادة.</p>'
     '<ul><li>السعودية والإمارات وقطر وعُمان والبحرين والكويت، كل دولة بقانونها</li>'
-    '<li>فرق العقد محدد المدة وغير محدد المدة</li>'
-    '<li>أثر سبب انتهاء الخدمة: استقالة أو إنهاء من صاحب العمل أو حالات أخرى</li></ul>'
-    '</div>'
+    '<li>سقف المكافأة وأثر الاستقالة أو الإنهاء حيث يختلف بها المبلغ</li>'
+    '<li>حالات لا يعطي فيها القانون رقمًا، مذكورة حيث تظهر النتيجة</li></ul>'
+    '<span class="go">افتح الحاسبة</span>'
+    '</a>'
 )
 
 CARD_CURRENCY = (
@@ -525,10 +526,250 @@ def build_currency(breaking):
     return "calc-currency.html", html
 
 
+# ======================= مكافأة نهاية الخدمة =======================
+# الصفحة تقرأ قواعد كل دولة من calc-eos-<code>.json وتعرضها نصًا مع مصدرها.
+CODES = ["sa", "ae", "qa", "om", "bh", "kw"]
+
+FACTOR_AR = {1: "المكافأة كاملة", 0.666667: "الثلثان", 0.5: "النصف", 0.333333: "الثلث", 0: "لا شيء"}
+
+
+def load_rule(code):
+    path = os.path.join(HERE, "calc-eos-%s.json" % code)
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def rules_all():
+    out = []
+    for c in CODES:
+        try:
+            out.append(load_rule(c))
+        except Exception:
+            continue
+    return out
+
+
+def _tiers_line(tiers):
+    parts, prev = [], 0
+    for t in tiers:
+        d = t.get("days_per_year")
+        up = t.get("up_to_years")
+        if up is None:
+            parts.append(f"{d} يومًا عن كل سنة خدمة" if prev == 0 else f"{d} يومًا عن كل سنة بعد السنة {prev}")
+        else:
+            parts.append(f"{d} يومًا عن كل سنة في أول {up} سنوات" if prev == 0
+                         else f"{d} يومًا عن كل سنة من السنة {prev} إلى {up}")
+            prev = up
+    return "، و".join(parts)
+
+
+def _cap_text(obj):
+    bits = []
+    cap = obj.get("cap_months_of_wage")
+    if cap:
+        bits.append(f"بحد أقصى {cap} شهرًا من الأجر")
+    return (" · " + " · ".join(bits)) if bits else ""
+
+
+def formula_text(r):
+    calc = r["calc"]
+    if calc.get("model") == "days_per_year_variants":
+        rows = []
+        for v in calc["variants"]:
+            rows.append(f'<b>{esc(v["label_ar"])}:</b> {_tiers_line(v["tiers"])}{_cap_text(v)}')
+        text = "<br>".join(rows)
+    else:
+        text = _tiers_line(calc["tiers"]) + _cap_text(calc)
+    if calc.get("min_service_months"):
+        text += f'<br>ولا استحقاق قبل إتمام {calc["min_service_months"]} شهر خدمة.'
+    if calc.get("pro_rata_fractions"):
+        text += "<br>وتُحسب كسور السنة بنسبة المدة المقضاة."
+    if calc.get("service_note_ar"):
+        text += f'<br>{esc(calc["service_note_ar"])}'
+    if calc.get("agreed_rate", {}).get("enabled"):
+        a = calc["agreed_rate"]
+        text += (f'<br>{esc(a["hint_ar"])}')
+    return text
+
+
+def _factor_words(f):
+    for k, v in FACTOR_AR.items():
+        if abs(float(f) - k) < 0.001:
+            return v
+    return f"{float(f) * 100:.2f}%"
+
+
+def reasons_html(r):
+    if not r.get("reason_input"):
+        return f'<p>{esc(r.get("reason_note_ar", ""))}</p>'
+    rows = []
+    for reason in r.get("reasons", []):
+        if reason.get("kind") == "tiered":
+            prev = 0
+            bits = []
+            for t in reason["tiers"]:
+                up = t.get("up_to_years")
+                if up is None:
+                    bits.append(f'ما فوق {prev} سنة: {_factor_words(t["factor"])}')
+                else:
+                    bits.append(f'حتى {up} سنة: {_factor_words(t["factor"])}')
+                    prev = up
+            detail = " · ".join(bits)
+        else:
+            detail = _factor_words(reason.get("factor", 1))
+        rows.append(f'<tr><td>{esc(reason["label_ar"])}</td><td>{detail}</td>'
+                    f'<td>{esc(reason.get("article", ""))}</td></tr>')
+    return ('<div class="tablewrap"><table class="atable"><thead><tr><th>سبب انتهاء الخدمة</th>'
+            '<th>أثر السبب على المكافأة</th><th>المادة</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
+
+def gates_html(r):
+    gates = r.get("gates") or []
+    if not gates:
+        return ""
+    items = []
+    for g in gates:
+        items.append(f'<li><b>{esc(g["label_ar"])}</b>: {esc(g.get("note_ar", ""))}'
+                     + (f' ({esc(g.get("article", ""))})' if g.get("article") else "") + "</li>")
+    return "<h3>حالات لا تعطيها هذه الحاسبة رقمًا</h3><ul>" + "".join(items) + "</ul>"
+
+
+def sources_html(r):
+    items = []
+    for s in r.get("sources", []):
+        items.append(f'<li><a href="{esc(s["url"])}" rel="nofollow noopener" target="_blank">'
+                     f'{esc(s["label_ar"])}</a> — روجعت في {esc(s["reviewed"])}</li>')
+    return "<ul class=\"calc-src\">" + "".join(items) + "</ul>"
+
+
+def country_section(r):
+    code = r["id"]
+    limits = "".join(f"<li>{esc(x)}</li>" for x in r.get("limitations_ar", []))
+    upcoming = ""
+    if r.get("upcoming"):
+        u = r["upcoming"]
+        upcoming = (f'<h3>{esc(u["label_ar"])}</h3><p>{esc(u["note_ar"])} '
+                    f'<a href="{esc(u["source_url"])}" rel="nofollow noopener" target="_blank">المصدر</a></p>')
+    mech = ""
+    if r.get("mechanism"):
+        m = r["mechanism"]
+        mech = (f'<h3>{esc(m["label_ar"])}</h3><p>{esc(m["note_ar"])} '
+                f'<a href="{esc(m["source_url"])}" rel="nofollow noopener" target="_blank">المصدر</a></p>')
+    return (
+        f'<details class="calc-country" data-country-section="{code}" id="eos-{code}">'
+        f'<summary>مكافأة نهاية الخدمة في {esc(r["name_ar"])}</summary>'
+        f'<h3>السند القانوني</h3><p>{esc(r["law"]["title_ar"])} · {esc(r["law"]["instrument_ar"])} '
+        f'<a href="{esc(r["law"]["url"])}" rel="nofollow noopener" target="_blank">'
+        f'{esc(r["law"].get("url_label_ar", "المصدر"))}</a></p>'
+        f'<h3>أساس الحساب</h3><p>{esc(r["base_wage"]["rule_ar"])} '
+        f'{esc(r["base_wage"].get("excluded_ar", ""))}</p>'
+        f'<h3>المعادلة</h3><p>{formula_text(r)}</p>'
+        f'<h3>أثر سبب انتهاء الخدمة</h3>{reasons_html(r)}'
+        f'{mech}{upcoming}'
+        f'{gates_html(r)}'
+        f'<h3>ما لا تحسبه هذه الحاسبة</h3><ul>{limits}</ul>'
+        f'<h3>المصادر</h3>{sources_html(r)}'
+        f'<p class="calc-src">{esc(r["law"].get("verified_how_ar", ""))}</p>'
+        f'</details>'
+    )
+
+
+def eos_body(rules):
+    tabs = "".join(
+        f'<button type="button" class="calc-tab{" on" if r["id"] == "sa" else ""}" '
+        f'data-country="{r["id"]}" aria-pressed="{"true" if r["id"] == "sa" else "false"}">'
+        f'{esc(r["name_ar"])}</button>' for r in rules)
+    sections = "".join(country_section(r) for r in rules)
+    reviewed = rules[0]["reviewed"] if rules else ""
+    return (
+        '<section class="calc-hero">'
+        '<p class="calc-crumb"><a href="index.html">الرئيسية</a> › '
+        '<a href="section-calc.html">حاسبات الخليج</a> › مكافأة نهاية الخدمة</p>'
+        '<h1>حاسبة مكافأة نهاية الخدمة في دول الخليج</h1>'
+        '<p>اختر الدولة، وأدخل أجرك وتاريخ بداية الخدمة ونهايتها، فتحصل على مكافأة تقديرية '
+        'مع خطوات الحساب والمعادلة ورقم المادة التي بُنيت عليها. كل دولة بقانونها: لا نطبّق '
+        'قانون دولة على أخرى، وحين لا يعطي القانون رقمًا للحالة نقول ذلك بدل أن نخمّن.</p>'
+        '</section>'
+
+        '<div class="calc-tabs" id="eos-tabs" role="group" aria-label="اختر الدولة">' + tabs + '</div>'
+
+        '<div class="calc-grid">'
+        '<div class="calc-panel" id="eos-form">'
+        '<h2>بيانات الحساب</h2>'
+        '<noscript><div class="astro-note">الحساب التفاعلي يحتاج جافاسكربت. قواعد كل دولة '
+        'ومعادلتها ومصادرها منشورة نصًا أسفل الصفحة.</div></noscript>'
+        '</div>'
+        '<div class="calc-result" aria-live="polite">'
+        '<div class="head"><h2>المكافأة التقديرية</h2></div>'
+        '<div class="calc-big"><span id="eos-big">–</span> <span class="unit" id="eos-unit"></span></div>'
+        '<ol class="calc-steps" id="eos-steps"></ol>'
+        '<div class="calc-flag" id="eos-flag"></div>'
+        '<ul class="calc-limits" id="eos-note"></ul>'
+        '<p class="calc-law" id="eos-law"></p>'
+        '<p class="calc-meta" id="eos-meta"></p>'
+        '</div>'
+        '</div>'
+
+        '<div class="calc-notes">'
+        '<h2>كيف تُقرأ النتيجة</h2>'
+        '<p>الرقم تقديري محسوب على القانون المكتوب في الصفحة، وعلى الأجر والمدة اللذين تدخلهما. '
+        'وهو لا يشمل تعويضات أخرى قد تستحق عند الإنهاء، ولا خصومات قد تكون عليك، ولا يغني عن '
+        'حساب الجهة الرسمية أو حكم قضائي.</p>'
+        '<h3>قواعد بنينا عليها</h3>'
+        '<ul>'
+        '<li>لا ننقل قاعدة من دولة إلى أخرى، ولا نطبّق ضريبة أو استقطاعًا غير منصوص عليه.</li>'
+        '<li>كل رقم يظهر معه رقم المادة ورابط المصدر وتاريخ آخر مراجعة، داخل الصفحة لا في حاشية.</li>'
+        '<li>الشهر 30 يومًا في تحويل المدة إلى سنوات، وكسور السنة تُحسب بنسبة المدة.</li>'
+        '<li>إذا لم نستطع التحقق من نص رسمي محدَّث، لا نعرض رقمًا، ونقول ما ينقص.</li>'
+        '</ul>'
+        f'<span class="calc-review">آخر مراجعة لقواعد الدول: {esc(reviewed)}</span>'
+        '</div>'
+
+        '<div class="sec-title"><h2>قواعد كل دولة ومصادرها</h2></div>'
+        '<div class="calc-country-list">' + sections + '</div>'
+        + disclaimer()
+    )
+
+
+def build_eos(breaking=""):
+    rules = rules_all()
+    if not rules:
+        return None
+    url = f"{SITE}/calc-end-of-service.html"
+    title = "حاسبة مكافأة نهاية الخدمة في السعودية والإمارات وقطر وعُمان والبحرين والكويت | حاسبات الخليج"
+    desc = ("احسب مكافأة نهاية الخدمة حسب قانون كل دولة: المعادلة، وسقف المكافأة، وأثر الاستقالة "
+            "أو الإنهاء، مع رقم المادة ورابط المصدر الرسمي وتاريخ المراجعة.")
+    app = {"@context": "https://schema.org", "@type": "WebApplication",
+           "name": "حاسبة مكافأة نهاية الخدمة", "url": url,
+           "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
+           "inLanguage": "ar", "isPartOf": {"@id": SITE + "/#website"},
+           "publisher": {"@id": SITE + "/#organization"},
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+           "description": desc}
+    extra = page_head(url, title, desc, [
+        web_page_node(url, title, desc),
+        breadcrumb_node(url, [("الرئيسية", SITE + "/"),
+                              ("حاسبات الخليج", SITE + "/section-calc.html"),
+                              ("مكافأة نهاية الخدمة", url)]),
+        app,
+    ])
+    extra += '<script src="calc-eos.js" defer></script>'
+    top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
+                             extra_head=extra, ga_tag=B.GA_TAG)
+    top += B.ad_slot("leaderboard")
+    html = top + '<div class="wrap">' + eos_body(rules) + "</div>" + B.SHELL_FOOT
+    return "calc-end-of-service.html", html
+
+
 # ============================ نقطة الدخول ============================
 def build(articles=None, breaking=""):
     pages = []
-    for name, html in (build_section(breaking), build_currency(breaking)):
+    built = [build_section(breaking), build_currency(breaking), build_eos(breaking)]
+    for item in built:
+        if not item:
+            continue
+        name, html = item
         with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
             f.write(html)
         pages.append(name)

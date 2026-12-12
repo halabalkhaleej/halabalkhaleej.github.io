@@ -1,0 +1,121 @@
+{
+  "id": "ae",
+  "name_ar": "الإمارات",
+  "currency": "AED",
+  "currency_ar": "درهم إماراتي",
+  "status": "ready",
+  "reviewed": "2026-12-12",
+  "law": {
+    "title_ar": "المرسوم بقانون اتحادي رقم (33) لسنة 2021 في شأن تنظيم علاقات العمل، وتعديلاته",
+    "instrument_ar": "المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 51، والقرار الوزاري رقم 1 لسنة 2022 بشأن تنفيذه",
+    "articles": [
+      "المادة 51",
+      "المادة 52",
+      "المادة 53"
+    ],
+    "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector",
+    "url_label_ar": "الصفحة الرسمية لحكومة الإمارات عن مكافأة نهاية الخدمة في القطاع الخاص (آخر تحديث 15 أكتوبر 2026)",
+    "verified_how_ar": "قُرئ نص المادة 51 من ملف القانون المنشور على موقع وزارة الموارد البشرية والتوطين، وطوبق مع الصفحة الرسمية لحكومة الإمارات."
+  },
+  "base_wage": {
+    "label_ar": "الأجر الأساسي الأخير",
+    "includes_allowances": false,
+    "rule_ar": "تُحسب المكافأة على أساس الأجر الأساسي الأخير فقط، دون بدل السكن أو النقل أو أي بدل آخر.",
+    "excluded_ar": "كل البدلات والمزايا غير الأساسية مستبعدة.",
+    "articles": [
+      "المادة 51/5"
+    ],
+    "source_url": "https://mohre.gov.ae/en/faq.aspx"
+  },
+  "calc": {
+    "model": "days_per_year",
+    "days_per_month": 30,
+    "tiers": [
+      {
+        "up_to_years": 5,
+        "days_per_year": 21,
+        "article": "المادة 51/2/أ"
+      },
+      {
+        "up_to_years": null,
+        "days_per_year": 30,
+        "article": "المادة 51/2/ب"
+      }
+    ],
+    "pro_rata_fractions": true,
+    "min_service_months": 12,
+    "cap_months_of_wage": 24,
+    "cap_article": "المادة 51/6",
+    "service_note_ar": "أيام الغياب بدون أجر لا تُحسب ضمن مدة الخدمة (المادة 51/4)."
+  },
+  "reasons": [
+    {
+      "id": "resignation",
+      "label_ar": "استقالة",
+      "factor": 1,
+      "article": "المادة 51",
+      "note_ar": "القانون لا يخفض المكافأة بسبب الاستقالة؛ الاستحقاق مرتبط بانتهاء الخدمة لا بسببها."
+    },
+    {
+      "id": "employer",
+      "label_ar": "إنهاء من صاحب العمل",
+      "factor": 1,
+      "article": "المادة 51"
+    },
+    {
+      "id": "expiry",
+      "label_ar": "انتهاء مدة العقد دون تجديد",
+      "factor": 1,
+      "article": "المادة 51"
+    },
+    {
+      "id": "mutual",
+      "label_ar": "اتفاق الطرفين",
+      "factor": 1,
+      "article": "المادة 51"
+    }
+  ],
+  "gates": [
+    {
+      "id": "national",
+      "label_ar": "موظف إماراتي أو خليجي مشمول بالتأمينات (GPSSA)",
+      "effect": "block",
+      "article": "المادة 51/1",
+      "note_ar": "المواطن يستحق مستحقاته وفق قانون المعاشات والتأمينات، لا وفق هذه الحاسبة.",
+      "source_url": "https://www.gpssa.gov.ae"
+    },
+    {
+      "id": "savings_scheme",
+      "label_ar": "صاحب العمل مشترك في نظام الادخار البديل (Savings Scheme)",
+      "effect": "block",
+      "article": "المادة 51/8",
+      "note_ar": "في هذه الحالة يحصل العامل على حصيلة حساب الادخار بدل المكافأة التقليدية، ولا يمكن حسابها من الأجر والمدة وحدهما.",
+      "source_url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector"
+    }
+  ],
+  "limitations_ar": [
+    "العمل الجزئي وأنماط العمل الأخرى لها آلية في المادة 52 ولائحتها التنفيذية، ولا تحسبها هذه الحاسبة.",
+    "المناطق الحرة ذات الأنظمة الخاصة (مثل مركز دبي المالي العالمي وسوق أبوظبي العالمي) لها نظم تقاعد ومكافآت مستقلة.",
+    "صاحب العمل يجوز له خصم المبالغ المستحقة عليه قانونًا أو بحكم قضائي من المكافأة (المادة 51/7)، ولا تعرف الحاسبة إن كان لديك كذلك.",
+    "المكافأة الكاملة لا تتجاوز أجر سنتين مهما طالت الخدمة."
+  ],
+  "sources": [
+    {
+      "label_ar": "المرسوم بقانون 33/2021 (المادة 51)",
+      "url": "https://mohre.gov.ae/assets/download/e82f7872/Federal%20Decree-Law%20No.%2033%20of%202021%20Regarding%20the%20Regulation%20of%20Employment%20Relationship%20and%20its%20amendments_638990571068264034.pdf.aspx",
+      "reviewed": "2026-12-12"
+    },
+    {
+      "label_ar": "حكومة الإمارات: مكافأة نهاية الخدمة في القطاع الخاص",
+      "url": "https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector",
+      "reviewed": "2026-12-12"
+    },
+    {
+      "label_ar": "وزارة الموارد البشرية والتوطين: أسئلة شائعة",
+      "url": "https://mohre.gov.ae/en/faq.aspx",
+      "reviewed": "2026-12-12"
+    }
+  ],
+  "reason_input": false,
+  "reason_note_ar": "سبب انتهاء الخدمة لا يغيّر المبلغ في قانون العمل الإماراتي: المادة 51 تربط الاستحقاق بانتهاء الخدمة لا بسببها. تعرض الصفحة هذا كسطر مع النتيجة، ولا تطلب اختيار سبب."
+}
