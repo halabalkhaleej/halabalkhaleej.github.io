@@ -182,7 +182,9 @@
     "name": "صحيفة سبق",
     "url": "https://sabq.org/article/f1upq0x",
     "date": "7 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "النص يطابق: تحذير «عش بصحة» من استخدام الذكاء الاصطناعي في القرارات الطبية ومن المضادات المتبقية، وأنه لا يغني عن الطبيب"
    },
    {
     "name": "صحيفة عاجل",
@@ -255,10 +257,12 @@
     "official": true
    },
    {
-    "name": "الهيئة الخليجية للسكك الحديدية",
-    "url": "https://www.gcc-ra.org/",
-    "date": "2 ديسمبر 2026",
-    "official": true
+    "name": "الهيئة الخليجية للسكك الحديدية — صفحة المشروع",
+    "url": "https://www.gcc-ra.org/about/project",
+    "date": "—",
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "صفحة مشروع لا صفحة رئيسية"
    }
   ],
   "published": "2026-12-10T05:16:00+02:00",
@@ -443,7 +447,9 @@
     "name": "أرقام — نقلًا عن جريدة الرؤية",
     "url": "https://www.argaam.com/ar/article/articledetail/id/1959913",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "الموضوع والتاريخ مؤكدان (الملتقى العُماني الصيني في مسقط، الذكاء الاصطناعي والطاقة المتجددة، 9 ديسمبر، نقلًا عن العمانية) — لكن رقم «500 مشارك» لم أجده في المصدر"
    },
    {
     "name": "وكالة أنباء شينخوا",
@@ -623,7 +629,9 @@
     "name": "The National",
     "url": "https://www.thenationalnews.com/news/mena/2026/12/09/iraq-proposes-regional-diplomatic-initiative-to-end-iran-war/",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "النص يطابق: مقترح فؤاد حسين، ثماني دول، وزيارة طهران — تفصيل «ثم واشنطن من يناير» لم يُتحقق منه بعد"
    }
   ],
   "published": "2026-12-10T00:50:00+02:00",
