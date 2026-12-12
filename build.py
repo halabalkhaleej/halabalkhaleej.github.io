@@ -519,7 +519,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="langbox" id="langbox"><button class="langbtn pwabtn" id="installbtn" type="button" hidden>ثبّت تطبيق هلا بالخليج</button><button class="langbtn pwabtn" id="setbtn" type="button" aria-label="إعدادات التطبيق">⚙ الإعدادات</button><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
-<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li></ul></div></nav>
+<nav><div class="wrap"><ul><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="section-calc.html">حاسبات الخليج</a></li></ul></div></nav>
 """
 
 import pwa as _pwa
@@ -1344,6 +1344,8 @@ def main():
     astro_pages += _map.build(articles, breaking)
     import weekly as _weekly
     astro_pages += _weekly.build(articles, breaking)
+    import calc as _calc
+    astro_pages += _calc.build(articles, breaking)
     import feat as _feat
     astro_pages += _feat.build(articles, breaking)
     import encyclopedia as _enc
