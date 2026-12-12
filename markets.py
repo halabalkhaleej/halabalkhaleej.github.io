@@ -214,7 +214,7 @@ def body(cc, data):
 <div class="tablewrap"><table class="atable"><thead><tr><th>العملة</th><th>1 وحدة = كم {esc(c["cur_ar"])}</th><th>1 {esc(c["cur_ar"])} = كم من العملة</th></tr></thead><tbody>{fxrows}</tbody></table></div>
 <p class="astro-line">المصدر: {esc(fx.get("source", ""))} — أسعار مرجعية تُحدَّث مرة كل يوم.</p>
 </div>''')
-        opts = "".join(f'<option value="{rates[k]}">{esc(k)}</option>' for k, _, _ in FX_SHOW if k in rates)
+        opts = "".join(f'<option value="{k}">{esc(k)}</option>' for k, _, _ in FX_SHOW if k in rates)
         parts.append(f'''<div class="hz">
 <div class="hz-head"><h2>محول سريع</h2></div>
 <div class="conv">
