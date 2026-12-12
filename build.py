@@ -735,9 +735,8 @@ def render_article(a, breaking, related):
         ],
         "isAccessibleForFree": True,
         "author": [{
-            "@type": "Person",
-            "name": a["persona"],
-            "description": "محرر افتراضي – هلا بالخليج",
+            "@type": "Organization",
+            "name": "هلا بالخليج",
             "url": f"{SITE_URL}/editorial.html",
         }],
         "publisher": {
@@ -810,7 +809,7 @@ def render_article(a, breaking, related):
 <article class="art">
 <div class="chips">{country_chip}<span class="chip">{esc(a["section"])}</span></div>
 <h1>{esc(a["title"])}</h1>
-<p class="byline"><span class="notranslate" translate="no">بقلم {esc(a["persona"])} · محرر افتراضي – هلا بالخليج · قسم {esc(a["section"])}</span></p>
+<p class="byline"><span class="notranslate" translate="no">هلا بالخليج · قسم {esc(a["section"])}</span></p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
