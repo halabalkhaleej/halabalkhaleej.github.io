@@ -1933,10 +1933,12 @@
   ],
   "sources": [
    {
-    "name": "وزارة المالية السعودية — الميزانية العامة للدولة",
-    "url": "https://www.mof.gov.sa/",
+    "name": "وزارة المالية السعودية — البيان النهائي لميزانية 2027",
+    "url": "https://mof.gov.sa/ar/w/saudi-ministry-of-finance-announces-final-budget-statement-for-fy2027-with-expenditures-estimated-at-sar-1-392-billion-and-revenues-at-sar-1-202-billion",
     "date": "8 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "12 ديسمبر 2026",
+    "verified": "نص البيان الرسمي يطابق: إنفاق 1,392 مليار، إيرادات 1,202 مليار، وعجز «نحو 191 مليار ريال» بنص الوزارة"
    },
    {
     "name": "Kuwait Times — عن أرقام وزارة المالية",
