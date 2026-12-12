@@ -530,7 +530,7 @@ SHELL_TOP = SHELL_TOP.replace("{extra_head}", "{extra_head}\n" + _pwa.head_tags(
 
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
-<div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
+<div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان والبحرين والكويت، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
 <div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="encyclopedia.html">موسوعة الخليج</a></li><li><a href="feed.xml">RSS</a></li><li><a href="daily.html">دليلك اليوم</a></li><li><a href="search.html">بحث</a></li><li><a href="favourites.html">المفضلة</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
@@ -782,7 +782,7 @@ def render_article(a, breaking, related):
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
-<figure class="hero"><img src="img/t/{a["slug"]}.jpg" loading="lazy" alt="{esc(a["image_alt"])}" width="600" height="338"><figcaption>{fig_caption}</figcaption></figure>
+<figure class="hero"><img src="img/t/{a["slug"]}.jpg" loading="eager" fetchpriority="high" alt="{esc(a["image_alt"])}" width="600" height="338"><figcaption>{fig_caption}</figcaption></figure>
 {''.join(body)}
 <h2>المصادر</h2>
 <ul class="sources">{''.join(src_items)}</ul>
