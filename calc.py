@@ -780,6 +780,7 @@ def build_eos(breaking=""):
 
 # =========================== صافي الراتب ===========================
 SALARY_CODES = ["sa", "ae", "qa", "om"]
+SALARY_REVIEWED = "2026-12-12"
 
 
 def salary_rules():
@@ -822,6 +823,21 @@ def salary_schedule_table(r):
             '<p class="calc-src">النسبة تتدرج في كل يوليو حتى 2028، فمن يقرأ قسيمة راتبه بعد التحديث سيجد رقمًا مختلفًا.</p>')
 
 
+def salary_tax_note(r):
+    """سطر ضريبة الدخل بتاريخه، وما هو معلن مستقبلًا دون تقدير."""
+    tax = r.get("income_tax") or {}
+    if not tax:
+        return ""
+    out = f'<p><b>ضريبة الدخل:</b> {esc(tax.get("note_ar", ""))}</p>'
+    up = tax.get("upcoming")
+    if up:
+        out += ('<div class="astro-note"><b>' + esc(up["title_ar"]) + '</b> · ' + esc(up["instrument_ar"]) +
+                ' · ' + esc(up["starts"]) + '<br>' + esc(up["note_ar"]) +
+                ' <a href="' + esc(up["source_url"]) + '" rel="nofollow noopener" target="_blank">هيئة الضرائب العُمانية</a>' +
+                ' · قُرئ في ' + esc(up["read_on"]) + '</div>')
+    return out
+
+
 def salary_section(r):
     code = r["id"]
     limits = "".join(f"<li>{esc(x)}</li>" for x in r.get("limitations_ar", []))
@@ -834,6 +850,7 @@ def salary_section(r):
         f'<a href="{esc(r["law"]["url"])}" rel="nofollow noopener" target="_blank">'
         f'{esc(r["law"].get("url_label_ar", "المصدر"))}</a></p>'
         f'<p>{esc(r.get("rates_note_ar", ""))}</p>'
+        f'{salary_tax_note(r)}'
         f'{salary_schedule_table(r)}'
         f'{salary_rates_table(r)}'
         f'<h3>الافتراضات</h3><ul>{assum}</ul>'
@@ -884,7 +901,9 @@ def salary_body(rules):
         'وهو لا يشمل استقطاعات لم تذكرها، ولا يغني عن قسيمة الراتب أو حساب جهة التأمينات.</p>'
         '<h3>قواعد بنينا عليها</h3>'
         '<ul>'
-        '<li>لا توجد ضريبة دخل على الأفراد في الدول الأربع، والصفحة تقول ذلك بدل أن تفترض ضريبة.</li>'
+        f'<li>لا توجد ضريبة دخل على الأفراد في الدول الأربع <b>حتى تاريخ مراجعة النسب ({esc(SALARY_REVIEWED)})</b>، '
+        'والصفحة تقول ذلك بدل أن تفترض ضريبة. ويُستثنى من ذلك عُمان: صدر قانون ضريبة الدخل على الأفراد '
+        'بالمرسوم السلطاني 56/2025 ويبدأ العمل به في مطلع 2028، والحاسبة لا تحسبه ولا تقدّر نسبه.</li>'
         '<li>الاشتراك يُخصم من فئة العامل المشمولة وحدها؛ فالمقيم في الإمارات وقطر وعُمان لا تُخصم منه اشتراكات معاشات، وغير السعودي في السعودية لا تُخصم منه.</li>'
         '<li>كل نسبة تحمل تاريخ نشرها وتاريخ قراءتها، لأن النسب تتغير بالسنوات.</li>'
         '<li>حصة صاحب العمل تظهر كمعلومة ولا تُخصم من راتبك.</li>'

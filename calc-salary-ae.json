@@ -49,5 +49,10 @@
       "url": "https://www.gpssa.gov.ae/pages/en/help/faq/what-distribution-contributions-due-insured-individuals",
       "reviewed": "2026-12-12"
     }
-  ]
+  ],
+  "income_tax": {
+    "as_of": "2026-12-12",
+    "rate_percent": 0,
+    "note_ar": "لا توجد ضريبة دخل على الأفراد في الإمارات حتى تاريخ مراجعة هذه الصفحة (12 ديسمبر 2026)، والحساب لا يعرض أي ضريبة."
+  }
 }

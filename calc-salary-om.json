@@ -48,5 +48,20 @@
       "url": "https://www.spf.gov.om/en/faq/what-are-the-contribution-rates-to-be-paid-by-the-worker-and-employer/",
       "reviewed": "2026-12-12"
     }
-  ]
+  ],
+  "income_tax": {
+    "as_of": "2026-12-12",
+    "rate_percent": 0,
+    "note_ar": "لا توجد ضريبة دخل على الأفراد في عُمان حتى تاريخ مراجعة هذه الصفحة (12 ديسمبر 2026)، والحساب لا يعرض أي ضريبة.",
+    "upcoming": {
+      "title_ar": "قانون ضريبة الدخل على الأفراد",
+      "instrument_ar": "المرسوم السلطاني رقم 56/2025، 76 مادة",
+      "starts": "بداية 2028",
+      "threshold_omr": 42000,
+      "rate_percent": 5,
+      "note_ar": "صدر القانون ويبدأ العمل به في مطلع 2028، ويُفرض على الشخص الطبيعي الذي يزيد إجمالي دخله السنوي على 42,000 ريال عماني، بنسبة 5% من الدخل الخاضع للضريبة. الحاسبة لا تحسبه ولا تقدّر أي نسبة أو خصم مستقبلي، لأن اللائحة التنفيذية لم تصدر بعد.",
+      "source_url": "https://tms.taxoman.gov.om/portal/w/issuance-of-personal-income-tax-pit-law",
+      "read_on": "2026-12-12"
+    }
+  }
 }
