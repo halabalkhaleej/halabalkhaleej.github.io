@@ -376,5 +376,5 @@ html[data-theme="light"] .calc-card p,html[data-theme="light"] .calc-sub{color:#
 }
 
 /* فواصل الشريط العلوي: تظهر بين الروابط فقط، فلا تتدلى نقطة في آخر السطر */
-.toplinks{display:inline}
-.toplinks a + a::before{content:"·";margin:0 5px;color:#8A8A8A;font-weight:400}
+.toplinks{display:inline-flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+.toplinks a + a::before{content:none}
