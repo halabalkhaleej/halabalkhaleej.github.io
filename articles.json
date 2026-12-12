@@ -1108,7 +1108,9 @@
     "name": "Arab News",
     "url": "https://www.arabnews.com/business/gcc-economies-poised-for-strong-2027-rebound-set-to-lift-bank-credit-growth-sp-global-3015753",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "نُشر النص وطابق المقال"
    },
    {
     "name": "S&P Global Ratings — Global Banks Country-By-Country Outlook 2027",
@@ -1155,7 +1157,9 @@
     "name": "Arab News",
     "url": "https://www.arabnews.com/saudi-arabia/gulf-arab-muslim-nations-condemn-houthi-attacks-on-saudi-arabia-3015776",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "نُشر النص وطابق المقال"
    },
    {
     "name": "The Peninsula (عن وكالة الأنباء القطرية) — بيان الخارجية القطرية",
@@ -1376,7 +1380,9 @@
     "name": "Arab News",
     "url": "https://www.arabnews.com/energy/oman-signs-agreement-for-15bn-low-carbon-iron-plant-in-duqm-3015778",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "العنوان والتاريخ فقط"
    }
   ],
   "published": "2026-12-09T19:35:00+02:00",
@@ -1707,7 +1713,9 @@
     "name": "Arab News",
     "url": "https://www.arabnews.com/tourism-transport/agreements-worth-more-than-133m-signed-for-saudi-arabias-hail-tourism-projects-3015629",
     "date": "8 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "12 ديسمبر 2026",
+    "verified": "نُشر النص وطابق المقال"
    }
   ],
   "published": "2026-12-09T19:05:00+02:00",
@@ -2619,7 +2627,9 @@
     "name": "IEA — تقرير سوق النفط الشهري ديسمبر 2026 (بالإنجليزية)",
     "url": "https://www.iea.org/reports/oil-market-report-december-2026",
     "date": "11 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "12 ديسمبر 2026",
+    "verified": "الصفحة موجودة بتاريخ 11 ديسمبر لكن الأرقام لم تُقرأ"
    },
    {
     "name": "The National — هجمات الخليج تمحو تعافي الإمدادات وإنتاج السعودية والإمارات يتراجع (بالإنجليزية)",
@@ -3413,7 +3423,9 @@
     "name": "وكالة أنباء البحرين — مجلس إدارة هيئة تنظيم سوق العمل يعقد اجتماعه الدوري",
     "url": "https://www.bna.bh/en/HMKingissuesdecrees50,51,52/LMRABoardofDirectorsholdsregularmeeting.aspx",
     "date": "12 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "12 ديسمبر 2026",
+    "verified": "تعذّر الفتح: الرابط فيه فواصل والأداة ترفضه، والحالة 403"
    },
    {
     "name": "صحيفة البلاد البحرينية — مجلس إدارة هيئة تنظيم سوق العمل يستعرض مستهدفات الاستراتيجية ومشاريع 2027",
