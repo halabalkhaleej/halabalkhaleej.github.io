@@ -507,7 +507,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <link rel="icon" href="favicon.png">
 <link rel="alternate" type="application/rss+xml" title="هلا بالخليج — RSS" href="feed.xml">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://fonts.gstatic.com"><link rel="dns-prefetch" href="https://translate.google.com"><link rel="stylesheet" href="style.css">
 {ga_tag}
 {extra_head}
 </head>
