@@ -790,7 +790,8 @@ def render_article(a, breaking, related):
             f' · ويكيميديا كومنز'
         )
     else:
-        fig_caption = esc(a["image_alt"])
+        # رسم تعبيري من إنتاج الموقع: النسبة لنا صريحة على الصفحة
+        fig_caption = esc(a["image_alt"]) + " — تصميم: هلا بالخليج"
 
     if a["country_key"] in COUNTRIES:
         country_chip = (f'<a class="chip country" href="{COUNTRIES[a["country_key"]]["file"]}">'
