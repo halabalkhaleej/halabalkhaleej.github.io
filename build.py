@@ -1467,6 +1467,44 @@ def main():
     except Exception as _e:
         print("pwa FAILED", _e)
 
+    # صفحة 404: GitHub Pages بيقدّم 404.html تلقائيًا لأي مسار غير موجود
+    _nf = (
+        '<div class="wrap"><div class="cbox" style="max-width:720px;margin:28px auto">'
+        '<h1 style="margin:0 0 10px">الصفحة غير موجودة</h1>'
+        '<p style="margin:0 0 14px">الرابط اللي فتحته مش موجود أو اتغيّر. '
+        'تقدر ترجع للصفحة الرئيسية أو تدخل على القسم اللي بتدور عليه من الروابط اللي تحت.</p>'
+        '<p style="margin:0 0 18px"><a class="btn" href="index.html" '
+        'style="display:inline-block;padding:12px 18px;border-radius:999px;'
+        'background:#c8a13a;color:#111;font-weight:700;text-decoration:none">الصفحة الرئيسية</a></p>'
+        '<h4 style="margin:0 0 8px">الأقسام</h4>'
+        '<ul style="line-height:2;margin:0 0 16px">'
+        '<li><a href="saudi.html">السعودية</a></li>'
+        '<li><a href="uae.html">الإمارات</a></li>'
+        '<li><a href="qatar.html">قطر</a></li>'
+        '<li><a href="oman.html">عُمان</a></li>'
+        '<li><a href="bahrain.html">البحرين</a></li>'
+        '<li><a href="kuwait.html">الكويت</a></li>'
+        '</ul>'
+        '<h4 style="margin:0 0 8px">روابط سريعة</h4>'
+        '<ul style="line-height:2;margin:0">'
+        '<li><a href="archive.html">أرشيف الأخبار</a></li>'
+        '<li><a href="search.html">ابحث في الموقع</a></li>'
+        '<li><a href="gold-sa.html">الذهب والعملات</a></li>'
+        '<li><a href="sections.html">كل الأقسام</a></li>'
+        '<li><a href="contact.html">اتصل بنا</a></li>'
+        '</ul></div></div>'
+    )
+    _top404 = SHELL_TOP.format(
+        title="الصفحة غير موجودة | هلا بالخليج",
+        desc="الصفحة المطلوبة غير موجودة على هلا بالخليج. روابط الأقسام والصفحة الرئيسية من هنا.",
+        breaking=breaking,
+        extra_head='<meta name="robots" content="noindex, follow">',
+        ga_tag=GA_TAG,
+    )
+    with open(os.path.join(HERE, "404.html"), "w", encoding="utf-8") as f:
+        f.write(_top404 + _nf + SHELL_FOOT)
+    print("built 404.html")
+
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
     for _k in COUNTRY_ORDER:
@@ -1488,10 +1526,13 @@ def main():
         except Exception:
             pass
     urls += [f"{SITE_URL}/{p}" for p in astro_pages if p not in _noindex]
+    # صفحات داخلية بلا قيمة في البحث (البحث والمفضلة): تفضل حية ومتاحة،
+    # لكن ما تنعرضش في خرائط الموقع
+    _out_of_sitemap = {f"{SITE_URL}/search.html", f"{SITE_URL}/favourites.html"}
     seen = set()
     uniq = []
     for u in urls:
-        if u in seen:
+        if u in seen or u in _out_of_sitemap:
             continue
         seen.add(u)
         uniq.append(u)
