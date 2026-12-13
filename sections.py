@@ -19,7 +19,20 @@ SECTIONS = [
         ],
     },
     {
-        "key": "transport", "name": "المواصلات والطرق", "file": "section-transport.html",
+        "key": "services", "name": "البنية والخدمات", "file": "section-services.html",
+        "members": ["transport", "infra", "environment", "health", "consumer"],
+        "lead": "المواصلات والطرق، والبنية التحتية، والبيئة، والصحة، وحماية المستهلك في دول الخليج: ما تعلنه الجهات الرسمية عن المشروعات والمراحل والتنبيهات، في صفحة واحدة بدل أقسام مفرّقة.",
+        "official": [
+            ("وزارة النقل والخدمات اللوجستية — السعودية", "https://www.mot.gov.sa/"),
+            ("وزارة الطاقة والبنية التحتية — الإمارات", "https://www.moei.gov.ae/"),
+            ("هيئة الطرق والمواصلات — دبي", "https://www.rta.ae/"),
+            ("وزارة البيئة والمياه والزراعة — السعودية", "https://www.mewa.gov.sa/"),
+            ("وزارة الصحة — السعودية", "https://www.moh.gov.sa/"),
+            ("الهيئة العامة للغذاء والدواء — السعودية", "https://www.sfda.gov.sa/"),
+        ],
+    },
+    {
+        "key": "transport", "retired": True, "name": "المواصلات والطرق", "file": "section-transport.html",
         "members": ["transport", "infra"],
         "lead": "مشاريع النقل والطرق والسكك الحديدية والموانئ في دول الخليج، مع ما تعلنه الجهات الرسمية عن المواعيد والمراحل.",
         "official": [
@@ -31,7 +44,7 @@ SECTIONS = [
         ],
     },
     {
-        "key": "health", "name": "الصحة والحياة اليومية", "file": "section-health.html",
+        "key": "health", "retired": True, "name": "الصحة والحياة اليومية", "file": "section-health.html",
         "members": ["health"],
         "lead": "إرشادات وتنبيهات صحية رسمية تخص المقيمين في دول الخليج، منشورة كما وردت عن الجهة التي أصدرتها.",
         "official": [
@@ -51,7 +64,7 @@ SECTIONS = [
         ],
     },
     {
-        "key": "consumer", "name": "دليل المستهلك والأسعار", "file": "section-consumer.html",
+        "key": "consumer", "retired": True, "name": "دليل المستهلك والأسعار", "file": "section-consumer.html",
         "members": ["consumer"],
         "lead": "ما يحتاجه المشتري في السعودية والإمارات وقطر وعُمان: قرارات حماية المستهلك، الضمان، الشروط المجحفة، وتحذيرات المنتجات. أسعار الذهب والعملات لها صفحاتها المستقلة ونربطها من هنا.",
         "official": [
@@ -60,7 +73,7 @@ SECTIONS = [
         ],
     },
     {
-        "key": "education", "name": "المنح والدراسة", "file": "section-education.html",
+        "key": "education", "retired": True, "name": "المنح والدراسة", "file": "section-education.html",
         "members": ["education"],
         "lead": "المنح والدراسة في الخليج: بوابات التقديم الرسمية للجامعات، وكل ما ننشره عن مواعيد التقديم لا يُكتب إلا بعد تأكيده من الجهة نفسها.",
         "official": [
@@ -71,7 +84,7 @@ SECTIONS = [
         "guide": "<b>لا ننشر موعد تقديم قبل أن تعلنه الجهة نفسها.</b> الصفحة دي بتجمع بوابات التقديم الرسمية للجامعات في الخليج، وكل منحة أو موعد نتحقق منه بمصدر رسمي ينزل كخبر مستقل في القسم. المواعيد المتداولة على مواقع غير رسمية مش بنعيد نشرها.",
     },
     {
-        "key": "environment", "name": "البيئة والاستدامة", "file": "section-environment.html",
+        "key": "environment", "retired": True, "name": "البيئة والاستدامة", "file": "section-environment.html",
         "members": ["environment"],
         "lead": "البيئة والاستدامة في الخليج: المحميات والحياة البرية، الطاقة المتجددة، وجودة الهواء، وما تعلنه الجهات الرسمية عن مشاريعها البيئية.",
         "official": [
@@ -80,7 +93,7 @@ SECTIONS = [
         ],
     },
     {
-        "key": "history", "name": "تاريخ وحضارة الخليج", "file": "section-history.html",
+        "key": "history", "retired": True, "name": "تاريخ وحضارة الخليج", "file": "section-history.html",
         "members": ["heritage", "tourism"],
         "lead": "تاريخ وحضارة دول الخليج: اكتشافات أثرية، مواقع تاريخية، ومدن لها صفحاتها المستقلة على الموقع.",
         "official": [
@@ -147,6 +160,21 @@ FILTER_JS = """<script>
 </script>"""
 
 
+def stub_body(sec, articles):
+    """صفحة قسم مسحوب من الفهرس: تبقى حية بلا 404، وتوجّه القارئ إلى الصفحة الجامعة."""
+    tgt = next((x for x in SECTIONS if not x.get("retired") and sec["key"] in x.get("members", [])), None)
+    if tgt:
+        line = (f'هذا القسم أُدمج في <a href="{tgt["file"]}">{esc(tgt["name"])}</a> '
+                f'حتى لا يبقى قسم بصفحة واحدة. الأخبار المنشورة فيه معروضة هناك كاملة.')
+    else:
+        line = 'لم يُنشر في هذا القسم أي خبر حتى الآن، ولن تُنشر فيه أخبار من أجل ملء الصفحة.'
+    return (f'<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="sections.html">الأقسام</a> ‹ '
+            f'<span>{esc(sec["name"])}</span></p>'
+            f'<h1 class="astro-h1">{esc(sec["name"])}</h1>'
+            f'<div class="astro-note">{line}</div>'
+            f'<p class="astro-line"><a href="sections.html">كل أقسام الموقع</a></p>')
+
+
 def section_body(sec, articles):
     rows = rows_for(sec, articles)
     if rows:
@@ -158,7 +186,7 @@ def section_body(sec, articles):
     offs = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(n)}</a></li>'
                    for n, u in sec["official"])
     others = "".join(f'<li><a href="{s["file"]}">{esc(s["name"])}</a></li>'
-                     for s in SECTIONS if s["key"] != sec["key"])
+                     for s in SECTIONS if s["key"] != sec["key"] and not s.get("retired"))
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="sections.html">الأقسام</a> ‹ <span>{esc(sec["name"])}</span></p>
 <h1 class="astro-h1">{esc(sec["name"])}</h1>
 <p class="astro-lead">{esc(sec["lead"])}</p>
@@ -176,6 +204,8 @@ def section_body(sec, articles):
 def index_body(articles):
     blocks = []
     for s in SECTIONS:
+        if s.get("retired"):
+            continue
         n = len(rows_for(s, articles))
         blocks.append(f'<div class="cbox"><h3><a href="{s["file"]}">{esc(s["name"])}</a></h3>'
                       f'<p>{esc(s["lead"])}</p><p class="astro-line">{n} خبرًا منشورًا</p></div>')
@@ -224,6 +254,10 @@ def build(articles, breaking=""):
     pages = []
     for s in SECTIONS:
         n = len(rows_for(s, articles))
+        if s.get("retired"):
+            pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"],
+                              stub_body(s, articles), breaking, noindex=True))
+            continue
         # قسم بأقل من 5 أخبار: مقدمة تحريرية حقيقية + استبعاد مؤقت من الفهرس
         pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"],
                           section_body(s, articles), breaking, noindex=(n < 5)))
