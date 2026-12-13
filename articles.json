@@ -917,19 +917,25 @@
     "name": "Al Jazeera",
     "url": "https://www.aljazeera.net/ebusiness/2026/12/9/%d8%a7%d9%84%d8%a8%d9%86%d9%88%d9%83-%d8%a7%d9%84%d9%85%d8%b1%d9%83%d8%b2%d9%8a%d8%a9-%d8%a7%d9%84%d8%ae%d9%84%d9%8a%d8%ac%d9%8a%d8%a9-%d8%aa%d8%b1%d9%81%d8%b9-%d8%a3%d8%b3%d8%b9%d8%a7%d8%b1",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: الستة بنوك (السعودية والإمارات وقطر والبحرين وعُمان 25 نقطة، والكويت 50)، والأرقام كلها: السعودية 4.75% و4.25%، الإمارات 4.15%، قطر 4.35% و4.85% و4.60%، البحرين 4.75%، عُمان 4.75%، الكويت 4%"
    },
    {
     "name": "مصرف قطر المركزي — عبر The Peninsula",
     "url": "https://thepeninsulaqatar.com/article/09/12/2026/qatar-central-bank-increases-interest-rates",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان مصرف قطر المركزي يطابق: الإيداع 4.35% والإقراض 4.85% والريبو 4.60% اعتبارًا من الخميس 10 ديسمبر"
    },
    {
     "name": "البنك المركزي العُماني — عبر Times of Oman",
     "url": "https://timesofoman.com/article/180188-central-bank-of-oman-raises-repo-rate-by-25-basis-points",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان البنك المركزي العُماني يطابق: رفع الريبو من 4.50% إلى 4.75% اعتبارًا من 10 ديسمبر"
    },
    {
     "name": "Argaam — قرار البنك المركزي السعودي",
@@ -1254,16 +1260,28 @@
   ],
   "sources": [
    {
+    "name": "وزارة الخارجية القطرية — رسالتان متطابقتان إلى الأمم المتحدة ومجلس الأمن بشأن استهداف ناقلة أم صلال",
+    "url": "https://mofa.gov.qa/en/qatar/latest-articles/latest-news/details/2026/12/08/qatar-sends-two-identical-letters-to-un--unsc-over-iran%27s-targeting-of-lng-carrier-umm-slal",
+    "date": "8 ديسمبر 2026",
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "نص الرسالتين يطابق: إدانة بأشد العبارات، وصف الاستهداف عملًا عدائيًا وانتهاكًا للقانون الدولي وميثاق الأمم المتحدة وتهديدًا لأمن الملاحة والتجارة وإمدادات الطاقة، ومطالبة إيران بوقف الأعمال العدائية، وتحفظ قطر بحقها في اتخاذ التدابير اللازمة"
+   },
+   {
     "name": "Gulf News",
     "url": "https://gulfnews.com/world/mena/middle-east-war-7-things-uae-residents-need-to-know-today-december-9-1.500776644",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "صفحة تجميع يومية تنقل: بيان ناقلات (جسم غير محدد الاثنين، لا إصابات بين الطاقم)، وشكوى قطر إلى الأمم المتحدة، ونفي وكالة تسنيم — الوقائع مطابقة لكن المصدر تجميعي وليس مقالًا مخصصًا"
    },
    {
     "name": "The Peninsula (عن وكالة الأنباء القطرية) — بيان الخارجية التركية",
     "url": "https://thepeninsulaqatar.com/article/09/12/2026/turkish-foreign-ministry-says-targeting-qatari-gas-carrier-umm-slal-extremely-grave-hostile-act",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان الخارجية التركية يطابق: عمل عدائي بالغ الخطورة، مخالف للقانون الدولي وميثاق الأمم المتحدة، تهديد لحرية الملاحة وأمن إمدادات الطاقة، ودعم سيادة قطر وأمنها"
    }
   ],
   "published": "2026-12-09T19:50:00+02:00",
@@ -1614,7 +1632,9 @@
     "name": "وكالة أنباء الإمارات (وام)",
     "url": "https://www.wam.ae/ar/article/c3ny5w8-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-%D9%84%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%88%D8%BA%D8%B1%D8%A7%D9%8A%D8%B3%D9%83%D9%8A%D9%84-%D9%8A%D8%B7%D9%84%D9%82%D8%A7%D9%86-%D8%A3%D9%88%D9%84",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان السوق عبر وام يطابق: إدراج GBTC وETHE مزدوجًا مع بورصة نيويورك، ارتفاع عدد الصناديق إلى 30، والإدراج في سوق منظم بمعايير الشفافية والرقابة وحماية المستثمرين"
    },
    {
     "name": "الاتحاد",
@@ -1710,13 +1730,17 @@
     "name": "وكالة أنباء الإمارات (وام)",
     "url": "https://www.wam.ae/ar/article/c3ny5mu-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B9%D8%AA%D8%B2%D9%85-%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D8%A3%D9%83%D8%AB%D8%B1-600-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D8%A7%D9%84%D9%88%D9%86-%D9%8A%D9%88%D9%85%D9%8A%D8%A7",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "تصريحات الوزير عبر وام تطابق: أكثر من 600 مليون جالون يوميًا في خمس سنوات، نحو ثلث القدرات الحالية 1.872 مليار جالون، مشاركة القطاع الخاص والمناقصات، محطات أكبر على الساحل الشرقي، والتغذية المتبادلة بين الجهات"
    },
    {
     "name": "Economy Middle East",
     "url": "https://economymiddleeast.com/news/uae-to-add-600-million-gallons-daily-desalination-capacity-within-five-years-says-al-mazrouei/",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: 600 مليون جالون، 1.872 مليار جالون حاليًا، التوسع بمشاركة القطاع الخاص ومحطات أكبر على الساحل الشرقي"
    }
   ],
   "published": "2026-12-09T19:10:00+02:00",
@@ -2278,13 +2302,17 @@
     "name": "UNCDF — بيان إطلاق منصة سندات المياه (بالإنجليزية)",
     "url": "https://www.uncdf.org/article/9388/un-capital-development-fund-led-coalition-brings-bankable-water-infrastructure-investments-to-market",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان الإطلاق يطابق: منصة AquaBonds Exchange، 2.5 إلى 3.5 مليارات دولار، 30 إلى 40 دولة، وقائمة التحالف كاملة (بنك أبوظبي الأول، صندوق المناخ الأخضر، يونيسف، نيباد، ستاندرد بنك، غوارانتكو، TDB، DBSA، كردب، بورصة نيروبي)، و114 مليار دولار لم يُخصص منها سوى 3.5% للجهات المحلية"
    },
    {
     "name": "موقع 24 — إطلاق المنصة في مؤتمر المياه بأبوظبي",
     "url": "https://www.24.ae/article/972891/",
     "date": "10 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: 2.5 إلى 3.5 مليارات دولار، 30 إلى 40 دولة، إطلاق المنصة في مؤتمر الأمم المتحدة للمياه بأبوظبي"
    }
   ],
   "published": "2026-12-10T19:00:00+02:00",
@@ -2915,13 +2943,17 @@
     "name": "Fitch Ratings — تعديل النظرة المستقبلية لشركتين عُمانيتين للنفط والغاز إلى إيجابية (بالإنجليزية)",
     "url": "https://www.fitchratings.com/research/corporate-finance/fitch-revises-outlooks-on-2-oil-gas-omani-corporates-to-positive-on-sovereign-action-10-12-2026",
     "date": "10 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "إعلان الوكالة يطابق: تعديل النظرة إلى إيجابية من مستقرة وتأكيد التصنيف عند BBB- للشركتين، وأن القرار يتبع تعديل نظرة عُمان السيادية في 4 ديسمبر، والدرجة المستقلة لإنرجي عُمان bbb+"
    },
    {
     "name": "Oman Observer — فيتش ترفع نظرة إنرجي عُمان وأوكيو إلى إيجابية (بالإنجليزية)",
     "url": "https://www.omanobserver.om/article/1200999/business/economy/fitch-upgrades-outlooks-for-energy-oman-oq-to-positive",
     "date": "11 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: تعديل النظرة إلى إيجابية، تأكيد BBB-، الأهمية الاستراتيجية والارتباط الحكومي، والدرجة المستقلة bbb+ لإنرجي عُمان"
    }
   ],
   "published": "2026-12-11T20:25:00+02:00",
