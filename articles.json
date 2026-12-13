@@ -512,13 +512,17 @@
     "name": "وكالة أنباء الإمارات (وام)",
     "url": "https://www.wam.ae/ar/article/c3ny5w5-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A-%D8%B4%D8%A3%D9%86-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "البيان الرسمي يطابق: المرسوم بقانون، الآلية والموافقات المسبقة، موافقة مجلس الوزراء وتشريع محلي لتحديد المنطقتين والجهة القضائية، حفظ الصفة القانونية وحماية المراكز القائمة"
    },
    {
     "name": "البيان",
     "url": "https://www.albayan.ae/economy/business/uae-economy/1570552",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: نفس أحكام المرسوم تفصيلًا (الموافقة المسبقة، التشريع المحلي، الاختصاص القضائي، عدم منح مزايا المناطق المالية)"
    },
    {
     "name": "الإمارات اليوم",
@@ -1029,13 +1033,17 @@
     "name": "هيئة الأوراق المالية والسلع — بيان الإطلاق",
     "url": "https://www.uaecma.gov.ae/en/media-center/news/9/12/2026/cma-announces-the-launch-of-ftse-uae-securities-general-market-index-series",
     "date": "9 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان الهيئة يطابق: مؤشر فوتسي الإمارات العام مرجعًا وطنيًا موحدًا، أوزان معدلة بالأسهم الحرة، بيانات تاريخية من 3 يناير 2010، نشر فوري، 11 مؤشرًا قطاعيًا بـICB، وتصريح العوضي بمضاعفة الأصول المُدارة ثلاث مرات في خمس سنوات"
    },
    {
     "name": "Khaleej Times",
     "url": "https://www.khaleejtimes.com/business/uae-launches-unified-stock-market-index-covering-adx-and-dfm",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: فوتسي راسل التابعة لمجموعة بورصة لندن، 11 مؤشرًا قطاعيًا، استهداف مضاعفة الأصول في المنتجات المتتبعة ثلاث مرات"
    }
   ],
   "published": "2026-12-09T20:50:00+02:00",
@@ -1365,19 +1373,25 @@
     "name": "وزارة الداخلية — سلطنة عُمان",
     "url": "https://www.moi.gov.om/ar-om/news/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9-%D9%8A%D9%84%D8%AA%D9%82%D9%8A-%D8%A8%D8%A7%D9%84%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D9%84%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8%D9%80%D8%A7%D8%AA-%D9%88%D9%8A%D8%B1%D8%B9%D9%89-%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB-%D9%85%D9%86-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A3%D9%86%D8%AA%D8%AE%D8%A8-20261207112909370",
     "date": "7 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان الوزارة يطابق: إطلاق الإصدار الثالث من تطبيق أنتخب، جواز السفر المقروء آليًا مع البطاقة الشخصية، الذكاء الاصطناعي للتحقق من الصورة، خصائص النفاذية الرقمية"
    },
    {
     "name": "Gulf News",
     "url": "https://gulfnews.com/world/gulf/oman/oman-launches-upgraded-digital-voting-app-ahead-of-municipal-council-elections-1.500774323",
     "date": "7 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: 763 مرشحًا بينهم 15 امرأة، و722170 ناخبًا بينهم 356562 امرأة، و21221 ناخبًا جديدًا"
    },
    {
     "name": "Oman Observer",
     "url": "https://www.omanobserver.om/article/1200819/oman/interior-minister-launches-third-version-of-antakhib-voting-app",
     "date": "7 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق مع بيان وكالة الأنباء العُمانية: تصريح الشعيثاني، والسعدي عن NFC والربط ببيانات شرطة عُمان السلطانية، وبداية التحول 2019 وتطبيق 2022، ويوما التصويت 20 و27 ديسمبر"
    }
   ],
   "published": "2026-12-09T19:40:00+02:00",
@@ -1481,13 +1495,17 @@
     "name": "The Peninsula (عن وكالة الأنباء القطرية)",
     "url": "https://thepeninsulaqatar.com/article/05/12/2026/doha-declaration-on-protection-of-mediation-in-armed-conflict-adopted-foreign-ministry",
     "date": "5 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان الخارجية عبر قنا يطابق: اجتماع 4 ديسمبر في الدوحة بتنظيم قطري مع فنلندا وتركيا، 72 دولة و4 منظمات، ترأس الخليفي وفد قطر، وأن الهدف ليس إنشاء التزامات قانونية جديدة بل تأكيد مبادئ قائمة، وبقاء باب الانضمام مفتوحًا"
    },
    {
     "name": "The Daily Star (بنغلاديش)",
     "url": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/doha-declaration-dhaka-stresses-early-mediation-avert-armed-conflicts-4353731",
     "date": "6 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: تصريح وزير الدولة للخارجية البنغالي همايون كبير عن بدء الوساطة قبل تصاعد الخلافات"
    }
   ],
   "published": "2026-12-09T19:30:00+02:00",
@@ -1649,7 +1667,9 @@
     "name": "Gulf News",
     "url": "https://gulfnews.com/uae/government/mohammed-bin-rashid-announces-dh250-million-in-global-water-initiatives-to-benefit-85-million-people-1.500776682",
     "date": "9 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: 250 مليون درهم عبر مبادرات محمد بن راشد العالمية، 8.5 مليون إنسان في 14 دولة، اقتباسا محمد بن راشد والقرقاوي، مؤتمر الأمم المتحدة للمياه 2026 في أبوظبي، و2.2 مليار بلا مياه آمنة و2.4 مليار في دول شح و6.7 تريليون دولار"
    }
   ],
   "published": "2026-12-09T19:15:00+02:00",
@@ -3006,19 +3026,25 @@
     "name": "وكالة أنباء الإمارات — حكومة الإمارات تصدر مرسومًا بقانون اتحادي بتعديل أحكام الإجراءات الضريبية",
     "url": "https://www.wam.ae/ar/article/c3p50x7-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AF%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%B5%D8%AF%D8%B1-%D9%85%D8%B1%D8%B3%D9%88%D9%85%D8%A7-%D8%A8%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF%D9%8A",
     "date": "11 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: المهلة الزمنية والتصريح الطوعي والأدلة والجوهر قبل الشكل وتحريك الدعوى الجزائية والتدابير التحفظية. ملاحظة: واس يذكر النفاذ من 10 نوفمبر ووزارة المالية تذكر 15 نوفمبر — المقال لا يذكر تاريخ النفاذ فلا تعارض داخله"
    },
    {
     "name": "وزارة المالية الإماراتية — تعديلات على قانون الإجراءات الضريبية لتعزيز الكفاءة واليقين الضريبي",
     "url": "https://mof.gov.ae/ar/news/ministry-of-finance-announces-amendments-to-tax-procedures-law-to-enhance-efficiency-and-tax-certainty/",
     "date": "11 ديسمبر 2026",
-    "official": true
+    "official": true,
+    "checked": "13 ديسمبر 2026",
+    "verified": "بيان الوزارة يطابق: أولوية الجوهر على الشكل، تعديل نطاق التصريح الطوعي، مهلة ستة أشهر لتعديل التقييم التقديري، قبول أدلة لم تُقدم أثناء التدقيق، تنظيم الموافقات للدخول والتدابير التحفظية، تحصيل المستحقات والتنفيذ القضائي، تسوية الغرامات قبل الحكم النهائي"
    },
    {
     "name": "Gulf News — الإمارات تعدل قانون الإجراءات الضريبية (بالإنجليزية)",
     "url": "https://gulfnews.com/uae/uae-amends-tax-procedures-law-to-boost-compliance-simplify-audits-1.500780042",
     "date": "11 ديسمبر 2026",
-    "official": false
+    "official": false,
+    "checked": "13 ديسمبر 2026",
+    "verified": "يطابق: عشرة تغييرات منها إطار تقاسم إيرادات نظام الفوترة الإلكترونية وتنظيم بدء الإجراءات الجزائية"
    }
   ],
   "published": "2026-12-11T21:05:00+02:00",
