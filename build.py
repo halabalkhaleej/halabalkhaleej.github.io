@@ -629,31 +629,90 @@ def nt(text):
     return _NT_RE.sub(lambda m: f'<span class="notranslate" translate="no">{m.group(1)}</span>', text)
 
 
-def seo_title(text, brand=" — هلا بالخليج", limit=65):
-    """يقص عنوان وسم title عند حد الكلمات بدون تغيير عنوان الصفحة الظاهر."""
-    t = text.strip()
-    full = t + brand
-    if len(full) <= limit:
-        return full
-    room = limit - len(brand) - 1
-    if room < 20:
-        room = limit
-        brand = ""
-    cut = t[:room]
-    if " " in cut:
-        cut = cut[:cut.rfind(" ")]
-    cut = cut.rstrip("،,.،؛:- ")
-    return cut + "…" + brand
+_TRAIL_STOP = set("""من في على إلى عن مع أن إن التي الذي الذين ما لا و أو ثم قد كما بعد قبل
+خلال بين لدى نحو ضد حتى منذ هو هي هم بن آل أبو هذا هذه تلك عند حول دون سوى غير""".split())
+
+
+def _clean_cut(t, room):
+    """يقص عند علامة وقف طبيعية أو عند حد كلمة، ولا ينتهي بنقاط حذف ولا بكلمة
+    وظيفية معلّقة (من/في/بن/التي…) ولا داخل كلمة أو اسم."""
+    t = " ".join(str(t).split())
+    if len(t) <= room:
+        return t
+    win = t[:room + 1]
+    best = -1
+    for b in ("، ", ": ", "؛ ", " – ", ".. ", ". "):
+        p = win.rfind(b)
+        if p > best and p >= int(room * 0.45):
+            best = p
+    if best > 0:
+        return win[:best].rstrip(" ،:؛–.")
+    cut = win[:win.rfind(" ")] if " " in win else win
+    words = cut.split()
+    # تفضيل القطع قبل جملة معطوفة تبدأ بـ«و» — أقرب إلى جملة كاملة
+    if len(words) > 4:
+        for j in range(len(words) - 1, 2, -1):
+            w = words[j]
+            if w.startswith("و") and len(w) > 4 and j >= int(len(words) * 0.55):
+                words = words[:j]
+                break
+    # لا ننتهي برقم معلّق ولا بكلمة وظيفية تحتاج تكملة
+    while words and (words[-1] in _TRAIL_STOP or re.fullmatch(r"[\d.,%]+", words[-1])):
+        words.pop()
+    out = " ".join(words).rstrip(" ،:؛–.,")
+    return out or cut
+
+
+def seo_title(text, brand=" — هلا بالخليج", limit=65, wide=72):
+    """عنوان وسم title: العنوان كاملًا إن أمكن، وإلا العنوان وحده بلا علامة الموقع،
+    وإلا قصّ نظيف عند حد كلمة أو علامة وقف — بلا نقاط حذف أبدًا.
+    عنوان الصفحة الظاهر (h1) لا يتغيّر."""
+    t = " ".join(str(text).strip().split())
+    if len(t) + len(brand) <= limit:
+        return t + brand
+    if len(t) <= wide:
+        return t
+    return _clean_cut(t, wide)
+
 
 def seo_desc(text, limit=158):
-    """يقص وصف الميتا عند حد الكلمات بدون تغيير الوصف الظاهر في الصفحة."""
-    t = " ".join(str(text).split())
-    if len(t) <= limit:
-        return t
-    cut = t[:limit]
-    if " " in cut:
-        cut = cut[:cut.rfind(" ")]
-    return cut.rstrip("،,.؛:- ") + "…"
+    """وصف الميتا: قصّ نظيف عند حد جملة أو كلمة، بلا نقاط حذف."""
+    return _clean_cut(" ".join(str(text).split()), limit)
+
+
+CTX_NAMES = {"sa": "السعودية", "ae": "الإمارات", "qa": "قطر", "om": "عُمان", "kw": "الكويت", "bh": "البحرين"}
+CTX_CUR = {"sa": "الريال السعودي", "ae": "الدرهم الإماراتي", "qa": "الريال القطري",
+           "om": "الريال العُماني", "kw": "الدينار الكويتي", "bh": "الدينار البحريني"}
+CTX_HOL = ("sa", "ae", "qa", "om")      # صفحات العطلات المتاحة
+CTX_SAL = ("sa", "ae", "qa", "om")      # بيانات حاسبة الراتب المتاحة
+
+
+def context_links(a):
+    """روابط سياقية داخل متن الخبر حسب بلد الخبر وقسمه، بنص البحث الذي يكتبه القارئ."""
+    cc = a.get("country_key", "")
+    name = CTX_NAMES.get(cc)
+    if not name:
+        # أخبار الخليج المجمّعة: روابط خليجية عامة بدل صفحات بلد واحد
+        if cc != "gcc":
+            return ""
+        items = [("gold-compare.html", "مقارنة أسعار الذهب في دول الخليج"),
+                 ("calc-currency.html", "أسعار العملات في دول الخليج اليوم")]
+        if a.get("section_key") in ("economy", "markets"):
+            items.append(("calc-zakat.html", "حاسبة الزكاة"))
+        links = " · ".join(f'<a href="{u}">{esc(t)}</a>' for u, t in items)
+        return f'<p class="reltopics"><b>خدمات وأسعار مرتبطة:</b> {links}</p>'
+
+    items = [(f"gold-{cc}.html", f"سعر الذهب في {name} اليوم"),
+             ("calc-currency.html", f"سعر الدولار مقابل {CTX_CUR[cc]} اليوم")]
+    if cc in CTX_HOL:
+        items.append((f"holidays-{cc}.html", f"العطلات الرسمية في {name} 2026"))
+    if a.get("section_key") in ("economy", "markets"):
+        items.append(("calc-end-of-service.html", f"حاسبة نهاية الخدمة في {name}"))
+        if cc in CTX_SAL:
+            items.append(("calc-net-salary.html", f"حاسبة الراتب الصافي في {name}"))
+        items.append(("calc-zakat.html", "حاسبة الزكاة"))
+    links = " · ".join(f'<a href="{u}">{esc(t)}</a>' for u, t in items)
+    return f'<p class="reltopics"><b>خدمات وأسعار مرتبطة:</b> {links}</p>'
 
 def render_article(a, breaking, related):
     fav_btn = ('<p class="favwrap"><button id="favbtn" class="favbtn" data-u="article-' + a["slug"] +
@@ -668,6 +727,8 @@ def render_article(a, breaking, related):
         )
     body = []
     body.append(f'<p class="lead">{esc(a["lead"])}</p>')
+    _pcount = 0
+    _ctx_done = False
     inline_done = False
     mid_done = False
     for h2, key in (("التفاصيل", "details"), ("الخلفية", "background"), ("أثر الخبر", "impact")):
@@ -680,6 +741,12 @@ def render_article(a, breaking, related):
         body.append(f'<h2>{h2}</h2>')
         for i, p in enumerate(paras):
             body.append(f"<p>{esc(p)}</p>")
+            _pcount += 1
+            if _pcount == 2 and not _ctx_done:
+                _ctx = context_links(a)
+                if _ctx:
+                    body.append(_ctx)
+                _ctx_done = True
             if key == "details" and i == 1:
                 body.append(ad_slot("article-inline"))
                 inline_done = True
@@ -722,7 +789,7 @@ def render_article(a, breaking, related):
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
         "url": page_url,
         "headline": a["title"],
-        "description": seo_desc(a["dek"]),
+        "description": seo_desc(a.get("seo_desc") or a["dek"]),
         "image": [image_obj],
         "datePublished": a["published"],
         "dateModified": a["updated"],
@@ -757,7 +824,7 @@ def render_article(a, breaking, related):
         f'<meta property="og:locale" content="ar_AR">'
         f'<meta property="og:url" content="{esc(page_url)}">'
         f'<meta property="og:title" content="{esc(a["title"])}">'
-        f'<meta property="og:description" content="{esc(seo_desc(a["dek"]))}">'
+        f'<meta property="og:description" content="{esc(seo_desc(a.get("seo_desc") or a["dek"]))}">'
         f'<meta property="og:image" content="{esc(img_url)}">'
         f'<meta property="og:image:width" content="1200">'
         f'<meta property="og:image:height" content="675">'
@@ -767,14 +834,14 @@ def render_article(a, breaking, related):
         f'<meta property="article:section" content="{esc(a["section"])}">'
         f'<meta name="twitter:card" content="summary_large_image">'
         f'<meta name="twitter:title" content="{esc(a["title"])}">'
-        f'<meta name="twitter:description" content="{esc(seo_desc(a["dek"]))}">'
+        f'<meta name="twitter:description" content="{esc(seo_desc(a.get("seo_desc") or a["dek"]))}">'
         f'<meta name="twitter:image" content="{esc(img_url)}">'
         f'<meta name="twitter:image:alt" content="{esc(a["image_alt"])}">'
         f'<script type="application/ld+json">{ld_json}</script>'
     )
     top = SHELL_TOP.format(
-        title=esc(seo_title(a["title"])),
-        desc=esc(seo_desc(a["dek"])),
+        title=esc(seo_title(a.get("seo_title") or a["title"])),
+        desc=esc(seo_desc(a.get("seo_desc") or a["dek"])),
         breaking=breaking,
         extra_head=extra,
         ga_tag=GA_TAG,
@@ -1320,13 +1387,7 @@ def normalize_seo():
     brand_div = ('<div class="brandname"><a href="index.html">هلا بالخليج</a></div>')
 
     def _trim(text, limit):
-        t = " ".join(str(text).split())
-        if len(t) <= limit:
-            return t
-        cut = t[:limit]
-        if " " in cut:
-            cut = cut[:cut.rfind(" ")]
-        return cut.rstrip("،,.؛:- ") + "…"
+        return _clean_cut(text, limit)
 
     fixed = 0
     for path in sorted(glob.glob(os.path.join(HERE, "*.html"))):

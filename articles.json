@@ -296,7 +296,8 @@
     3295
    ],
    "title": "File:Riyadh Metro - innoTrans 2016.jpg"
-  }
+  },
+  "seo_title": "سكة حديد دول الخليج تستهدف التشغيل الكامل في 2030"
  },
  {
   "slug": "sa-incense-hail",
@@ -547,7 +548,8 @@
   "topics": [
    "uae-markets",
    "uae-development"
-  ]
+  ],
+  "seo_title": "المناطق الحرة غير المالية تطبق تشريعات المناطق المالية"
  },
  {
   "slug": "ae-gargash-gcc-trust",
@@ -621,7 +623,8 @@
   },
   "topics": [
    "gulf-security"
-  ]
+  ],
+  "seo_title": "قرقاش يدعو لإعادة بناء الثقة داخل منظومة الخليج"
  },
  {
   "slug": "gcc-iraq-security-initiative",
@@ -779,7 +782,8 @@
   "topics": [
    "hormuz",
    "gulf-security"
-  ]
+  ],
+  "seo_title": "التحالف يعترض صاروخ كروز ومسيّرتين باتجاه السعودية"
  },
  {
   "slug": "ae-seniors-authority",
@@ -839,7 +843,8 @@
   "stat_caption": "الفئة التي تستهدفها الهيئة الجديدة",
   "topics": [
    "uae-development"
-  ]
+  ],
+  "seo_title": "قانون إماراتي بإنشاء هيئة تمكين كبار المواطنين في أبوظبي"
  },
  {
   "slug": "qa-budget-2027",
@@ -899,7 +904,9 @@
   "stat_caption": "إيرادات متوقعة في موازنة 2027",
   "topics": [
    "gulf-economy"
-  ]
+  ],
+  "seo_title": "ميزانية قطر 2027: إيرادات 189 مليار وعجز 19.7 مليار",
+  "seo_desc": "أقرّت قطر ميزانية 2027 بإيرادات 189 مليار ريال ومصروفات 208.7 مليار، وعجز 19.7 مليار تغطيه أدوات دين داخلية وخارجية، على أساس سعر نفط 60 دولاراً."
  },
  {
   "slug": "gcc-rate-hike",
@@ -1022,7 +1029,8 @@
   "topics": [
    "saudi-vision",
    "energy-transition"
-  ]
+  ],
+  "seo_title": "وستنغهاوس تقدّم عرضاً لمفاعلين AP1000 في السعودية"
  },
  {
   "slug": "ae-unified-market-index",
@@ -1551,7 +1559,8 @@
   "topics": [
    "qatar-diplomacy",
    "gulf-security"
-  ]
+  ],
+  "seo_title": "إعلان الدوحة لحماية الوساطة يحظى بدعم 72 دولة"
  },
  {
   "slug": "qa-netherlands-state-visit",
@@ -1720,7 +1729,8 @@
   "stat_caption": "مياه لـ8.5 مليون إنسان",
   "topics": [
    "uae-development"
-  ]
+  ],
+  "seo_title": "محمد بن راشد يعلن 250 مليون درهم لمشاريع مياه في 14 دولة"
  },
  {
   "slug": "ae-desalination-capacity",
@@ -1785,7 +1795,8 @@
   "topics": [
    "energy-transition",
    "uae-development"
-  ]
+  ],
+  "seo_title": "الإمارات تعتزم إضافة أكثر من 600 مليون جالون يومياً"
  },
  {
   "slug": "sa-hail-tourism",
@@ -1896,7 +1907,8 @@
   "stat_caption": "مستهدف من القطاع الخاص في 5 سنوات",
   "topics": [
    "saudi-vision"
-  ]
+  ],
+  "seo_title": "الموانئ والخدمات اللوجستية العالمية تستهدف أكثر من 50 مليار ريال"
  },
  {
   "slug": "sa-fixed-investment-q3",
@@ -1946,7 +1958,8 @@
   "topics": [
    "saudi-vision",
    "gulf-economy"
-  ]
+  ],
+  "seo_title": "الاستثمار الثابت في السعودية يرتفع 3.9% في الربع الثالث"
  },
  {
   "slug": "gcc-hormuz-oman-fees",
@@ -2076,7 +2089,8 @@
     928
    ],
    "title": "File:Ministry of Finance, Riyadh, Saudi Arabia.JPG"
-  }
+  },
+  "seo_title": "مجلس الوزراء يقرّ ميزانية 2027 بإنفاق 1.392 تريليون ريال"
  },
  {
   "slug": "ae-dubai-south-mro",
@@ -2282,7 +2296,8 @@
     6820,
     4448
    ]
-  }
+  },
+  "seo_title": "عُمان تضيف حقوق النفط إلى اتفاقية الامتياز 62"
  },
  {
   "slug": "ae-aquabonds-water-platform",
@@ -2337,7 +2352,8 @@
   "topics": [
    "uae-development",
    "gulf-economy"
-  ]
+  ],
+  "seo_title": "أبوظبي تطلق منصة عالمية لجذب 3.5 مليارات دولار"
  },
  {
   "slug": "gcc-hafeet-rail-60",
@@ -2509,7 +2525,8 @@
   "stat_caption": "ديسمبر موعد قمة العشرين في ميامي",
   "topics": [
    "gulf-security"
-  ]
+  ],
+  "seo_title": "ولي العهد يلغي زيارة إيطاليا واليونان وقمة العشرين"
  },
  {
   "slug": "ae-dfm-21-year-high",
@@ -2798,7 +2815,8 @@
   "topics": [
    "gulf-economy",
    "hormuz"
-  ]
+  ],
+  "seo_title": "وكالة الطاقة الدولية تخفض توقعات إمدادات 2027"
  },
  {
   "slug": "sa-houthis-jeddah-port-warning",
@@ -3105,7 +3123,8 @@
   "topics": [
    "uae-markets",
    "gulf-economy"
-  ]
+  ],
+  "seo_title": "الإمارات تعدّل قانون الإجراءات الضريبية"
  },
  {
   "slug": "ae-abu-dhabi-driverless-fleet",
@@ -3171,7 +3190,8 @@
     1440
    ],
    "title": "File:Abu Dhabi - Corniche Road - طريق الكورنيش - panoramio.jpg"
-  }
+  },
+  "seo_title": "أبوظبي 400 مركبة ذاتية القيادة و3 ملايين كيلومتر"
  },
  {
   "slug": "qa-lopetegui-contract-ended",
@@ -3237,7 +3257,8 @@
     1280
    ],
    "title": "File:Julen Lopetegui Canada v Qatar 18 June 2026-057.jpg"
-  }
+  },
+  "seo_title": "اتحاد الكرة القطري ينهي عقد لوبيتيغي بالتراضي"
  },
  {
   "slug": "sa-riyadh-alert-missiles-intercepted",
@@ -3442,7 +3463,8 @@
   "visual": "app",
   "stat": "4 دقائق",
   "stat_caption": "زمن استجابة الدفاع المدني في دبي حاليًا",
-  "topics": []
+  "topics": [],
+  "seo_title": "دفاع مدني دبي يعرض 9 مساعدين بالذكاء الاصطناعي"
  },
  {
   "slug": "gcc-hormuz-tanker-attack-dec11",
@@ -3632,7 +3654,8 @@
    "page": "https://commons.wikimedia.org/wiki/File:Manama_Bahrain_Bay_02.jpg",
    "source": "Wikimedia Commons",
    "title": "File:Manama Bahrain Bay 02.jpg"
-  }
+  },
+  "seo_title": "البحرين تستعرض مشاريع سوق العمل لعام 2027"
  },
  {
   "slug": "kw-coops-boards-dissolved-2026",
@@ -3958,6 +3981,7 @@
   "stat_caption": "قيمة الصفقة المقترحة",
   "topics": [
    "gulf-economy"
-  ]
+  ],
+  "seo_title": "المملكة القابضة تبحث شراء 17% من بنك الرياض"
  }
 ]
