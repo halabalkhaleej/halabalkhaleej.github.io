@@ -1619,9 +1619,12 @@ def main():
             continue
         seen.add(u)
         uniq.append(u)
+    today = datetime.now().strftime("%Y-%m-%d")
+    _lm = {f'{SITE_URL}/article-{a["slug"]}.html': (a.get("updated") or a.get("published") or today)[:10]
+           for a in articles}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in uniq:
-        sm.append(f"<url><loc>{u}</loc></url>")
+        sm.append(f"<url><loc>{u}</loc><lastmod>{_lm.get(u, today)}</lastmod></url>")
     sm.append("</urlset>")
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm))
