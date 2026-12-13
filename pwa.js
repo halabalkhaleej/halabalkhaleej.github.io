@@ -45,6 +45,12 @@
       if (t === wrap || t.className === 'pwa-close') { wrap.setAttribute('hidden', ''); return; }
       if (t.dataset && t.dataset.theme) { lsSet(KEY_THEME, t.dataset.theme); applyTheme(); paintSeg(); }
       if (t.dataset && t.dataset.fs) { lsSet(KEY_FS, t.dataset.fs); applyFs(); paintSeg(); }
+      if (t.dataset && t.dataset.copy) {
+        var url = t.dataset.copy, done = function () { t.textContent = 'تم النسخ ✓'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(function () {});
+        }
+      }
     });
     function paintSeg() {
       wrap.querySelectorAll('[data-theme]').forEach(function (b) {
@@ -66,69 +72,122 @@
 
   // ---------- التثبيت
   var deferred = null;
-  var standalone = window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
+  var UA = navigator.userAgent || '';
 
   function isIOS() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    return /iPad|iPhone|iPod/.test(UA) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
-  function isSafari() {
-    return isIOS() && /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+  function isAndroid() { return /Android/i.test(UA); }
+  function isInApp() {
+    return /; wv\)|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|Snapchat|MicroMessenger|GSA\//i.test(UA);
   }
-  function showInstall() {
-    var b = document.getElementById('installbtn');
-    if (!b || standalone) return;
-    b.removeAttribute('hidden');
+  function installed() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+  }
+  function installBtns() {
+    return [].slice.call(document.querySelectorAll('[data-install]'));
+  }
+  function markInstalled() {
+    installBtns().forEach(function (b) {
+      b.classList.add('is-installed');
+      b.textContent = 'التطبيق مثبّت على جهازك ✓';
+      b.setAttribute('aria-disabled', 'true');
+    });
+    document.body.classList.add('pwa-standalone');
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    showInstall();
   });
   window.addEventListener('appinstalled', function () {
-    var b = document.getElementById('installbtn');
-    if (b) b.setAttribute('hidden', '');
     deferred = null;
+    markInstalled();
   });
 
-  function iosSheet() {
+  var G_SHARE = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4M6 12v7h12v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var G_PLUS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var G_BACK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var G_BOOK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+
+  function sheet(inner) {
     buildPanel();
     var w = document.getElementById('halapwa');
-    w.innerHTML = '<div class="pwa-card" role="dialog" aria-label="تثبيت التطبيق">' +
-      '<h3>تثبيت «هلا بالخليج» على الآيفون</h3>' +
-      '<ol class="pwa-steps"><li>افتح الموقع في متصفح سفاري.</li>' +
-      '<li>اضغط زر المشاركة (المربع مع السهم لأعلى).</li>' +
-      '<li>اختر «إضافة إلى الشاشة الرئيسية».</li>' +
-      '<li>اضغط «إضافة» — هيظهر التطبيق بأيقونته.</li></ol>' +
-      '<p class="pwa-note">التثبيت على الآيفون يدوي من سفاري، ولا يمكن لأي موقع تشغيله بضغطة واحدة.</p>' +
+    w.innerHTML = '<div class="pwa-card pwa-sheet" role="dialog" aria-modal="true" aria-label="تثبيت التطبيق">' + inner +
       '<button type="button" class="pwa-close">إغلاق</button></div>';
     w.removeAttribute('hidden');
   }
 
+  function iosSheet() {
+    sheet('<h3>تثبيت «هلا بالخليج» على الآيفون</h3>' +
+      '<div class="pwa-illus">' +
+      '<div class="pwa-mock"><div class="pwa-mockbar"><span class="pwa-glyph">' + G_BACK + '</span>' +
+      '<span class="pwa-glyph hl">' + G_SHARE + '</span><span class="pwa-glyph">' + G_BOOK + '</span></div>' +
+      '<span class="pwa-cap">١ — زر المشاركة في شريط سفاري تحت</span></div>' +
+      '<div class="pwa-mock"><div class="pwa-rowitem">نسخ الرابط</div>' +
+      '<div class="pwa-rowitem hl">' + G_PLUS + ' إضافة إلى الشاشة الرئيسية</div>' +
+      '<div class="pwa-rowitem">إضافة إلى المفضلة</div>' +
+      '<span class="pwa-cap">٢ — اختار «إضافة إلى الشاشة الرئيسية» وبعدها «إضافة»</span></div>' +
+      '</div>' +
+      '<p class="pwa-note">آيفون ما بيدعمش تثبيت بضغطة واحدة من الموقع. الخطوات دي بتتعمل مرة واحدة من سفاري، وبعدها الأيقونة تفضل على الشاشة الرئيسية. لو الموقع مفتوح من جوه تطبيق تاني، اختار «فتح في سفاري» الأول.</p>');
+  }
+
   function androidSheet() {
-    buildPanel();
-    var w = document.getElementById('halapwa');
-    w.innerHTML = '<div class="pwa-card" role="dialog" aria-label="تثبيت التطبيق">' +
-      '<h3>تثبيت «هلا بالخليج» على أندرويد</h3>' +
-      '<ol class="pwa-steps"><li>افتح الموقع في كروم.</li>' +
-      '<li>اضغط قائمة النقاط الثلاث أعلى المتصفح.</li>' +
-      '<li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol>' +
-      '<p class="pwa-note">لو الزر ما ظهرش تلقائيًا، استخدم قائمة المتصفح.</p>' +
-      '<button type="button" class="pwa-close">إغلاق</button></div>';
-    w.removeAttribute('hidden');
+    sheet('<h3>تثبيت «هلا بالخليج» على أندرويد</h3>' +
+      '<div class="pwa-illus"><div class="pwa-mock">' +
+      '<div class="pwa-rowitem">سجل التصفح</div>' +
+      '<div class="pwa-rowitem hl">' + G_PLUS + ' تثبيت التطبيق</div>' +
+      '<div class="pwa-rowitem">الإعدادات</div>' +
+      '<span class="pwa-cap">من قائمة النقاط الثلاث ⋮ أعلى كروم</span></div></div>' +
+      '<p class="pwa-note">لو ظهرت نافذة التثبيت من المتصفح، اضغط «تثبيت». ولو النافذة ما ظهرتش، يبقى التثبيت من قائمة المتصفح زي ما هو موضح.</p>');
+  }
+
+  function desktopSheet() {
+    sheet('<h3>تثبيت «هلا بالخليج» على الكمبيوتر</h3>' +
+      '<div class="pwa-illus"><div class="pwa-mock">' +
+      '<div class="pwa-rowitem">نسخ الرابط</div>' +
+      '<div class="pwa-rowitem hl">' + G_PLUS + ' تثبيت هلا بالخليج</div>' +
+      '<span class="pwa-cap">من قائمة ⋮ في كروم أو إيدج، أو أيقونة التثبيت في شريط العنوان</span></div></div>' +
+      '<p class="pwa-note">التطبيق بيفتح في نافذة مستقلة زي أي برنامج، والمقالات المحفوظة بتفتح من غير إنترنت.</p>');
+  }
+
+  function inAppSheet() {
+    sheet('<h3>افتح الموقع في المتصفح الأول</h3>' +
+      '<p class="pwa-note" style="margin-top:0">إنت فاتح الموقع من جوه تطبيق تاني (إنستجرام أو فيسبوك أو غيره). المتصفح اللي جوه التطبيقات ما بيدعمش تثبيت التطبيقات، فلازم تفتح الموقع في كروم أو سفاري.</p>' +
+      '<div class="pwa-illus"><div class="pwa-mock">' +
+      '<div class="pwa-rowitem hl">' + G_SHARE + ' فتح في المتصفح / Open in Chrome</div>' +
+      '<span class="pwa-cap">من قائمة التطبيق اللي إنت فيه، أو انسخ العنوان تحت</span></div></div>' +
+      '<button type="button" class="pwa-copy" data-copy="' + (location.origin || 'https://halabalkhaleej.github.io') + '">انسخ عنوان الموقع</button>');
+  }
+
+  function doPrompt() {
+    var d = deferred;
+    if (!d) { return false; }
+    deferred = null;
+    d.prompt();
+    d.userChoice.then(function (r) {
+      if (r && r.outcome === 'accepted') markInstalled();
+    }).catch(function () {});
+    return true;
+  }
+
+  function startInstall() {
+    // كل فرع لازم يشتغل جوه ضغطة المستخدم نفسها: prompt() ما بيشتغلش من setTimeout
+    if (installed()) { markInstalled(); return; }
+    if (isInApp()) { inAppSheet(); return; }
+    if (doPrompt()) { return; }
+    if (isIOS()) { iosSheet(); return; }
+    if (isAndroid()) { androidSheet(); return; }
+    desktopSheet();
   }
 
   document.addEventListener('click', function (ev) {
     var t = ev.target;
-    if (!t || !t.id) return;
-    if (t.id === 'installbtn') {
-      if (deferred) {
-        deferred.prompt();
-        deferred.userChoice.then(function () { deferred = null; });
-      } else if (isIOS()) { iosSheet(); }
-      else { androidSheet(); }
-    }
+    if (!t) return;
+    var hit = t.closest ? t.closest('[data-install]') : null;
+    if (hit) { ev.preventDefault(); startInstall(); return; }
     if (t.id === 'setbtn') { openPanel(); }
   });
 
@@ -224,8 +283,7 @@
     offlineBar(!navigator.onLine);
     window.addEventListener('offline', function () { offlineBar(true); });
     window.addEventListener('online', function () { offlineBar(false); });
-    if (standalone) document.body.classList.add('pwa-standalone');
-    if (isIOS() && isSafari()) showInstall();
+    if (installed()) markInstalled();
     paintSaveBtn();
     paintSavedList();
     window.addEventListener('online', function () {

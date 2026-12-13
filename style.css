@@ -294,7 +294,50 @@ html[data-theme="light"] .atable td{border-color:rgba(0,0,0,.08);color:#1E1E1E}
 .pwa-empty{color:#9C9C9C;font-size:13.5px;list-style:none}
 .pwa-date{color:#7C7C7C;font-size:12px;margin-inline-start:8px}
 body.pwa-standalone .top{display:none}
+body.pwa-standalone{padding-top:env(safe-area-inset-top,0px)}
 @media(max-width:760px){.pwabtn{font-size:12.5px;padding:6px 10px}}
+/* ---------- تطبيق الموقع: زر التثبيت والقسم التعريفي ---------- */
+.appbtn-hd{background:linear-gradient(180deg,#E2C77E,#C9A227);color:#141414;border:1px solid rgba(201,162,39,.9);font-weight:800}
+.appbtn-hd:hover{filter:brightness(1.07)}
+.appbtn-hd.is-installed{background:rgba(201,162,39,.14);color:#E2C77E;font-weight:700}
+#navlist li.navapp{display:none}
+#app{scroll-margin-top:120px}
+.navinstall{display:block;width:100%;background:linear-gradient(180deg,#E2C77E,#C9A227);color:#141414;border:0;border-radius:9px;padding:11px 14px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.navinstall.is-installed{background:rgba(201,162,39,.16);color:#E2C77E;border:1px solid rgba(201,162,39,.55)}
+.appsec{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:20px 22px;margin:0 0 24px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.appsec .appicon{width:96px;height:96px;border-radius:20px;flex:0 0 auto;border:1px solid rgba(201,162,39,.4);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.appsec .apptxt{min-width:0}
+.appsec h3{margin:0 0 8px;font-size:18px;color:var(--gold2)}
+.appsec p{margin:0 0 9px;font-size:14.5px;line-height:1.85;color:var(--gray)}
+.appsec .appnote{font-size:13px;color:#8E8E8E}
+.appbtns{margin:14px 0 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.appbtn{background:linear-gradient(180deg,#E2C77E,#C9A227);color:#141414;border:0;border-radius:10px;padding:12px 22px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.appbtn.is-installed{background:rgba(201,162,39,.16);color:#E2C77E;border:1px solid rgba(201,162,39,.55)}
+.applink{color:var(--gold2);font-size:13.5px;border-bottom:1px dotted rgba(201,162,39,.6)}
+html[data-theme="light"] .appsec{background:#FFFFFF;border-color:rgba(154,122,24,.35)}
+html[data-theme="light"] .appsec h3{color:#7A5F10}
+.pwa-sheet{max-height:86vh;overflow:auto}
+.pwa-illus{display:grid;gap:10px;margin:0 0 12px}
+.pwa-mock{background:#0E0E0E;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px}
+.pwa-mockbar{display:flex;align-items:center;justify-content:space-around;background:#1A1A1A;border-radius:9px;padding:9px 6px}
+.pwa-glyph{color:#8A8A8A;display:flex;align-items:center;justify-content:center}
+.pwa-glyph.hl{color:#0B0B0B;background:linear-gradient(180deg,#E2C77E,#C9A227);border-radius:9px;padding:5px 9px;box-shadow:0 0 0 3px rgba(201,162,39,.22)}
+.pwa-rowitem{display:flex;align-items:center;gap:9px;background:#1A1A1A;border-radius:9px;padding:10px 12px;font-size:13.5px;color:#C4C4C4;margin:0 0 6px}
+.pwa-rowitem:last-of-type{margin-bottom:0}
+.pwa-rowitem.hl{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.55);color:#F4E3B0;font-weight:700}
+.pwa-cap{display:block;color:#9C9C9C;font-size:12px;margin:8px 2px 0}
+.pwa-copy{background:#1E1E1E;color:#E2C77E;border:1px solid rgba(201,162,39,.55);border-radius:8px;padding:9px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:10px}
+@media(max-width:760px){
+  #navlist li.navapp{display:block;padding:6px 10px 10px}
+  #navlist .navinstall{font-size:14.5px}
+  .appbtn-hd{font-size:12px;padding:6px 9px}
+}
+@media(max-width:620px){
+  .appsec{flex-direction:column;align-items:center;text-align:center;padding:18px 16px}
+  .appsec .appicon{width:84px;height:84px}
+  .appbtns{justify-content:center}
+}
+
 
 html[data-theme="light"] .ncard,html[data-theme="light"] .ncard.plain,html[data-theme="light"] .intro,html[data-theme="light"] .cbox,html[data-theme="light"] .hz{background:#FFFFFF;border-color:rgba(0,0,0,.10);box-shadow:0 3px 14px rgba(0,0,0,.06)}
 html[data-theme="light"] .ncard h3,html[data-theme="light"] .card h3,html[data-theme="light"] .intro h1,html[data-theme="light"] .intro h2,html[data-theme="light"] .sec-title h2,html[data-theme="light"] .astro-h1,html[data-theme="light"] .art h1,html[data-theme="light"] .art h2,html[data-theme="light"] .cbox h3{color:#141414}
