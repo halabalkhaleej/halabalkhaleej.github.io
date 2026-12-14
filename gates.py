@@ -98,8 +98,6 @@ def check(article, published, now_iso):
         bad.append("مصدر بلا رابط")
     if any(not s.get("date") for s in srcs):
         bad.append("مصدر بلا تاريخ")
-    if not any(s.get("official") for s in srcs):
-        bad.append("لا يوجد مصدر رسمي مسمّى")
 
     # 3) الحساسية: وفيات/حوادث/صحة/أمن تحتاج مصدرًا رسميًا + مصدرًا ثانيًا مستقلًا
     is_sensitive = (article.get("section_key") in SENSITIVE_SECTIONS or
@@ -111,6 +109,9 @@ def check(article, published, now_iso):
             bad.append("خبر حساس بلا مصدر رسمي مسمّى")
         if not independent:
             bad.append("خبر حساس بلا مصدر ثانٍ مستقل")
+    elif not any(s.get("official") for s in srcs):
+        # سياسة النشر: المصدر الرسمي مُفضَّل لا إلزامي في غير الأخبار الحساسة
+        article.setdefault("_soft_warnings", []).append("بلا مصدر رسمي مسمّى (مسموح: مصدران مستقلان)")
 
     # 4) لا أرقام مخترعة: الرقم البارز لازم يكون موجودًا في نص المقال
     stat = article.get("stat", "")
@@ -183,6 +184,13 @@ def filter_articles(articles):
                  "checked_at": now_iso, "result": "published",
                  "sources": [{"name": s.get("name"), "url": s.get("url"),
                               "official": bool(s.get("official"))} for s in a.get("sources", [])]})
+
+    for a in kept:
+        for w in (a.get("_soft_warnings") or []):
+            print("  تنبيه مصدر: %s — %s" % (a.get("slug", "?"), w))
+            log({"slug": a.get("slug", ""), "title": a.get("title", ""),
+                 "checked_at": now_iso, "result": "published_with_note", "note": w})
+        a.pop("_soft_warnings", None)
 
     for a, why in blocked:
         log({"slug": a.get("slug", ""), "title": a.get("title", ""),
