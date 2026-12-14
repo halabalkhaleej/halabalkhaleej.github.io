@@ -25,6 +25,10 @@ STOP_FLAG = os.path.join(DOCS, "PUBLISH_STOP")
 
 # الأخبار الحساسة: وفيات وحوادث وكوارث وصحة وأمن. تحتاج تحققًا أشد
 SENSITIVE_SECTIONS = {"security", "health"}
+# كلمات الخسائر البشرية: تستوجب مصدرًا رسميًا دائمًا، أينما وردت
+CASUALTY_WORDS = ("وفاة", "وفيات", "قتيل", "قتلى", "مصرع", "مصرعين", "إصابة", "إصابات",
+                  "ضحايا", "غرق", "انفجار", "حريق", "كارثة", "زلزال", "فيضان", "انهيار")
+
 SENSITIVE_WORDS = ("وفاة", "وفيات", "قتيل", "قتلى", "مصرع", "مصرعين", "إصابة", "إصابات",
                    "حريق", "انفجار", "هجوم", "قصف", "غرق", "إنقاذ", "جريمة", "ضبط",
                    "كارثة", "زلزال", "فيضان", "انهيار", "اعتراض", "صاروخ", "مسيّرة")
@@ -100,8 +104,19 @@ def check(article, published, now_iso):
         bad.append("مصدر بلا تاريخ")
 
     # 3) الحساسية: وفيات/حوادث/صحة/أمن تحتاج مصدرًا رسميًا + مصدرًا ثانيًا مستقلًا
-    is_sensitive = (article.get("section_key") in SENSITIVE_SECTIONS or
-                    any(w in (title + " " + body) for w in SENSITIVE_WORDS))
+    # كلمات الحساسية تُفحص بعد استبعاد العبارات الاصطلاحية التي تحتوي الجذر نفسه
+    # («الضبطية القضائية» صفة وظيفية لموظفي الرقابة، وليست خبر جريمة)
+    def _strip(t):
+        for phrase in ("الضبطية القضائية", "الضبطية", "ضبطية", "جريمة مخلة بالشرف"):
+            t = t.replace(phrase, " ")
+        return t
+    scan = _strip(title + " " + body)
+    title_scan = _strip(title)
+    # الحساسية: قسم أمني/صحي، أو أي كلمة خسائر بشرية في المتن، أو كلمة أمنية في العنوان.
+    # الكلمات الأمنية في متن خبر اقتصادي/تنظيمي لا تجعله خبر حادث.
+    is_sensitive = (article.get("section_key") in SENSITIVE_SECTIONS
+                    or any(w in scan for w in CASUALTY_WORDS)
+                    or any(w in title_scan for w in SENSITIVE_WORDS))
     if is_sensitive:
         official = [s for s in srcs if s.get("official")]
         independent = [s for s in srcs if not s.get("official")]
