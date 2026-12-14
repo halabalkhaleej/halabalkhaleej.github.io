@@ -680,6 +680,19 @@ def seo_desc(text, limit=158):
     return _clean_cut(" ".join(str(text).split()), limit)
 
 
+def tag_title(a):
+    """عنوان وسم title: التجاوز الصريح (seo_title) يُستخدم كما هو حرفياً،
+    وإلا يُولَّد من العنوان بالقالب."""
+    ov = (a.get("seo_title") or "").strip()
+    return ov if ov else seo_title(a["title"])
+
+
+def tag_desc(a):
+    """وصف الميتا: التجاوز الصريح (seo_desc) يُستخدم كما هو حرفياً، وإلا يُولَّد من الـdek."""
+    ov = (a.get("seo_desc") or "").strip()
+    return ov if ov else seo_desc(a["dek"])
+
+
 CTX_NAMES = {"sa": "السعودية", "ae": "الإمارات", "qa": "قطر", "om": "عُمان", "kw": "الكويت", "bh": "البحرين"}
 CTX_CUR = {"sa": "الريال السعودي", "ae": "الدرهم الإماراتي", "qa": "الريال القطري",
            "om": "الريال العُماني", "kw": "الدينار الكويتي", "bh": "الدينار البحريني"}
@@ -789,7 +802,7 @@ def render_article(a, breaking, related):
         "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
         "url": page_url,
         "headline": a["title"],
-        "description": seo_desc(a.get("seo_desc") or a["dek"]),
+        "description": tag_desc(a),
         "image": [image_obj],
         "datePublished": a["published"],
         "dateModified": a["updated"],
@@ -824,7 +837,7 @@ def render_article(a, breaking, related):
         f'<meta property="og:locale" content="ar_AR">'
         f'<meta property="og:url" content="{esc(page_url)}">'
         f'<meta property="og:title" content="{esc(a["title"])}">'
-        f'<meta property="og:description" content="{esc(seo_desc(a.get("seo_desc") or a["dek"]))}">'
+        f'<meta property="og:description" content="{esc(tag_desc(a))}">'
         f'<meta property="og:image" content="{esc(img_url)}">'
         f'<meta property="og:image:width" content="1200">'
         f'<meta property="og:image:height" content="675">'
@@ -834,14 +847,14 @@ def render_article(a, breaking, related):
         f'<meta property="article:section" content="{esc(a["section"])}">'
         f'<meta name="twitter:card" content="summary_large_image">'
         f'<meta name="twitter:title" content="{esc(a["title"])}">'
-        f'<meta name="twitter:description" content="{esc(seo_desc(a.get("seo_desc") or a["dek"]))}">'
+        f'<meta name="twitter:description" content="{esc(tag_desc(a))}">'
         f'<meta name="twitter:image" content="{esc(img_url)}">'
         f'<meta name="twitter:image:alt" content="{esc(a["image_alt"])}">'
         f'<script type="application/ld+json">{ld_json}</script>'
     )
     top = SHELL_TOP.format(
-        title=esc(seo_title(a.get("seo_title") or a["title"])),
-        desc=esc(seo_desc(a.get("seo_desc") or a["dek"])),
+        title=esc(tag_title(a)),
+        desc=esc(tag_desc(a)),
         breaking=breaking,
         extra_head=extra,
         ga_tag=GA_TAG,
@@ -1377,6 +1390,9 @@ def cities_line(key):
     return f'<p class="astro-line"><b>مدن {esc(COUNTRIES[key]["name"])}:</b> {links}</p>'
 
 
+TAG_OVERRIDE_PAGES = set()
+
+
 def normalize_seo():
     """تمريرة أخيرة على كل صفحات HTML: تضبط وسم العنوان والوصف والميتاداتا
     المشتركة وJSON-LD بدون أي تغيير في الشكل أو المحتوى الظاهر."""
@@ -1398,8 +1414,10 @@ def normalize_seo():
         if brand_h1 in html:
             html = html.replace(brand_h1, brand_div)
 
-        # 2) وسم العنوان: قص عند 65 حرفًا
-        m = _re.search(r"<title>(.*?)</title>", html, _re.S)
+        skip_tags = os.path.basename(path) in TAG_OVERRIDE_PAGES
+
+        # 2) وسم العنوان: قص عند 65 حرفًا (يُستثنى ما له تجاوز صريح في articles.json)
+        m = None if skip_tags else _re.search(r"<title>(.*?)</title>", html, _re.S)
         if m:
             cur = m.group(1).strip()
             new = cur
@@ -1418,9 +1436,10 @@ def normalize_seo():
             new = _trim(val, 158)
             return mo.group(1) + esc(new) + mo.group(3)
 
-        html = _re.sub(r'(<meta name="description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
-        html = _re.sub(r'(<meta property="og:description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
-        html = _re.sub(r'(<meta name="twitter:description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
+        if not skip_tags:
+            html = _re.sub(r'(<meta name="description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
+            html = _re.sub(r'(<meta property="og:description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
+            html = _re.sub(r'(<meta name="twitter:description" content=")(.*?)(">)', _fix_desc, html, flags=_re.S)
 
         # 4) وسم العنوان وOG الناقصان في الصفحات الثابتة + JSON-LD
         title_m = _re.search(r"<title>(.*?)</title>", html, _re.S)
@@ -1683,6 +1702,10 @@ def main():
 
     # الصور المصغّرة تتولد بعد تركيب صور المقالات، وإلا المقال الجديد يطلع بلا صورة في القوائم
     _thumbs.build_all()
+    TAG_OVERRIDE_PAGES.clear()
+    for _a in articles:
+        if (_a.get("seo_title") or _a.get("seo_desc")):
+            TAG_OVERRIDE_PAGES.add(f'article-{_a["slug"]}.html')
     normalize_seo()
     print(f"built {len(articles)} articles, news sitemap {len(recent)} urls "
           f"(window {window} from {cutoff.isoformat(timespec='minutes')})")
