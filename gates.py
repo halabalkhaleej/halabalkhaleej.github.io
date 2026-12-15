@@ -287,42 +287,50 @@ def _iso_date(v):
 
 
 def check_reference(page, now_iso):
-    """يعيد قائمة أسباب الرفض لصفحة مرجعية. قائمة فاضية = اجتازت."""
+    """يعيد قائمة أسباب الرفض لصفحة مرجعية بالبنية الفعلية لملفات التوسع."""
     bad = []
-    for k in ("slug", "title", "section", "last_verified", "sources", "figures", "recheck_days"):
+    if page.get("type") != "reference":
+        bad.append("type لازم يكون reference")
+    for k in ("slug", "country_key", "area_key", "title", "dek", "answer_short",
+              "sections", "sources", "last_checked", "competitor_gap"):
         if page.get(k) in (None, "", [], {}):
             bad.append(f"حقل ناقص: {k}")
+    if not isinstance(page.get("sections"), list) or len(page.get("sections") or []) < 2:
+        bad.append("أقسام أقل من اثنين")
 
     srcs = page.get("sources") or []
-    if not any(s.get("official") for s in srcs):
+    official = [s for s in srcs if s.get("official")]
+    if not official:
         bad.append("صفحة مرجعية بلا مصدر رسمي")
     for s in srcs:
         if not s.get("url"):
             bad.append("مصدر بلا رابط")
             break
-    if not any((s.get("decision") or "").strip() for s in srcs if s.get("official")):
-        bad.append("المصدر الرسمي بلا رقم قرار أو مادة")
+    # المصدر الرسمي لازم يحمل رقم قرار/مرسوم/مادة أو رمز خدمة قابل للتحقق
+    ref_re = re.compile(r"(قرار|مرسوم|المادة|قانون|رمز)[\s\S]{0,40}?[0-9\u0660-\u0669]")
+    if official and not any(ref_re.search(" ".join(str(s.get(f, "")) for f in ("name", "decision", "verified", "date")))
+                            for s in official):
+        bad.append("المصدر الرسمي بلا رقم قرار أو مادة أو رمز خدمة")
 
-    lv = (page.get("last_verified") or "").strip()
+    lv = (page.get("last_checked") or "").strip()
     if lv and not _iso_date(lv):
         bad.append("تاريخ آخر تحقق غير صالح")
     if lv and _iso_date(lv) and now_iso and lv > now_iso[:10]:
         bad.append("تاريخ آخر تحقق في المستقبل")
 
-    days = page.get("recheck_days")
+    days = page.get("recheck_days") or DEFAULT_RECHECK_DAYS
     if not isinstance(days, int) or days <= 0:
-        bad.append("recheck_days لازم يكون عدد أيام موجب")
-    elif lv and _iso_date(lv) and now_iso and days:
+        bad.append("recheck_days غير صالح")
+    elif lv and _iso_date(lv) and now_iso:
         from datetime import date
         try:
-            y, m, d = (int(x) for x in lv[:10].split("-"))
-            age = (date.fromisoformat(now_iso[:10]) - date(y, m, d)).days
+            age = (date.fromisoformat(now_iso[:10]) - date.fromisoformat(lv[:10])).days
             if age > days:
                 bad.append(f"تحتاج إعادة تحقق (آخر تحقق قبل {age} يومًا، الموعد كل {days})")
         except Exception:
             bad.append("تعذّر حساب عمر آخر تحقق")
 
-    # كل رقم معروض لازم يشير إلى مصدر من قائمة المصادر
+    # لو الصفحة فيها قائمة أرقام صريحة، كل رقم لازم يكون مسنودًا لمصدر منها
     known = {s.get("name") for s in srcs}
     for i, f in enumerate(page.get("figures") or []):
         if not isinstance(f, dict):
@@ -334,7 +342,6 @@ def check_reference(page, now_iso):
             bad.append(f"رقم {i + 1} بلا مصدر من قائمة المصادر")
         if f.get("estimated") and not f.get("estimate_note"):
             bad.append(f"رقم {i + 1} تقديري بلا وسم يوضح ذلك")
-
     return bad
 
 

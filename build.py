@@ -1607,6 +1607,14 @@ def main():
         f.write(_top404 + _nf + SHELL_FOOT)
     print("built 404.html")
 
+    # الصفحات المرجعية الدائمة (صنف مستقل عن الأخبار)
+    try:
+        import reference as _ref
+        _refpages = _ref.render_all(SHELL_TOP, SHELL_FOOT, esc, SITE_URL, breaking)
+    except Exception as _e:
+        print("تعذّر بناء الصفحات المرجعية:", _e)
+        _refpages = []
+
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
     for _k in COUNTRY_ORDER:
@@ -1619,6 +1627,7 @@ def main():
         urls.append(f"{SITE_URL}/{_cf}")
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
+    urls += [f'{SITE_URL}/ref-{p["slug"]}.html' for p in (_refpages or [])]
     # صفحات معلّمة noindex ما تدخلش الـsitemap (تعارض بيظهر في Search Console كخطأ)
     _noindex = set()
     for _p in astro_pages:
@@ -1641,6 +1650,8 @@ def main():
     today = datetime.now().strftime("%Y-%m-%d")
     _lm = {f'{SITE_URL}/article-{a["slug"]}.html': (a.get("updated") or a.get("published") or today)[:10]
            for a in articles}
+    for _p in (_refpages or []):
+        _lm[f'{SITE_URL}/ref-{_p["slug"]}.html'] = (_p.get("last_checked") or today)[:10]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in uniq:
         sm.append(f"<url><loc>{u}</loc><lastmod>{_lm.get(u, today)}</lastmod></url>")
@@ -1706,6 +1717,13 @@ def main():
     for _a in articles:
         if (_a.get("seo_title") or _a.get("seo_desc")):
             TAG_OVERRIDE_PAGES.add(f'article-{_a["slug"]}.html')
+    # الصفحات المرجعية: عنوانها يُستخدم كما هو (لا قص على 65 حرفًا)
+    try:
+        import reference as _ref
+        for _p in _ref.load_pages():
+            TAG_OVERRIDE_PAGES.add(f'ref-{_p["slug"]}.html')
+    except Exception:
+        pass
     normalize_seo()
     print(f"built {len(articles)} articles, news sitemap {len(recent)} urls "
           f"(window {window} from {cutoff.isoformat(timespec='minutes')})")
