@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "img")
 SITE_URL = "https://halabalkhaleej.github.io"
 SITE_NAME = "هلا بالخليج"
+ORG_ID = SITE_URL + "/#organization"
 
 # حقول بيانات الصورة التي يطلبها جوجل في ImageObject.
 # قاعدة المستخدم: لا ننسب صورة لم نصنعها إلى الموقع، ولا نخترع ترخيصًا أو رابط ترخيص.
@@ -819,17 +820,12 @@ def render_article(a, breaking, related):
             "name": "هلا بالخليج",
             "url": f"{SITE_URL}/editorial.html",
         }],
-        "publisher": {
-            "@type": "NewsMediaOrganization",
-            "name": "هلا بالخليج",
-            "url": SITE_URL + "/",
-            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **LOGO_RIGHTS},
-            "contactPoint": [{"@type": "ContactPoint", "contactType": "editorial",
-                              "email": "halabalkhaleej@proton.me",
-                              "url": f"{SITE_URL}/contact.html", "availableLanguage": ["ar"]}],
-        },
+        "publisher": {"@id": ORG_ID},
+        "isPartOf": {"@id": SITE_URL + "/#website"},
     }
-    ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
+    _art = {k: v for k, v in ld.items() if k != "@context"}
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": [ORG_NODE, _art]},
+                         ensure_ascii=False, separators=(",", ":"))
     extra = (
         f'<link rel="canonical" href="{esc(page_url)}">'
         f'<meta property="og:type" content="article">'
@@ -885,11 +881,14 @@ def render_article(a, breaking, related):
     else:
         country_chip = f'<span class="chip country">{esc(a["country"])}</span>'
 
+    _sk = a.get("section_key", "")
+    sec_href = (f"section-{_sk}.html" if os.path.exists(os.path.join(HERE, f"section-{_sk}.html"))
+                else "sections.html")
     art = f"""<div class="wrap">
 <article class="art">
 <div class="chips">{country_chip}<span class="chip">{esc(a["section"])}</span></div>
 <h1>{esc(a["title"])}</h1>
-<p class="byline"><span class="notranslate" translate="no">هلا بالخليج · قسم {esc(a["section"])}</span></p>
+<p class="byline"><span class="notranslate" translate="no"><a href="about.html">هلا بالخليج</a> · قسم <a href="{sec_href}">{esc(a["section"])}</a></span></p>
 <p class="meta">نُشر: {ar_date(a["published"])} — {ar_time(a["published"])} بتوقيت القاهرة · آخر تحديث: {ar_date(a["updated"])} — {ar_time(a["updated"])}</p>
 <div class="topics"><b>ملفات:</b> {topic_chips(a)}</div>
 {ad_slot("article-top")}
@@ -915,6 +914,26 @@ HOME_DESC = ("أخبار الخليج اليوم من هلا بالخليج: ت�
              "بمصدرين مستقلين على الأقل وتاريخ نشر واضح لكل خبر، مع أسعار الذهب والعملات المحدَّثة.")
 
 
+ORG_NODE = {
+    "@type": ["NewsMediaOrganization", "Organization"],
+    "@id": ORG_ID,
+    "name": "هلا بالخليج",
+    "alternateName": "Hala Balkhaleej",
+    "url": SITE_URL + "/",
+    "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **LOGO_RIGHTS},
+    "description": HOME_DESC,
+    "publishingPrinciples": f"{SITE_URL}/editorial.html",
+    "knowsLanguage": ["ar"],
+    "contactPoint": [{
+        "@type": "ContactPoint",
+        "contactType": "editorial",
+        "email": "halabalkhaleej@proton.me",
+        "url": f"{SITE_URL}/contact.html",
+        "availableLanguage": ["ar"],
+    }],
+}
+
+
 def home_head():
     graph = [
         {
@@ -927,23 +946,7 @@ def home_head():
             "inLanguage": "ar",
             "publisher": {"@id": SITE_URL + "/#organization"},
         },
-        {
-            "@type": ["NewsMediaOrganization", "Organization"],
-            "@id": SITE_URL + "/#organization",
-            "name": "هلا بالخليج",
-            "alternateName": "Hala Balkhaleej",
-            "url": SITE_URL + "/",
-            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **LOGO_RIGHTS},
-            "publishingPrinciples": f"{SITE_URL}/editorial.html",
-            "knowsLanguage": ["ar"],
-            "contactPoint": [{
-                "@type": "ContactPoint",
-                "contactType": "editorial",
-                "email": "halabalkhaleej@proton.me",
-                "url": f"{SITE_URL}/contact.html",
-                "availableLanguage": ["ar"],
-            }],
-        },
+        ORG_NODE,
     ]
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph},
                          ensure_ascii=False, separators=(",", ":"))
@@ -1161,23 +1164,7 @@ def country_head(key, rows):
             "inLanguage": "ar",
             "publisher": {"@id": SITE_URL + "/#organization"},
         },
-        {
-            "@type": "NewsMediaOrganization",
-            "@id": SITE_URL + "/#organization",
-            "name": "هلا بالخليج",
-            "alternateName": "Hala Balkhaleej",
-            "url": SITE_URL + "/",
-            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **LOGO_RIGHTS},
-            "publishingPrinciples": f"{SITE_URL}/editorial.html",
-            "knowsLanguage": ["ar"],
-            "contactPoint": [{
-                "@type": "ContactPoint",
-                "contactType": "editorial",
-                "email": "halabalkhaleej@proton.me",
-                "url": f"{SITE_URL}/contact.html",
-                "availableLanguage": ["ar"],
-            }],
-        },
+        ORG_NODE,
         {
             "@type": "CollectionPage",
             "@id": url + "#page",
