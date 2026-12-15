@@ -163,6 +163,20 @@ def check(article, published, now_iso):
     if len((article.get("stat_caption") or "").split()) > 8:
         bad.append("stat_caption أطول من 8 كلمات")
 
+    # 4ب) سجل فجوة المنافس (خطة التوسع، 16 ديسمبر): أربعة حقول إلزامية لكل مقال جديد
+    cg = article.get("competitor_gap") or {}
+    if not isinstance(cg, dict):
+        bad.append("سجل فجوة المنافس بصيغة غير صالحة")
+    else:
+        for k, label in (("leaders", "الصفحات المتصدرة"), ("they_say", "ما تقوله"),
+                         ("missing", "ما ينقصها"), ("open_questions", "أسئلة بلا جواب"),
+                         ("our_edge", "مصدرنا الأدق")):
+            v = cg.get(k)
+            if isinstance(v, str):
+                v = v.strip()
+            if not v:
+                bad.append(f"سجل فجوة المنافس ناقص: {label}")
+
     # 5) اللغة والعنوان
     if ":" in title:
         bad.append("العنوان فيه نقطتان")
@@ -250,3 +264,129 @@ def filter_articles(articles):
     if stopped:
         print("بوابات النشر: النشر الآلي متوقف — الملف docs/PUBLISH_STOP موجود")
     return kept, blocked
+
+
+# ---------------------------------------------------------------------------
+# بوابة الصفحات المرجعية (صنف محتوى ثانٍ، لا يخضع لقواعد الخبر)
+# الصفحة المرجعية (دليل/جدول/حاسبة/مقارنة) عمرها شهور، فلا معنى لقاعدة 72 ساعة
+# ولا لمصدرين مستقلين. قواعدها من خطة التوسع (16 ديسمبر 2026):
+#   1) مصدر رسمي واحد على الأقل قابل للفتح، مع رقم القرار أو المادة.
+#   2) تاريخ «آخر تحقق» ظاهر.
+#   3) لا رقم بلا مصدر بجواره.
+#   4) إن انقضى موعد إعادة التحقق تُوسم الصفحة بأنها تحتاج تحديثًا.
+#   5) لا تُبنى الصفحة إن لم يوجد مصدر رسمي.
+# ---------------------------------------------------------------------------
+
+REFERENCE_MANIFEST = os.path.join(DOCS, "reference_slugs.json")
+REFERENCE_FILE = os.path.join(HERE, "reference_pages.json")
+DEFAULT_RECHECK_DAYS = 180
+
+
+def _iso_date(v):
+    return bool(re.match(r"^\d{4}-\d{2}-\d{2}", (v or "").strip()))
+
+
+def check_reference(page, now_iso):
+    """يعيد قائمة أسباب الرفض لصفحة مرجعية. قائمة فاضية = اجتازت."""
+    bad = []
+    for k in ("slug", "title", "section", "last_verified", "sources", "figures", "recheck_days"):
+        if page.get(k) in (None, "", [], {}):
+            bad.append(f"حقل ناقص: {k}")
+
+    srcs = page.get("sources") or []
+    if not any(s.get("official") for s in srcs):
+        bad.append("صفحة مرجعية بلا مصدر رسمي")
+    for s in srcs:
+        if not s.get("url"):
+            bad.append("مصدر بلا رابط")
+            break
+    if not any((s.get("decision") or "").strip() for s in srcs if s.get("official")):
+        bad.append("المصدر الرسمي بلا رقم قرار أو مادة")
+
+    lv = (page.get("last_verified") or "").strip()
+    if lv and not _iso_date(lv):
+        bad.append("تاريخ آخر تحقق غير صالح")
+    if lv and _iso_date(lv) and now_iso and lv > now_iso[:10]:
+        bad.append("تاريخ آخر تحقق في المستقبل")
+
+    days = page.get("recheck_days")
+    if not isinstance(days, int) or days <= 0:
+        bad.append("recheck_days لازم يكون عدد أيام موجب")
+    elif lv and _iso_date(lv) and now_iso and days:
+        from datetime import date
+        try:
+            y, m, d = (int(x) for x in lv[:10].split("-"))
+            age = (date.fromisoformat(now_iso[:10]) - date(y, m, d)).days
+            if age > days:
+                bad.append(f"تحتاج إعادة تحقق (آخر تحقق قبل {age} يومًا، الموعد كل {days})")
+        except Exception:
+            bad.append("تعذّر حساب عمر آخر تحقق")
+
+    # كل رقم معروض لازم يشير إلى مصدر من قائمة المصادر
+    known = {s.get("name") for s in srcs}
+    for i, f in enumerate(page.get("figures") or []):
+        if not isinstance(f, dict):
+            bad.append(f"رقم {i + 1} بصيغة غير صالحة")
+            continue
+        if f.get("value") in (None, ""):
+            bad.append(f"رقم {i + 1} بلا قيمة")
+        if f.get("source") not in known:
+            bad.append(f"رقم {i + 1} بلا مصدر من قائمة المصادر")
+        if f.get("estimated") and not f.get("estimate_note"):
+            bad.append(f"رقم {i + 1} تقديري بلا وسم يوضح ذلك")
+
+    return bad
+
+
+def load_reference_manifest():
+    if os.path.exists(REFERENCE_MANIFEST):
+        try:
+            return json.load(open(REFERENCE_MANIFEST, encoding="utf-8"))
+        except Exception:
+            pass
+    return {"published": [], "blocked": {}}
+
+
+def save_reference_manifest(m):
+    os.makedirs(DOCS, exist_ok=True)
+    json.dump(m, open(REFERENCE_MANIFEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def filter_reference_pages(pages, now_iso=None):
+    """يرجع (المقبولة، المرفوضة) للصفحات المرجعية بقواعدها الخاصة."""
+    from datetime import datetime, timezone, timedelta
+    now_iso = now_iso or datetime.now(timezone(timedelta(hours=2))).isoformat()
+    man = load_reference_manifest()
+    known = set(man.get("published", []))
+    kept, blocked = [], []
+    for p in pages:
+        if p.get("slug") in known:
+            kept.append(p)
+            continue
+        reasons = check_reference(p, now_iso)
+        if reasons:
+            blocked.append((p, "; ".join(reasons)))
+        else:
+            kept.append(p)
+            known.add(p["slug"])
+    man["published"] = sorted(known)
+    man["blocked"] = {p.get("slug", ""): why for p, why in blocked}
+    man["last_run"] = now_iso
+    save_reference_manifest(man)
+    return kept, blocked
+
+
+def main():
+    import sys
+    pages = []
+    if os.path.exists(REFERENCE_FILE):
+        pages = json.load(open(REFERENCE_FILE, encoding="utf-8"))
+    kept, blocked = filter_reference_pages(pages)
+    print(f"صفحات مرجعية: {len(kept)} مقبولة، {len(blocked)} مرفوضة")
+    for p, why in blocked:
+        print(f"  - {p.get('slug', '?')}: {why}")
+    return 0 if not blocked else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
