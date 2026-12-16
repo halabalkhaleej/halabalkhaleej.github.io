@@ -14,11 +14,13 @@
   "ae-visit-visa-fees",
   "bh-salary-dates",
   "kw-salary-dates",
+  "om-end-of-service-gratuity",
   "om-salary-dates",
+  "qa-end-of-service-gratuity",
   "qa-salary-dates",
   "sa-end-of-service-gratuity",
   "sa-salary-dates"
  ],
  "blocked": {},
- "last_run": "2026-12-16T15:14:47.956824+02:00"
+ "last_run": "2026-12-16T15:16:34.142199+02:00"
 }
