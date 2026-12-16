@@ -1723,47 +1723,8 @@ def main():
 
     # خرائط الموقع: ملف واحد مسطّح /sitemap.xml فقط (لا فهرس ولا ملف تجريبي)
 
-    # news-sitemap.xml: أخبار آخر 48 ساعة فقط، بصيغة خرائط أخبار جوجل
-    def xesc(s):
-        return (str(s).replace("&", "&amp;").replace("<", "&lt;")
-                .replace(">", "&gt;").replace('"', "&quot;"))
-
-    now = datetime.now(timezone.utc)
-    window = timedelta(hours=48)
-    cutoff = now - window
-    recent = []
-    for a in articles:
-        try:
-            pub = datetime.fromisoformat(a["published"])
-        except ValueError:
-            continue
-        if pub.tzinfo is None:
-            pub = pub.replace(tzinfo=timezone.utc)
-        # نافذة متجددة 48 ساعة: الأقدم من كده يخرج من خريطة الأخبار،
-        # والمؤرخ في المستقبل بأكثر من النافذة (تاريخ غلط) ما يدخلش ويقعد فيها للأبد
-        if cutoff <= pub <= now + window:
-            recent.append((pub, a))
-    recent.sort(key=lambda x: x[0], reverse=True)
-
-    ns = ['<?xml version="1.0" encoding="UTF-8"?>',
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
-    for pub, a in recent:
-        ns.append(
-            "<url>"
-            f"<loc>{SITE_URL}/article-{a['slug']}.html</loc>"
-            "<news:news>"
-            "<news:publication>"
-            f"<news:name>{xesc(SITE_NAME)}</news:name>"
-            "<news:language>ar</news:language>"
-            "</news:publication>"
-            f"<news:publication_date>{a['published']}</news:publication_date>"
-            f"<news:title>{xesc(a['title'])}</news:title>"
-            "</news:news>"
-            "</url>"
-        )
-    ns.append("</urlset>")
-    with open(os.path.join(HERE, "news-sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write("\n".join(ns))
+    # news-sitemap.xml أُزيل بقرار المالك: خريطة واحدة فقط (sitemap.xml).
+    # يعود الملف يوم يُسجَّل الموقع في Google News.
 
     # الصور المصغّرة تتولد بعد تركيب صور المقالات، وإلا المقال الجديد يطلع بلا صورة في القوائم
     _thumbs.build_all()
@@ -1779,8 +1740,7 @@ def main():
     except Exception:
         pass
     normalize_seo()
-    print(f"built {len(articles)} articles, news sitemap {len(recent)} urls "
-          f"(window {window} from {cutoff.isoformat(timespec='minutes')})")
+    print(f"built {len(articles)} articles, sitemap {len(uniq)} urls")
 
 
 if __name__ == "__main__":
