@@ -83,6 +83,18 @@ def body(cc):
                    f'<td>{badge(x["status"])} {past}</td></tr>')
         return rs
 
+    _lg = (DATA.get("legal") or {}).get(cc) or {}
+    legal_html = ""
+    if _lg:
+        _parts = [f'<h2>{esc(_lg.get("title", "الأساس القانوني"))}</h2>']
+        for _it in (_lg.get("items") or []):
+            _parts.append(f'<p>{_it["text"]}</p>')
+            if _it.get("url"):
+                _parts.append(f'<p class="astro-line">المصدر: <a href="{esc(_it["url"])}" target="_blank" rel="noopener nofollow">{esc(_it["source"])}</a> · {esc(_it["date"])}</p>')
+        if _lg.get("gap"):
+            _parts.append(f'<p class="astro-note">{_lg["gap"]}</p>')
+        legal_html = "".join(_parts)
+
     return f'''<p class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="{c["page"]}">أخبار {esc(c["name"])}</a> ‹ <span>المناسبات والعطلات</span></p>
 <h1 class="astro-h1">المناسبات والرواتب والعطلات في {esc(c["name"])}</h1>
 {switch_bar(cc)}
@@ -93,6 +105,7 @@ def body(cc):
 <div class="tablewrap"><table class="atable"><thead><tr><th>التاريخ</th><th>المناسبة</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>{table(2026)}</tbody></table></div>
 <div class="sec-title"><h2>جدول 2027</h2></div>
 <div class="tablewrap"><table class="atable"><thead><tr><th>التاريخ</th><th>المناسبة</th><th>النوع</th><th>الحالة</th></tr></thead><tbody>{table(2027)}</tbody></table></div>
+{legal_html}
 <h2>مواعيد صرف الرواتب</h2>
 <p>مواعيد صرف رواتب القطاع الحكومي في {esc(c["name"])} لها صفحة مستقلة مبنية على إعلان الجهة المختصة في كل دولة، بتاريخه ومصدره: <a href="ref-{cc}-salary-dates.html">مواعيد صرف الرواتب في {esc(c["name"])}</a>.</p>
 <h2>عن هذه الصفحة</h2>
