@@ -16,6 +16,35 @@ COUNTRY_ORDER = ["ae", "sa", "qa", "kw", "bh", "om"]
 # موضوعات الدليل بترتيب العرض: الموضوع أولاً ثم الدولة
 HUB_TOPICS = [("gov", "الرسوم والإقامة"), ("jobs", "الرواتب والعمل")]
 AREA_TOPIC = {"gov": "gov", "jobs": "jobs", "prices": "gov"}
+# مفتاح الموضوع الفرعي داخل الدليل: يُستخدم في تجميع «صفحات ذات صلة» وفي عناوين البوابة.
+# ترتيب القائمة هو ترتيب العرض في البوابة.
+TOPIC_KEY_LABELS = [("gratuity", "مكافأة نهاية الخدمة"), ("salary-dates", "مواعيد الرواتب"),
+                    ("leave", "الإجازات"), ("overtime", "العمل الإضافي"),
+                    ("residency", "الإقامة"), ("fees", "الرسوم")]
+TOPIC_KEY_SET = dict(TOPIC_KEY_LABELS)
+
+
+def derive_topic_key(slug):
+    """مفتاح الموضوع من الـslug عندما لا يحمله الملف صراحةً (توافق رجعي)."""
+    s = slug or ""
+    if s.endswith("end-of-service-gratuity"):
+        return "gratuity"
+    if s.endswith("salary-dates"):
+        return "salary-dates"
+    if s.endswith("annual-leave") or s.endswith("sick-leave"):
+        return "leave"
+    if s.endswith("overtime"):
+        return "overtime"
+    if "-residency-" in s:
+        return "residency"
+    if s.endswith("-fees"):
+        return "fees"
+    return ""
+
+
+def page_topic_key(page):
+    tk = page.get("topic_key") or derive_topic_key(page.get("slug"))
+    return tk if tk in TOPIC_KEY_SET else ""
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
              "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -55,9 +84,10 @@ def page_topic(page):
 
 
 def related(page, pages, n=3):
-    """٣ صفحات ذات صلة: نفس الدولة والموضوع، ثم نفس الموضوع في دولة أخرى، ثم نفس الدولة."""
+    """٣ صفحات ذات صلة: الموضوع الفرعي أولًا (نفس البلد ثم بقية البلدان)، ثم الموضوع العام، ثم البلد."""
     slug = page.get("slug")
     topic = page_topic(page)
+    tk = page_topic_key(page)
     ck = page.get("country_key")
     others = [p for p in pages if p.get("slug") != slug]
     out = []
@@ -69,6 +99,9 @@ def related(page, pages, n=3):
                 out.append(p)
                 if len(out) >= n:
                     return
+    if tk:
+        take(lambda p: p.get("country_key") == ck and page_topic_key(p) == tk)
+        take(lambda p: page_topic_key(p) == tk)
     take(lambda p: p.get("country_key") == ck and page_topic(p) == topic)
     take(lambda p: page_topic(p) == topic)
     take(lambda p: p.get("country_key") == ck)
@@ -209,24 +242,39 @@ def render_hub(pages, shell_top, shell_foot, esc, site_url, breaking=""):
         if not tpages:
             continue
         body.append(f'<h2>{esc(tlabel)}</h2>')
-        for ck in COUNTRY_ORDER:
-            cpages = [p for p in tpages if p.get("country_key") == ck]
-            if not cpages:
-                continue
-            cpages.sort(key=lambda p: (p.get("last_checked") or ""), reverse=True)
-            body.append(f'<h3 id="{ck}">{esc(COUNTRY_NAMES.get(ck, ck))}</h3><ul class="dirlist">')
-            for p in cpages:
-                q = p.get("question") or p.get("title", "")
-                line = (p.get("answer_short") or p.get("dek") or "").strip()
-                if len(line) > 150:
-                    line = line[:147].rstrip() + "…"
-                body.append(
-                    f'<li><a href="{esc(ref_url(p["slug"]))}">{esc(q)}</a>'
-                    f'<br><span class="srcdate">{esc(line)}</span>'
-                    f'<br><span class="srcdate">آخر تحقق {esc(ar_date((p.get("last_checked") or "")[:10]))}</span></li>')
-                items.append({"@type": "ListItem", "position": len(items) + 1,
-                              "url": f'{site_url}/{ref_url(p["slug"])}', "name": q})
-            body.append('</ul>')
+        _groups = []
+        if tkey == "jobs":
+            for _tk, _tl in TOPIC_KEY_LABELS:
+                _gp = [p for p in tpages if page_topic_key(p) == _tk]
+                if _gp:
+                    _groups.append((_tl, _gp))
+            _rest = [p for p in tpages if not page_topic_key(p)]
+            if _rest:
+                _groups.append(("", _rest))
+        else:
+            _groups.append(("", tpages))
+        for _glabel, _gpages in _groups:
+            if _glabel:
+                body.append(f'<h3 class="subtopic">{esc(_glabel)}</h3>')
+            for ck in COUNTRY_ORDER:
+                cpages = [p for p in _gpages if p.get("country_key") == ck]
+                if not cpages:
+                    continue
+                cpages.sort(key=lambda p: (p.get("last_checked") or ""), reverse=True)
+                _aid = f'{(page_topic_key(_gpages[0]) or "all")}-{ck}' if _glabel else ck
+                body.append(f'<h4 id="{_aid}">{esc(COUNTRY_NAMES.get(ck, ck))}</h4><ul class="dirlist">')
+                for p in cpages:
+                    q = p.get("question") or p.get("title", "")
+                    line = (p.get("answer_short") or p.get("dek") or "").strip()
+                    if len(line) > 150:
+                        line = line[:147].rstrip() + "…"
+                    body.append(
+                        f'<li><a href="{esc(ref_url(p["slug"]))}">{esc(q)}</a>'
+                        f'<br><span class="srcdate">{esc(line)}</span>'
+                        f'<br><span class="srcdate">آخر تحقق {esc(ar_date((p.get("last_checked") or "")[:10]))}</span></li>')
+                    items.append({"@type": "ListItem", "position": len(items) + 1,
+                                  "url": f'{site_url}/{ref_url(p["slug"])}', "name": q})
+                body.append('</ul>')
     body.append('<p class="note">لا نعرض هنا بلدًا أو موضوعًا بلا صفحات منشورة، ولا ننشئ صفحات «قريبًا». '
                 'كل صفحة تحمل مصادرها الرسمية وتاريخ آخر تحقق ظاهرًا.</p>')
     body.append('</article></div>')
