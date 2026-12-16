@@ -18,7 +18,10 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.dirname(HERE)                     # /downloads/work/hala
-DOCS = os.path.join(WORK, "docs")
+# المستودع نفسه قد يحمل docs/ (نسخة نظيفة من GitHub بلا مجلد العمل)،
+# فنقرأ منه أولاً حتى تعمل البوابات والبيانات في أي نسخة.
+_DOCS_CANDIDATES = [os.path.join(HERE, "docs"), os.path.join(WORK, "docs")]
+DOCS = next((d for d in _DOCS_CANDIDATES if os.path.isdir(d)), _DOCS_CANDIDATES[0])
 MANIFEST = os.path.join(DOCS, "published_slugs.json")
 LOG = os.path.join(DOCS, "verification_log.jsonl")
 STOP_FLAG = os.path.join(DOCS, "PUBLISH_STOP")
