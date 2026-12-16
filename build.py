@@ -922,6 +922,23 @@ ORG_NODE = {
     "url": SITE_URL + "/",
     "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/favicon.png", "width": 1200, "height": 1200, **LOGO_RIGHTS},
     "description": HOME_DESC,
+    "disambiguatingDescription": "«هلا بالخليج» موقع إخباري عربي مستقل ينشر أخبار دول الخليج الست، وليس له أي صلة أو شراكة أو تبعية لأي عمل أو شركة أو حساب آخر يحمل الاسم نفسه.",
+    "foundingDate": "2026-12",
+    "sameAs": ["https://www.youtube.com/@halabalkhaleej"],
+    "areaServed": [
+        {"@type": "Country", "name": "المملكة العربية السعودية"},
+        {"@type": "Country", "name": "الإمارات العربية المتحدة"},
+        {"@type": "Country", "name": "دولة قطر"},
+        {"@type": "Country", "name": "سلطنة عُمان"},
+        {"@type": "Country", "name": "مملكة البحرين"},
+        {"@type": "Country", "name": "دولة الكويت"},
+    ],
+    "knowsAbout": [
+        "أخبار السعودية", "أخبار الإمارات", "أخبار قطر", "أخبار سلطنة عُمان",
+        "أخبار البحرين", "أخبار الكويت", "الاقتصاد الخليجي", "أسعار الذهب والعملات",
+        "الطاقة والنفط", "المواصلات والبنية التحتية", "الخدمات الحكومية",
+        "الصحة", "التعليم", "السياحة والسفر", "المجتمع",
+    ],
     "publishingPrinciples": f"{SITE_URL}/editorial.html",
     "knowsLanguage": ["ar"],
     "contactPoint": [{
