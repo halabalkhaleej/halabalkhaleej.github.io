@@ -1629,12 +1629,9 @@ def main():
     print("built 404.html")
 
     # الصفحات المرجعية الدائمة (صنف مستقل عن الأخبار)
-    try:
-        import reference as _ref
-        _refpages = _ref.render_all(SHELL_TOP, SHELL_FOOT, esc, SITE_URL, breaking)
-    except Exception as _e:
-        print("تعذّر بناء الصفحات المرجعية:", _e)
-        _refpages = []
+    # الصفحات المرجعية شرط للبناء: أي فشل هنا يوقف البناء ولا يُنشر موقع ناقص الدليل.
+    import reference as _ref
+    _refpages = _ref.render_all(SHELL_TOP, SHELL_FOOT, esc, SITE_URL, breaking)
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]

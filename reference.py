@@ -133,9 +133,30 @@ def render(page, shell_top, shell_foot, esc, site_url, breaking=""):
             body.append(f'<p>{esc(p)}</p>')
         t = sec.get("table")
         if t:
-            rows = "".join(
-                "<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>"
-                for r in (t.get("rows") or []))
+            import re as _re
+
+            def _cell(text, href=None):
+                """خلية: رابط داخلي اختياري + دعم [نص](رابط) داخل النص."""
+                out = []
+                for part in _re.split(r"(\[[^\]]+\]\([^)]+\))", str(text)):
+                    m = _re.match(r"\[([^\]]+)\]\(([^)]+)\)", part)
+                    if m:
+                        out.append(f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>')
+                    else:
+                        out.append(esc(part))
+                html = "".join(out)
+                if href:
+                    html = f'<a href="{esc(href)}">{html}</a>'
+                return f"<td>{html}</td>"
+
+            _links = t.get("row_links") or []
+            rows = ""
+            for _i, r in enumerate(t.get("rows") or []):
+                _href = None
+                if _i < len(_links) and _links[_i]:
+                    _href = ref_url(_links[_i])
+                rows += "<tr>" + "".join(
+                    _cell(c, _href if _j == 0 else None) for _j, c in enumerate(r)) + "</tr>"
             head = "".join(f"<th>{esc(h)}</th>" for h in (t.get("headers") or []))
             body.append(f'<div class="tablewrap"><table class="atable"><caption>{esc(t.get("caption", ""))}</caption>'
                         f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
