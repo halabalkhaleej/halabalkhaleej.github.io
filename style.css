@@ -421,3 +421,5 @@ html[data-theme="light"] .calc-card p,html[data-theme="light"] .calc-sub{color:#
 /* فواصل الشريط العلوي: تظهر بين الروابط فقط، فلا تتدلى نقطة في آخر السطر */
 .toplinks{display:inline-flex;flex-wrap:wrap;gap:0 16px;align-items:center}
 .toplinks a + a::before{content:none}
+/* Arabic headlines: never break a word mid-word; wrap on word boundaries only */
+.ncard h3,.ncard p,.art h1,.art h2,.card h3,.hz h3,.sec-title h2{overflow-wrap:normal;word-break:keep-all;hyphens:none}

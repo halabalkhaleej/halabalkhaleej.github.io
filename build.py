@@ -467,12 +467,24 @@ def build_image(article, out_path):
         d.text((x - pad, 66), c, font=f_chip, fill=GOLD2, anchor="rm", direction="rtl", language="ar")
         x -= tw + pad * 2 + 14
 
-    f_title = font(FONT_BLACK, 44)
-    lines = wrap_rtl(d, img_clean(article["title"]), f_title, W - 46 - (px1 + 46))[:5]
+    # العنوان: التفاف على حدود الكلمات فقط. لو كلمة واحدة أعرض من المتاح
+    # نصغّر الخط تدريجياً حتى تدخل كاملة بدل ما تتقطع أو تخرج عن الإطار.
+    title_txt = img_clean(article["title"])
+    max_title_w = W - 46 - (px1 + 46)
+    size = 44
+    while size > 28:
+        f_try = font(FONT_BLACK, size)
+        longest = max((d.textlength(w, font=f_try, direction="rtl", language="ar")
+                       for w in title_txt.split()), default=0)
+        if longest <= max_title_w:
+            break
+        size -= 2
+    f_title = font(FONT_BLACK, size)
+    lines = wrap_rtl(d, title_txt, f_title, max_title_w)[:5]
     y = 168
     for ln in lines:
         d.text((W - 46, y), ln, font=f_title, fill=WHITE, anchor="ra", direction="rtl", language="ar")
-        y += 62
+        y += int(size * 1.41)
 
     sc = 130
     top = H - sc
