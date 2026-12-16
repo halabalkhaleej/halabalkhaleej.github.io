@@ -214,7 +214,7 @@ def index_body(articles):
 <p class="astro-lead">أقسام تغطي ما يهم القارئ في السعودية والإمارات وقطر وعُمان والبحرين والكويت، وكل قسم يعرض ما نُشر فيه فعلًا، مع روابط الجهات الرسمية في كل ملف.</p>
 <div class="cgrid">{''.join(blocks)}</div>
 <div class="cgrid"><div class="cbox"><h3>الدول</h3><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="bahrain.html">البحرين</a></li><li><a href="kuwait.html">الكويت</a></li></ul></div></div>
-<div class="cgrid"><div class="cbox"><h3>ملفات أخرى</h3><ul><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li></ul></div></div>'''
+<div class="cgrid"><div class="cbox"><h3>ملفات أخرى</h3><ul><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="services.html">دليل الخدمات</a></li></ul></div></div>'''
 
 
 def page(name, title, desc, body, breaking, noindex=False):

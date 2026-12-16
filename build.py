@@ -532,7 +532,7 @@ SHELL_TOP = """<!DOCTYPE html>
 <div class="langbox" id="langbox"><button class="langbtn pwabtn appbtn-hd" id="installbtn" type="button" data-install>حمّل تطبيق هلا بالخليج</button><button class="langbtn pwabtn" id="setbtn" type="button" aria-label="إعدادات التطبيق">⚙ الإعدادات</button><button class="langbtn" id="langbtn" type="button" onclick="halaToggleLang()">English</button></div>
 </div></header>
 <div class="breaking"><div class="wrap"><span class="pill">عاجل</span><span class="ticker">{breaking}</span></div></div>
-<nav id="mainnav"><div class="wrap"><button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navlist">☰ القائمة</button><ul id="navlist"><li class="navapp"><button class="navinstall" id="installbtn-nav" type="button" data-install>حمّل تطبيق هلا بالخليج</button></li><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="bahrain.html">البحرين</a></li><li><a href="kuwait.html">الكويت</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="section-calc.html">حاسبات الخليج</a></li></ul></div></nav>
+<nav id="mainnav"><div class="wrap"><button class="navtoggle" id="navtoggle" type="button" aria-expanded="false" aria-controls="navlist">☰ القائمة</button><ul id="navlist"><li class="navapp"><button class="navinstall" id="installbtn-nav" type="button" data-install>حمّل تطبيق هلا بالخليج</button></li><li><a href="index.html">الرئيسية</a></li><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="bahrain.html">البحرين</a></li><li><a href="kuwait.html">الكويت</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="index.html#news">آخر الأخبار</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="services.html">دليل الخدمات</a></li><li><a href="section-calc.html">حاسبات الخليج</a></li></ul></div></nav>
 """
 
 import pwa as _pwa
@@ -544,7 +544,7 @@ SHELL_TOP = SHELL_TOP.replace("{extra_head}", "{extra_head}\n" + _pwa.head_tags(
 SHELL_FOOT = """<footer><div class="wrap">
 <div class="cols">
 <div><h4><span class="notranslate" translate="no">هلا بالخليج</span></h4><p style="font-size:13.5px;margin:0">منصة إخبارية عربية تغطي السعودية والإمارات وقطر وسلطنة عُمان والبحرين والكويت، بمحتوى أصلي ومصادر معلنة وتاريخ واضح لكل خبر.</p></div>
-<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="encyclopedia.html">موسوعة الخليج</a></li><li><a href="feed.xml">RSS</a></li><li><a href="daily.html">دليلك اليوم</a></li><li><a href="search.html">بحث</a></li><li><a href="favourites.html">المفضلة</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
+<div><h4>الأقسام</h4><ul><li><a href="saudi.html">السعودية</a></li><li><a href="uae.html">الإمارات</a></li><li><a href="qatar.html">قطر</a></li><li><a href="oman.html">عُمان</a></li><li><a href="astro.html">الفلك والأبراج</a></li><li><a href="gold-sa.html">الذهب والعملات</a></li><li><a href="holidays-sa.html">العطلات والمناسبات</a></li><li><a href="cities.html">مدن الخليج</a></li><li><a href="map.html">خريطة الخليج</a></li><li><a href="encyclopedia.html">موسوعة الخليج</a></li><li><a href="services.html">دليل الخدمات</a></li><li><a href="feed.xml">RSS</a></li><li><a href="daily.html">دليلك اليوم</a></li><li><a href="search.html">بحث</a></li><li><a href="favourites.html">المفضلة</a></li><li><a href="weekly.html">ملخص الأسبوع</a></li><li><a href="now.html">ماذا يحدث الآن</a></li><li><a href="archive.html">أرشيف الأخبار</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="sections.html">الأقسام</a></li><li><a href="editorial.html">سياسة التحرير</a></li></ul></div>
 <div><h4>الموقع</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="mailto:halabalkhaleej@proton.me">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="editorial.html">سياسة التحرير</a></li><li><a href="corrections.html">تصحيح الأخطاء</a></li><li><a href="terms.html">شروط الاستخدام</a></li><li><a href="disclaimer.html">إخلاء المسؤولية</a></li></ul></div>
 </div>
 <div class="bottom"><span>© 2026&nbsp;<span class="notranslate" translate="no">&nbsp;هلا بالخليج&nbsp;</span>&nbsp;— جميع الحقوق محفوظة</span><span>نبض الخليج.. أخبارك أول بأول</span></div>
@@ -1378,7 +1378,8 @@ def render_country(articles, key, breaking):
         faq_html = ""
     body = f"""<div class="wrap">
 <div class="intro"><h1>أخبار {esc(c["name"])} اليوم</h1>
-<p>{esc(c["stand"])}</p>{country_topics}</div>
+<p>{esc(c["stand"])}</p>{country_topics}
+<p class="astro-line"><a href="services.html#{key}">صفحات دليل الخدمات عن {esc(c["name"])}</a></p></div>
 <div class="sec-title" id="news"><h2>آخر أخبار {esc(c["name"])}</h2><span class="count">{len(rows)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
 <div class="sec-title" id="sections"><h2>بقية الدول</h2></div>
@@ -1644,6 +1645,8 @@ def main():
     urls += [f'{SITE_URL}/article-{a["slug"]}.html' for a in articles]
     urls += [f"{SITE_URL}/" + topic_url(k) for k in topic_slugs]
     urls += [f'{SITE_URL}/ref-{p["slug"]}.html' for p in (_refpages or [])]
+    if _refpages:
+        urls.append(f"{SITE_URL}/services.html")
     # صفحات معلّمة noindex ما تدخلش الـsitemap (تعارض بيظهر في Search Console كخطأ)
     _noindex = set()
     for _p in astro_pages:
@@ -1668,6 +1671,8 @@ def main():
            for a in articles}
     for _p in (_refpages or []):
         _lm[f'{SITE_URL}/ref-{_p["slug"]}.html'] = (_p.get("last_checked") or today)[:10]
+    if _refpages:
+        _lm[f"{SITE_URL}/services.html"] = max((_p.get("last_checked") or today)[:10] for _p in _refpages)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in uniq:
         sm.append(f"<url><loc>{u}</loc><lastmod>{_lm.get(u, today)}</lastmod></url>")
