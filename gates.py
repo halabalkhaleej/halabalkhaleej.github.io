@@ -159,12 +159,30 @@ def check(article, published, now_iso):
 
     # 4) لا أرقام مخترعة: الرقم البارز لازم يكون موجودًا في نص المقال
     stat = article.get("stat", "")
+    cap = article.get("stat_caption") or ""
     digits = re.findall(r"\d[\d.,]*", stat)
+    if stat and not digits:
+        bad.append("stat بلا رقم: بطاقة الخبر تحمل رقمًا فقط، أو تُترك فارغة")
     for d in digits:
         if d not in body:
             bad.append(f"رقم في stat غير موجود في النص: {d}")
-    if len((article.get("stat_caption") or "").split()) > 8:
+    if len(cap.split()) > 8:
         bad.append("stat_caption أطول من 8 كلمات")
+    # 4ج) عبارة البطاقة يجب أن تصف موضوع الخبر نفسه (قرار 16 ديسمبر):
+    #     تشترك في جذر مع العنوان أو المقدمة، أو تحمل رقمًا صريحًا في العبارة نفسها.
+    def _roots(txt):
+        out = set()
+        for w in re.findall(r"[\u0600-\u06FF]{4,}", txt or ""):
+            w = re.sub(r"^ال", "", w)
+            if len(w) >= 4:
+                out.add(w[:4])
+        return out
+    if cap:
+        if stat and not cap:
+            bad.append("stat_caption مطلوب مع stat")
+        _subj = _roots(article.get("title", "")) | _roots(article.get("lead", ""))
+        if _roots(cap) and not (_roots(cap) & _subj) and not re.search(r"\d", cap):
+            bad.append("stat_caption لا تصف موضوع الخبر: لا تشترك مع العنوان أو المقدمة ولا تحمل رقمًا")
 
     # 4ب) سجل فجوة المنافس (خطة التوسع، 16 ديسمبر): أربعة حقول إلزامية لكل مقال جديد
     cg = article.get("competitor_gap") or {}
