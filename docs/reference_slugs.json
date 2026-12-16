@@ -13,6 +13,7 @@
   "ae-sick-leave",
   "ae-visit-visa-fees",
   "bh-salary-dates",
+  "gcc-end-of-service-comparison",
   "kw-salary-dates",
   "om-end-of-service-gratuity",
   "om-salary-dates",
@@ -22,5 +23,5 @@
   "sa-salary-dates"
  ],
  "blocked": {},
- "last_run": "2026-12-16T15:16:34.142199+02:00"
+ "last_run": "2026-12-16T15:30:34.423182+02:00"
 }

@@ -10,7 +10,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = os.path.join(HERE, "reference_pages.json")
 DEFAULT_RECHECK = {"gov": 90, "jobs": 120, "prices": 30}
-COUNTRY_NAMES = {"ae": "الإمارات", "sa": "السعودية", "qa": "قطر",
+COUNTRY_NAMES = {"gcc": "الخليج", "ae": "الإمارات", "sa": "السعودية", "qa": "قطر",
                  "kw": "الكويت", "bh": "البحرين", "om": "عُمان"}
 COUNTRY_ORDER = ["ae", "sa", "qa", "kw", "bh", "om"]
 # موضوعات الدليل بترتيب العرض: الموضوع أولاً ثم الدولة
@@ -137,7 +137,7 @@ def render(page, shell_top, shell_foot, esc, site_url, breaking=""):
                 "<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>"
                 for r in (t.get("rows") or []))
             head = "".join(f"<th>{esc(h)}</th>" for h in (t.get("headers") or []))
-            body.append(f'<div class="tbl"><table><caption>{esc(t.get("caption", ""))}</caption>'
+            body.append(f'<div class="tablewrap"><table class="atable"><caption>{esc(t.get("caption", ""))}</caption>'
                         f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
 
     if page.get("competitor_gap"):
@@ -253,7 +253,25 @@ def render_hub(pages, shell_top, shell_foot, esc, site_url, breaking=""):
                 _groups.append(("", _rest))
         else:
             _groups.append(("", tpages))
+        _gcc = [p for p in tpages if p.get("country_key") == "gcc"]
+        if _gcc:
+            body.append(f'<h3 class="gccblock">{esc(COUNTRY_NAMES["gcc"])}</h3><ul class="dirlist">')
+            for p in sorted(_gcc, key=lambda x: (x.get("last_checked") or ""), reverse=True):
+                q = p.get("question") or p.get("title", "")
+                line = (p.get("answer_short") or p.get("dek") or "").strip()
+                if len(line) > 150:
+                    line = line[:147].rstrip() + "…"
+                body.append(
+                    f'<li><a href="{esc(ref_url(p["slug"]))}">{esc(q)}</a>'
+                    f'<br><span class="srcdate">{esc(line)}</span>'
+                    f'<br><span class="srcdate">آخر تحقق {esc(ar_date((p.get("last_checked") or "")[:10]))}</span></li>')
+                items.append({"@type": "ListItem", "position": len(items) + 1,
+                              "url": f'{site_url}/{ref_url(p["slug"])}', "name": q})
+            body.append('</ul>')
         for _glabel, _gpages in _groups:
+            _gpages = [p for p in _gpages if p.get("country_key") != "gcc"]
+            if not _gpages:
+                continue
             if _glabel:
                 body.append(f'<h3 class="subtopic">{esc(_glabel)}</h3>')
             for ck in COUNTRY_ORDER:
