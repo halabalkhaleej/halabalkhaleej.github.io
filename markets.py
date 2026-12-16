@@ -234,6 +234,12 @@ document.getElementById('res').textContent=(a*r[c]).toLocaleString('ar-EG',{{max
 document.getElementById('amt').addEventListener('input',go);document.getElementById('cur').addEventListener('change',go);go();}})();</script>
 </div>''')
 
+    try:
+        import gold_facts as _gf
+        parts.append(_gf.section(cc, c["name"]))
+    except Exception as _e:
+        print("gold facts:", _e)
+
     _pairs = page_faq(cc, data)
     if _pairs:
         import faq as _faq
