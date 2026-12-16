@@ -12,6 +12,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "img")
+# سجل lastmod: docs/ داخل المستودع لو موجود (نسخة نظيفة)، وإلا مجلد العمل
+_WORK = os.path.dirname(HERE)
+WORK_DOCS = next((d for d in (os.path.join(HERE, "docs"), os.path.join(_WORK, "docs"))
+                  if os.path.isdir(d)), os.path.join(_WORK, "docs"))
 SITE_URL = "https://halabalkhaleej.github.io"
 SITE_NAME = "هلا بالخليج"
 ORG_ID = SITE_URL + "/#organization"
@@ -1667,12 +1671,49 @@ def main():
         seen.add(u)
         uniq.append(u)
     today = datetime.now().strftime("%Y-%m-%d")
+    # lastmod لا يتغيّر إلا لو محتوى الصفحة اتغيّر فعلًا.
+    # المقالات: تاريخ التحديث المسجّل في المقال. الصفحات المرجعية: آخر تحقق.
+    # الباقي: بصمة محتوى الملف، ولو البصمة زي ما هي يفضل التاريخ القديم.
     _lm = {f'{SITE_URL}/article-{a["slug"]}.html': (a.get("updated") or a.get("published") or today)[:10]
            for a in articles}
     for _p in (_refpages or []):
         _lm[f'{SITE_URL}/ref-{_p["slug"]}.html'] = (_p.get("last_checked") or today)[:10]
     if _refpages:
         _lm[f"{SITE_URL}/services.html"] = max((_p.get("last_checked") or today)[:10] for _p in _refpages)
+
+    import hashlib
+    _stamp_path = os.path.join(WORK_DOCS, "sitemap_lastmod.json")
+    try:
+        _stamp = json.load(open(_stamp_path, encoding="utf-8"))
+    except Exception:
+        _stamp = {}
+    def _hash_file(rel):
+        try:
+            with open(os.path.join(HERE, rel), "rb") as fh:
+                return hashlib.md5(fh.read()).hexdigest()
+        except Exception:
+            return ""
+    _new_stamp = {}
+    for u in uniq:
+        if u in _lm:
+            _new_stamp[u] = {"d": _lm[u], "h": ""}
+            continue
+        rel = u[len(SITE_URL) + 1:] or "index.html"
+        h = _hash_file(rel)
+        prev = _stamp.get(u) or {}
+        if h and prev.get("h") == h and prev.get("d"):
+            d = prev["d"]
+        else:
+            d = today
+        _lm[u] = d
+        _new_stamp[u] = {"d": d, "h": h}
+    try:
+        os.makedirs(WORK_DOCS, exist_ok=True)
+        json.dump(_new_stamp, open(_stamp_path, "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=0, sort_keys=True)
+    except Exception as _e:
+        print("تعذّر حفظ سجل lastmod:", _e)
+
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in uniq:
         sm.append(f"<url><loc>{u}</loc><lastmod>{_lm.get(u, today)}</lastmod></url>")
@@ -1680,15 +1721,7 @@ def main():
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm))
 
-    # sitemap-index.xml: فهرس حقيقي بيشاور على خرائط الموقع الفعلية
-    today = datetime.now().strftime("%Y-%m-%d")
-    idx = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for sm_url in (f"{SITE_URL}/sitemap.xml", f"{SITE_URL}/news-sitemap.xml"):
-        idx.append(f"<sitemap><loc>{sm_url}</loc><lastmod>{today}</lastmod></sitemap>")
-    idx.append("</sitemapindex>")
-    with open(os.path.join(HERE, "sitemap-index.xml"), "w", encoding="utf-8") as f:
-        f.write("\n".join(idx))
+    # خرائط الموقع: ملف واحد مسطّح /sitemap.xml فقط (لا فهرس ولا ملف تجريبي)
 
     # news-sitemap.xml: أخبار آخر 48 ساعة فقط، بصيغة خرائط أخبار جوجل
     def xesc(s):
