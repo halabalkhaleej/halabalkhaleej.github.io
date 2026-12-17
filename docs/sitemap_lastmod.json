@@ -701,7 +701,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "18460c54fbaf540038b40ef52c15af50"
+"h": "9ebd485e3172e3519a420f8c3aad2a24"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -931,6 +931,10 @@
 "d": "2026-12-16",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-bh-notice-period.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-bh-probation.html": {
 "d": "2026-12-17",
 "h": ""
@@ -1019,6 +1023,10 @@
 "d": "2026-12-16",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-kw-notice-period.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-kw-probation.html": {
 "d": "2026-12-17",
 "h": ""
@@ -1041,6 +1049,10 @@
 },
 "https://halabalkhaleej.github.io/ref-om-end-of-service-gratuity.html": {
 "d": "2026-12-16",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-om-notice-period.html": {
+"d": "2026-12-17",
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-om-probation.html": {
