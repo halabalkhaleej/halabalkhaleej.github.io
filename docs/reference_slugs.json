@@ -20,6 +20,7 @@
   "ae-visit-visa-fees",
   "bh-annual-leave",
   "bh-end-of-service-gratuity",
+  "bh-probation",
   "bh-salary-dates",
   "bh-sick-leave",
   "bh-working-hours",
@@ -45,6 +46,7 @@
   "kw-sick-leave",
   "kw-working-hours",
   "om-end-of-service-gratuity",
+  "om-probation",
   "om-salary-dates",
   "om-working-hours",
   "qa-annual-leave",
@@ -55,6 +57,7 @@
   "qa-working-hours",
   "sa-annual-leave",
   "sa-end-of-service-gratuity",
+  "sa-probation",
   "sa-resignation-acceptance",
   "sa-salary-dates",
   "sa-sick-leave",
@@ -62,5 +65,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T16:00:20.075199+02:00"
+ "last_run": "2026-12-17T16:16:30.717619+02:00"
 }
