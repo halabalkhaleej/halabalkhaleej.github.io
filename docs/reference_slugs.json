@@ -20,6 +20,7 @@
   "bh-end-of-service-gratuity",
   "bh-salary-dates",
   "gcc-annual-leave-comparison",
+  "gcc-dismissal-without-notice-grounds",
   "gcc-end-of-service-comparison",
   "gcc-gratuity-on-resignation",
   "gcc-gratuity-wage-base",
@@ -41,8 +42,9 @@
   "qa-salary-dates",
   "sa-end-of-service-gratuity",
   "sa-resignation-acceptance",
-  "sa-salary-dates"
+  "sa-salary-dates",
+  "sa-unlawful-termination-compensation"
  ],
  "blocked": {},
- "last_run": "2026-12-17T14:19:52.872713+02:00"
+ "last_run": "2026-12-17T14:38:27.097086+02:00"
 }
