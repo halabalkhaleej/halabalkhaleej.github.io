@@ -20,6 +20,7 @@
   "bh-annual-leave",
   "bh-end-of-service-gratuity",
   "bh-salary-dates",
+  "bh-sick-leave",
   "gcc-annual-leave-comparison",
   "gcc-dismissal-without-notice-grounds",
   "gcc-end-of-service-comparison",
@@ -38,11 +39,13 @@
   "kw-annual-leave",
   "kw-end-of-service-gratuity",
   "kw-salary-dates",
+  "kw-sick-leave",
   "om-end-of-service-gratuity",
   "om-salary-dates",
   "qa-annual-leave",
   "qa-end-of-service-gratuity",
   "qa-salary-dates",
+  "qa-sick-leave",
   "sa-annual-leave",
   "sa-end-of-service-gratuity",
   "sa-resignation-acceptance",
@@ -52,5 +55,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T15:11:41.450738+02:00"
+ "last_run": "2026-12-17T15:27:51.498393+02:00"
 }
