@@ -705,7 +705,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "9188fcf9c482e4db86d3d82fe8b28f15"
+"h": "b98b506ec19b67f25290fbb2bac89894"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -955,6 +955,10 @@
 "d": "2026-12-17",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-bh-rest-day-pay.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-bh-salary-dates.html": {
 "d": "2026-12-16",
 "h": ""
@@ -1023,6 +1027,10 @@
 "d": "2026-12-17",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-gcc-rest-day-pay.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-gcc-salary-payment-rules.html": {
 "d": "2026-12-16",
 "h": ""
@@ -1068,6 +1076,10 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-kw-probation.html": {
+"d": "2026-12-17",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-kw-public-holidays.html": {
 "d": "2026-12-17",
 "h": ""
 },

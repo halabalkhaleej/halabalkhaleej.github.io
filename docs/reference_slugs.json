@@ -26,6 +26,7 @@
   "bh-notice-period",
   "bh-probation",
   "bh-ramadan-hours",
+  "bh-rest-day-pay",
   "bh-salary-dates",
   "bh-sick-leave",
   "bh-working-hours",
@@ -43,6 +44,7 @@
   "gcc-overtime",
   "gcc-probation-period-comparison",
   "gcc-ramadan-hours",
+  "gcc-rest-day-pay",
   "gcc-salary-payment-rules",
   "gcc-shift-work",
   "gcc-sick-leave-comparison",
@@ -55,6 +57,7 @@
   "kw-end-of-service-gratuity",
   "kw-notice-period",
   "kw-probation",
+  "kw-public-holidays",
   "kw-salary-dates",
   "kw-sick-leave",
   "kw-working-hours",
@@ -89,5 +92,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T18:45:39.805306+02:00"
+ "last_run": "2026-12-17T19:04:14.387327+02:00"
 }
