@@ -709,7 +709,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "e03e07f9044bad57c6ace67b3449cbfb"
+"h": "a895611e7adf7efc66f96a9adcb4b43e"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -1064,6 +1064,10 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-gcc-sick-leave-comparison.html": {
+"d": "2026-12-17",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-gcc-study-leave.html": {
 "d": "2026-12-17",
 "h": ""
 },

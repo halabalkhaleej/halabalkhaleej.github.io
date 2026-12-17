@@ -53,6 +53,7 @@
   "gcc-salary-payment-rules",
   "gcc-shift-work",
   "gcc-sick-leave-comparison",
+  "gcc-study-leave",
   "gcc-unlawful-dismissal-compensation",
   "gcc-unpaid-leave",
   "gcc-wage-deduction-limits",
@@ -103,5 +104,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T20:28:20.493633+02:00"
+ "last_run": "2026-12-17T20:45:03.362403+02:00"
 }
