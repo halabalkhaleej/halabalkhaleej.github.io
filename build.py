@@ -1436,6 +1436,14 @@ def normalize_seo():
             html = html.replace(brand_h1, brand_div)
 
         skip_tags = os.path.basename(path) in TAG_OVERRIDE_PAGES
+        # صفحات قائمة تغيير العناوين (17 ديسمبر): عنوانها نهائي ولا يُقص
+        try:
+            import seo_overrides as _so
+            _seo_key = os.path.basename(path)[:-5]
+            if _so.has(_seo_key):
+                skip_tags = True
+        except Exception:
+            pass
 
         # 2) وسم العنوان: قص عند 65 حرفًا (يُستثنى ما له تجاوز صريح في articles.json)
         m = None if skip_tags else _re.search(r"<title>(.*?)</title>", html, _re.S)

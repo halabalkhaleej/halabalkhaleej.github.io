@@ -263,9 +263,15 @@ def head(cc, data):
     url = f"{SITE}/gold-{cc}.html"
     # دبي سوق داخل سوق الإمارات: مفيش مصدر رسمي يفرّق سعرها، فالcanonical لصفحة الإمارات
     canon = f"{SITE}/gold-ae.html" if cc == "dubai" else url
-    title = f"أسعار الذهب والعملات في {c['name']} اليوم | هلا بالخليج"
-    desc = (f"سعر جرام الذهب في {c['name']} بعيارات 24 و22 و21 و18 و14 بالريال/الدرهم، "
-            f"وسعر الأونصة، وأسعار العملات مقابل {c['cur_ar']}، مع وقت آخر تحديث.")
+    import seo_overrides as _seo
+    _key = f"gold-{cc}"
+    if _seo.has(_key):
+        title = _seo.title(_key)
+        desc = _seo.desc(_key)
+    else:
+        title = f"أسعار الذهب والعملات في {c['name']} اليوم | هلا بالخليج"
+        desc = (f"سعر جرام الذهب في {c['name']} بعيارات 24 و22 و21 و18 و14 بالريال/الدرهم، "
+                f"وسعر الأونصة، وأسعار العملات مقابل {c['cur_ar']}، مع وقت آخر تحديث.")
     gold = (data or {}).get("gold") or {}
     ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page",
           "url": url, "name": title, "description": desc, "inLanguage": "ar",

@@ -266,8 +266,9 @@ def build(articles, breaking=""):
         _dm = _gld.get("quote_time") or _gld.get("fetched_at")
     except Exception:
         _dm = None
-    pages.append(write_page("gold-compare.html", "مقارنة أسعار الذهب والعملات بين السعودية والإمارات وقطر وعُمان والبحرين والكويت | هلا بالخليج",
-                            "سعر جرام الذهب بالعملة المحلية في دول الخليج الست وأسعار عملاتها مقابل الدولار.",
+    import seo_overrides as _seo
+    pages.append(write_page("gold-compare.html", _seo.title("gold-compare"),
+                            _seo.desc("gold-compare"),
                             compare_body(), breaking, date_modified=_dm))
     return pages
 

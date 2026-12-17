@@ -220,11 +220,18 @@ def build(articles, breaking=""):
     pages = []
     for s, n, k, d_, _, _ in CITIES:
         cc = CC[k]
-        city_desc = (f"آخر أخبار {cc['name']} وخدمات مدينة {n}: {d_}، "
-                     f"مع أسعار الذهب بال{cc['cur']} والمناسبات والعطلات القادمة.")
+        import seo_overrides as _seo
+        _key = f"city-{s}"
+        if _seo.has(_key):
+            city_title = _seo.title(_key)
+            city_desc = _seo.desc(_key)
+        else:
+            city_title = f"أخبار {n} اليوم — الذهب والمناسبات | هلا بالخليج"
+            city_desc = (f"آخر أخبار {cc['name']} وخدمات مدينة {n}: {d_}، "
+                         f"مع أسعار الذهب بال{cc['cur']} والمناسبات والعطلات القادمة.")
         faq_html, faq_pairs = _faq.city(s, articles)
         ld_nodes = [_faq.ld(f"{SITE}/{city_url(s)}", faq_pairs)] if faq_pairs else []
-        pages.append(page(city_url(s), f"أخبار {n} اليوم — الذهب والمناسبات | هلا بالخليج",
+        pages.append(page(city_url(s), city_title,
                           city_desc, city_body(s, articles, faq_html), breaking,
                           extra_ld=ld_nodes))
     pages.append(page("cities.html", "مدن الخليج — السعودية والإمارات وقطر وعُمان | هلا بالخليج",

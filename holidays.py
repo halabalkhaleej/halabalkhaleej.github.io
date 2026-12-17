@@ -123,9 +123,15 @@ def build(breaking=""):
     for cc in CC:
         c = CC[cc]
         url = f"{SITE}/holidays-{cc}.html"
-        title = f"المناسبات والعطلات الرسمية في {c['name']} 2026 و2027 | هلا بالخليج"
-        desc = (f"العطلات الرسمية والوطنية والدينية في {c['name']} لعامي 2026 و2027، "
-                f"مع العد التنازلي لأقرب مناسبة وتوضيح المؤكد من المتوقع ومصدر كل تاريخ.")
+        import seo_overrides as _seo
+        _key = f"holidays-{cc}"
+        if _seo.has(_key):
+            title = _seo.title(_key)
+            desc = _seo.desc(_key)
+        else:
+            title = f"المناسبات والعطلات الرسمية في {c['name']} 2026 و2027 | هلا بالخليج"
+            desc = (f"العطلات الرسمية والوطنية والدينية في {c['name']} لعامي 2026 و2027، "
+                    f"مع العد التنازلي لأقرب مناسبة وتوضيح المؤكد من المتوقع ومصدر كل تاريخ.")
         ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page",
               "url": url, "name": title, "description": desc, "inLanguage": "ar",
               "isPartOf": {"@id": SITE + "/#website"},
