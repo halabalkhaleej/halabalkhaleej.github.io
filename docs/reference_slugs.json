@@ -6,6 +6,7 @@
   "ae-free-zones-end-of-service",
   "ae-golden-residency",
   "ae-icp-fees",
+  "ae-notice-period",
   "ae-overtime",
   "ae-probation",
   "ae-ramadan-working-hours",
@@ -54,12 +55,14 @@
   "om-working-hours",
   "qa-annual-leave",
   "qa-end-of-service-gratuity",
+  "qa-notice-period",
   "qa-probation",
   "qa-salary-dates",
   "qa-sick-leave",
   "qa-working-hours",
   "sa-annual-leave",
   "sa-end-of-service-gratuity",
+  "sa-notice-period",
   "sa-probation",
   "sa-resignation-acceptance",
   "sa-salary-dates",
@@ -68,5 +71,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T16:33:35.382351+02:00"
+ "last_run": "2026-12-17T16:50:04.034608+02:00"
 }
