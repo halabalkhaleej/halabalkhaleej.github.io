@@ -109,6 +109,74 @@ def climate_block(slug, name):
 <div class="tablewrap"><table class="atable"><thead><tr><th>الشهر</th><th>متوسط أعلى حرارة</th><th>متوسط أدنى حرارة</th></tr></thead><tbody>{cells}</tbody></table></div>
 <p class="astro-line">المصدر: Open-Meteo (بيانات ERA5)، متوسط يومي لكل شهر خلال {d["period"]} عند إحداثيات {d["lat"]:.2f} شمالًا و{d["lon"]:.2f} شرقًا. الأرقام متوسطات مناخية وليست توقعات، وقد يختلف الطقس الفعلي في أي يوم. {esc(best_txt)}</p>'''
 
+
+
+# ---------- محتوى تعميق صفحات المدن (cities_content.json) ----------
+_CONTENT = {"data": None}
+
+
+def _content_all():
+    """يقرأ محتوى المدن مرة واحدة لكل بناء. لو الملف مش موجود، الصفحات تفضل زي ما هي."""
+    if _CONTENT["data"] is None:
+        try:
+            with open(os.path.join(HERE, "cities_content.json"), encoding="utf-8") as f:
+                raw = json.load(f)
+            items = raw if isinstance(raw, list) else [raw]
+            _CONTENT["data"] = {x.get("slug"): x for x in items if isinstance(x, dict) and x.get("slug")}
+        except Exception:
+            _CONTENT["data"] = {}
+    return _CONTENT["data"]
+
+
+def content_pairs(slug):
+    """أزواج الأسئلة والأجوبة الجاهزة من الملف (تُدمج في FAQPage schema مع أسئلة الموقع)."""
+    d = _content_all().get(slug) or {}
+    return [(f.get("q", ""), f.get("a", "")) for f in (d.get("faq") or []) if f.get("q") and f.get("a")]
+
+
+def content_block(slug):
+    """intro + أقسام + جداول + أسئلة + مصادر داخل صفحة المدينة، بنفس ستايل الصفحة."""
+    d = _content_all().get(slug)
+    if not d:
+        return ""
+    out = []
+    intro = (d.get("intro") or "").strip()
+    if intro:
+        out.append('<div class="sec-title"><h2>عن المدينة</h2></div>')
+        out.append(f'<p class="astro-lead">{esc(intro)}</p>')
+    for sec in (d.get("sections") or []):
+        h2 = (sec.get("h2") or "").strip()
+        if not h2:
+            continue
+        out.append(f'<div class="sec-title"><h2>{esc(h2)}</h2></div>')
+        for p in (sec.get("paras") or []):
+            out.append(f'<p>{esc(p)}</p>')
+        t = sec.get("table")
+        if t and t.get("rows"):
+            head = "".join(f'<th>{esc(h)}</th>' for h in (t.get("headers") or []))
+            body = "".join("<tr>" + "".join(f'<td>{esc(c)}</td>' for c in row) + "</tr>"
+                           for row in t["rows"])
+            cap = f'<caption>{esc(t.get("caption", ""))}</caption>' if t.get("caption") else ""
+            out.append(f'<div class="tablewrap"><table class="atable">{cap}'
+                       f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
+        links = sec.get("links") or []
+        if links:
+            items = "".join(f'<li><a href="{esc(l.get("url", "#"))}">{esc(l.get("text") or l.get("name") or l.get("url", ""))}</a></li>'
+                            for l in links if l.get("url"))
+            if items:
+                out.append(f'<ul>{items}</ul>')
+    pairs = content_pairs(slug)
+    if pairs:
+        out.append(_faq._pairs_to_html("أسئلة شائعة عن المدينة", pairs))
+    src = d.get("sources") or []
+    if src:
+        items = "".join(
+            f'<li><a href="{esc(s.get("url", ""))}" target="_blank" rel="noopener nofollow">{esc(s.get("name", ""))}</a></li>'
+            for s in src if s.get("url"))
+        out.append('<div class="sec-title"><h2>مصادر الصفحة</h2></div>'
+                   f'<ul class="sources">{items}</ul>')
+    return "".join(out)
+
 def city_body(slug, articles, faq_html=""):
     c = next(x for x in CITIES if x[0] == slug)
     _, name, key, desc, lat, lon = c
@@ -143,6 +211,7 @@ def city_body(slug, articles, faq_html=""):
 {city_switch(key, slug)}
 <p class="astro-lead">{esc(name)} — {esc(desc)}. هنا آخر أخبار {esc(cc["name"])} وخدمات المدينة من الموقع.</p>
 {_fact}
+{content_block(slug)}
 <div class="sec-title"><h2>خدمات {esc(name)}</h2></div>
 <div class="cgrid">
 <div class="cbox"><h3>أسعار الذهب والعملات</h3><p>الأسعار في {esc(cc["name"])} بالعملة المحلية، مع سعر الأونصة العالمي وتاريخ آخر تحديث.</p><ul><li><a href="gold-{key}.html">أسعار الذهب والعملات في {esc(cc["name"])}</a></li></ul></div>
@@ -233,6 +302,9 @@ def build(articles, breaking=""):
             city_desc = (f"آخر أخبار {cc['name']} وخدمات مدينة {n}: {d_}، "
                          f"مع أسعار الذهب بال{cc['cur']} والمناسبات والعطلات القادمة.")
         faq_html, faq_pairs = _faq.city(s, articles)
+        _extra_pairs = content_pairs(s)
+        if _extra_pairs:
+            faq_pairs = list(faq_pairs) + _extra_pairs
         ld_nodes = [_faq.ld(f"{SITE}/{city_url(s)}", faq_pairs)] if faq_pairs else []
         pages.append(page(city_url(s), city_title,
                           city_desc, city_body(s, articles, faq_html), breaking,
