@@ -1765,6 +1765,9 @@ def main():
     # صفحات داخلية بلا قيمة في البحث (البحث والمفضلة): تفضل حية ومتاحة،
     # لكن ما تنعرضش في خرائط الموقع
     _out_of_sitemap = {f"{SITE_URL}/search.html", f"{SITE_URL}/favourites.html"}
+    # صفحات العناصر الأربع: محتواها داخل compatibility.html وcanonical بتاعها يشير إليه،
+    # فتُخرج من الخريطة (قرار محمود 18 ديسمبر) وتبقى حية 200 بنفس الروابط.
+    _out_of_sitemap |= {f"{SITE_URL}/element-{_e['slug']}.html" for _e in _astro.ELEMENTS}
     seen = set()
     uniq = []
     for u in urls:
