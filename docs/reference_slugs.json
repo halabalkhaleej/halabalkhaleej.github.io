@@ -49,6 +49,7 @@
   "gcc-nursing-hours",
   "gcc-occasional-leave",
   "gcc-overtime",
+  "gcc-pay-in-lieu-of-notice",
   "gcc-probation-period-comparison",
   "gcc-ramadan-hours",
   "gcc-rest-day-pay",
@@ -95,6 +96,7 @@
   "sa-notice-period",
   "sa-occasional-leave",
   "sa-overtime",
+  "sa-pay-in-lieu-of-notice",
   "sa-probation",
   "sa-ramadan-hours",
   "sa-resignation-acceptance",
@@ -106,5 +108,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T21:09:39.647032+02:00"
+ "last_run": "2026-12-17T21:18:57.416718+02:00"
 }
