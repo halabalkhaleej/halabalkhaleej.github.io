@@ -20,7 +20,9 @@ AREA_TOPIC = {"gov": "gov", "jobs": "jobs", "prices": "gov"}
 # ترتيب القائمة هو ترتيب العرض في البوابة.
 TOPIC_KEY_LABELS = [("gratuity", "مكافأة نهاية الخدمة"), ("salary-dates", "مواعيد الرواتب"),
                     ("leave", "الإجازات"), ("overtime", "العمل الإضافي"),
-                    ("residency", "الإقامة"), ("fees", "الرسوم")]
+                    ("residency", "الإقامة"), ("fees", "الرسوم"),
+                    ("notice", "مدة الإخطار"), ("probation", "فترة الاختبار"),
+                    ("deductions", "الخصومات"), ("dismissal", "الفصل والتعويض")]
 TOPIC_KEY_SET = dict(TOPIC_KEY_LABELS)
 
 
@@ -39,6 +41,14 @@ def derive_topic_key(slug):
         return "residency"
     if s.endswith("-fees"):
         return "fees"
+    if "-notice-" in s:
+        return "notice"
+    if "-probation-" in s:
+        return "probation"
+    if "-deduction" in s:
+        return "deductions"
+    if "dismissal" in s:
+        return "dismissal"
     return ""
 
 
