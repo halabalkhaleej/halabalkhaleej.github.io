@@ -38,6 +38,7 @@
   "gcc-end-of-service-comparison",
   "gcc-gratuity-on-resignation",
   "gcc-gratuity-wage-base",
+  "gcc-hajj-leave",
   "gcc-housing-transport-allowance",
   "gcc-labour-claim-limitation",
   "gcc-maternity-leave-comparison",
@@ -83,6 +84,7 @@
   "qa-working-hours",
   "sa-annual-leave",
   "sa-end-of-service-gratuity",
+  "sa-hajj-leave",
   "sa-notice-period",
   "sa-overtime",
   "sa-probation",
@@ -95,5 +97,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T19:21:11.627170+02:00"
+ "last_run": "2026-12-17T19:37:54.489465+02:00"
 }
