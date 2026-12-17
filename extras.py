@@ -143,9 +143,14 @@ def build(articles, breaking=""):
     for pno in range(1, total_pages + 1):
         name = "archive.html" if pno == 1 else f"archive-{pno}.html"
         label = "أرشيف أخبار هلا بالخليج — بحث وتصفية" if pno == 1 else f"أرشيف أخبار هلا بالخليج — صفحة {pno}"
+        if pno == 1:
+            adesc = ("أرشيف هلا بالخليج: ابحث في كل خبر منشور بالكلمة أو الدولة أو القسم أو التاريخ، "
+                     "مع تصفية فورية في الصفحة نفسها.")
+        else:
+            chunk = articles[(pno - 1) * per_page:pno * per_page]
+            adesc = (f"صفحة {pno} من أرشيف هلا بالخليج: أخبار من {ar_date(chunk[-1]['published'])} "
+                     f"إلى {ar_date(chunk[0]['published'])}، مع البحث والتصفية حسب الدولة والقسم والتاريخ.")
         with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
-            f.write(shell(label,
-                          "أرشيف كل الأخبار المنشورة، مع البحث بالكلمة والتصفية حسب الدولة والقسم والتاريخ.",
-                          name, archive_body(articles, pno, per_page), breaking))
+            f.write(shell(label, adesc, name, archive_body(articles, pno, per_page), breaking))
         pages.append(name)
     return pages

@@ -1099,6 +1099,7 @@ def render_home(articles, breaking):
 <a class="homestrip" href="horoscope-{__import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("Africa/Cairo")).date().isoformat()}.html"><b>حظك اليوم</b> — توقعات الأبراج الاثني عشر لهذا اليوم في الحب والعمل والمال. اضغط للقراءة</a>
 <div class="sec-title" id="news"><h2>آخر الأخبار</h2><span class="count">{len(articles)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
+<p class="astro-line"><b>دليل الخليج المرجعي:</b> <a href="ref-gcc-end-of-service-comparison.html">مكافأة نهاية الخدمة في الخليج</a> · <a href="ref-gcc-gratuity-on-resignation.html">المكافأة عند الاستقالة</a> · <a href="ref-gcc-notice-period-comparison.html">مدة الإشعار عند الإنهاء</a> · <a href="ref-gcc-salary-payment-rules.html">مواعيد دفع الرواتب</a> · <a href="ref-gcc-annual-leave-comparison.html">الإجازة السنوية</a> · <a href="ref-gcc-sick-leave-comparison.html">الإجازة المرضية</a> · <a href="services.html">الدليل كاملًا</a></p>
 <div class="sec-title" id="sections"><h2>حسب الدولة</h2></div>
 <div class="cgrid" id="sa">{country_boxes}</div>
 <p class="astro-line"><a href="cities.html"><b>مدن الخليج</b></a> — 21 صفحة مدينة في السعودية والإمارات وقطر وعُمان · <a href="map.html">خريطة الخليج</a> · <a href="sections.html">كل الأقسام</a></p>
@@ -1380,6 +1381,17 @@ def render_topic(articles, slug, breaking):
 <p>{esc(t["desc"])}</p></div>
 <div class="sec-title" id="news"><h2>كل أخبار الملف</h2><span class="count">{len(rows)} خبرًا</span></div>
 <div class="newsgrid">{''.join(cards[:3])}{ad_slot("infeed")}{''.join(cards[3:])}</div>
+<div class="sec-title" id="about"><h2>عن هذا الملف</h2></div>
+<div class="cgrid"><div class="cbox"><h3>كيف نتابع {esc(t["label"])}</h3><ul>
+<li>كل خبر في الملف بمصدرين مستقلين على الأقل، وأولوية للمصدر الرسمي، وتاريخ النشر ظاهر معه.</li>
+<li>لا نضيف خبرًا غير مؤكد لملف ناقص؛ عدد الأخبار يزيد فقط عندما يحدث جديد موثّق.</li>
+<li>الملف مفتوح ويُحدَّث كلما صدر جديد، وما يُنشر يبقى في <a href="archive.html">الأرشيف</a>.</li>
+</ul></div><div class="cbox"><h3>الوصول السريع</h3><ul>
+<li><a href="sections.html">كل الأقسام</a></li>
+<li><a href="services.html">دليل الخدمات والصفحات المرجعية</a></li>
+<li><a href="now.html">ماذا يحدث الآن</a></li>
+<li><a href="archive.html">أرشيف الأخبار بالبحث</a></li>
+</ul></div></div>
 <div class="sec-title" id="sections"><h2>ملفات أخرى</h2></div>
 <div class="cgrid"><div class="cbox"><h3>ملفات الأخبار</h3><ul>{others}</ul></div></div>
 {ad_slot("footer")}

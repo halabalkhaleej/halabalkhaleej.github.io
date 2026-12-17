@@ -156,7 +156,15 @@ JS = """<script>
 </script>"""
 
 
+CAPITALS = [("sa", "الرياض", "saudi.html", "أخبار السعودية"), ("ae", "أبوظبي", "uae.html", "أخبار الإمارات"),
+            ("qa", "الدوحة", "qatar.html", "أخبار قطر"), ("om", "مسقط", "oman.html", "أخبار عُمان")]
+
+
 def body(articles):
+    table_rows = "".join(
+        f'<tr><td>{esc(nm)}</td><td>{esc(cap)}</td><td>{len(C.BY_COUNTRY[k])}</td>'
+        f'<td><a href="{pg}">{esc(lbl)}</a></td></tr>' for k, cap, pg, lbl in CAPITALS
+        for nm in [C.CC[k]["name"]])
     counts = {}
     for a in articles:
         counts[a["country_key"]] = counts.get(a["country_key"], 0) + 1
@@ -172,6 +180,9 @@ def body(articles):
 <p class="astro-lead">خريطة السعودية والإمارات وقطر وعُمان مع مدنها الرئيسية. اضغط على أي مدينة للوصول إلى صفحتها، أو على اسم الدولة لصفحة أخبارها.</p>
 <div class="mapwrap">{build_svg(articles)}<div id="maptip" class="maptip"></div></div>
 <p class="astro-line">الحدود مرسومة من بيانات خرائط مفتوحة (Natural Earth)، والمدن معلّمة بإحداثيات مركز كل مدينة تقريبًا. الخريطة لا تعرض بيانات حية ولا تتصل بأي خدمة خارجية.</p>
+<h2>ماذا تعرض الخريطة</h2>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الدولة</th><th>العاصمة</th><th>مدن على الخريطة</th><th>صفحة الأخبار</th></tr></thead><tbody>{table_rows}</tbody></table></div>
+<p>مرّر المؤشر على أي نقطة ليظهر اسم المدينة، واضغط عليها لفتح صفحتها؛ وعلى الجوال اضغط النقطة مباشرة. هذه الخريطة ترسم السعودية والإمارات وقطر وعُمان، أما البحرين والكويت فلهما صفحتا أخبار مستقلتان: <a href="bahrain.html">البحرين</a> و<a href="kuwait.html">الكويت</a>.</p>
 <div class="sec-title"><h2>مدن الخليج</h2></div>
 <div class="cgrid" id="citylist">{''.join(lists)}</div>
 {JS}'''
