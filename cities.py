@@ -177,6 +177,37 @@ def content_block(slug):
                    f'<ul class="sources">{items}</ul>')
     return "".join(out)
 
+
+
+BRAND_SUFFIX = " | هلا بالخليج"
+
+
+def _fit_title(t, limit=65):
+    """عنوان تحت حد العرض في البحث: يقصّ الذيل عند آخر مسافة ويحتفظ باسم الموقع."""
+    if len(t) <= limit:
+        return t
+    core = t
+    brand = ""
+    if BRAND_SUFFIX in t:
+        core, _, _ = t.rpartition(BRAND_SUFFIX)
+        core = core.strip()
+        brand = BRAND_SUFFIX
+    room = limit - len(brand)
+    if room < 20:
+        return t[:limit].rstrip()
+    cut = core[:room]
+    if " " in cut:
+        cut = cut[:cut.rfind(" ")]
+    cut = cut.rstrip(" —-،")
+    # لو القصّ ساب عبارة مقطوعة، ارجع لآخر فاصل طبيعي (فاصلة أو شرطة) بشرط يفضل معنى كامل
+    if cut and len(cut) < len(core):
+        for sep in (" — ", "، ", "،"):
+            i = cut.rfind(sep)
+            if i >= 25:
+                cut = cut[:i].rstrip(" —-،")
+                break
+    return (cut + brand).strip()
+
 def city_body(slug, articles, faq_html=""):
     c = next(x for x in CITIES if x[0] == slug)
     _, name, key, desc, lat, lon = c
@@ -294,7 +325,11 @@ def build(articles, breaking=""):
         cc = CC[k]
         import seo_overrides as _seo
         _key = f"city-{s}"
-        if _seo.has(_key):
+        _cd = _content_all().get(s) or {}
+        if _cd.get("meta_title") and _cd.get("meta_desc"):
+            city_title = _fit_title(_cd["meta_title"].strip())
+            city_desc = _cd["meta_desc"].strip()
+        elif _seo.has(_key):
             city_title = _seo.title(_key)
             city_desc = _seo.desc(_key)
         else:
