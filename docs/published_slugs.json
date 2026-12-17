@@ -93,6 +93,7 @@
   "sa-cooperatives-regulations-20-percent",
   "sa-data-protection-register-providers",
   "sa-defence-minister-istanbul-erdogan",
+  "sa-eastern-fog-dust-warning-17dec",
   "sa-fixed-investment-q3",
   "sa-fm-leads-g20-delegation",
   "sa-g20-presidency-2030",
@@ -118,7 +119,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-17T05:09:57.604922+02:00",
+ "last_run": "2026-12-17T05:45:24.963840+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
