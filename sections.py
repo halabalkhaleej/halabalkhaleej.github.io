@@ -175,7 +175,30 @@ def stub_body(sec, articles):
             f'<p class="astro-line"><a href="sections.html">كل أقسام الموقع</a></p>')
 
 
-def section_body(sec, articles):
+
+SEC_REF_AREA = {"economy": "jobs", "services": "gov", "calc": "jobs"}
+
+
+def refs_block(sec, refs, n=6):
+    """أهم الصفحات المرجعية في القسم: تُختار من موضوع القسم، والمقارنات الخليجية أولًا."""
+    area = SEC_REF_AREA.get(sec.get("key"))
+    if not area or not refs:
+        return ""
+    pool = [p for p in refs if p.get("area_key") == area]
+    if not pool:
+        return ""
+    pool.sort(key=lambda p: (0 if p.get("country_key") == "gcc" else 1,
+                             (p.get("last_checked") or ""), p.get("slug")))
+    picked = pool[:n]
+    items = "".join(
+        f'<li><a href="ref-{esc(p["slug"])}.html">{esc(p.get("question") or p.get("title", ""))}</a></li>'
+        for p in picked)
+    return ('<div class="sec-title"><h2>صفحات مرجعية في هذا القسم</h2></div>'
+            '<div class="cgrid"><div class="cbox"><h3>الدليل المرجعي</h3><ul>' + items +
+            '</ul></div><div class="cbox"><h3>الدليل كاملًا</h3><ul><li><a href="services.html">'
+            'كل صفحات دليل الخدمات</a></li></ul></div></div>')
+
+def section_body(sec, articles, refs=None):
     rows = rows_for(sec, articles)
     if rows:
         cards = "".join(card(a) for a in rows)
@@ -198,6 +221,7 @@ def section_body(sec, articles):
 <div class="cgrid"><div class="cbox"><h3>الجهات الرسمية</h3><ul>{offs}</ul></div>
 <div class="cbox"><h3>أقسام أخرى</h3><ul>{others}</ul></div>
 <div class="cbox"><h3>من الموقع</h3><ul><li><a href="cities.html">مدن الخليج</a></li><li><a href="gold-sa.html">أسعار الذهب والعملات</a></li><li><a href="holidays-sa.html">المناسبات والعطلات</a></li><li><a href="archive.html">أرشيف الأخبار</a></li></ul></div></div>
+{refs_block(sec, refs or [])}
 {FILTER_JS}'''
 
 
@@ -250,7 +274,7 @@ def page(name, title, desc, body, breaking, noindex=False):
     return name
 
 
-def build(articles, breaking=""):
+def build(articles, breaking="", refs=None):
     pages = []
     for s in SECTIONS:
         n = len(rows_for(s, articles))
@@ -260,7 +284,7 @@ def build(articles, breaking=""):
             continue
         # قسم بأقل من 5 أخبار: مقدمة تحريرية حقيقية + استبعاد مؤقت من الفهرس
         pages.append(page(s["file"], f"{s['name']} | هلا بالخليج", s["lead"],
-                          section_body(s, articles), breaking, noindex=(n < 5)))
+                          section_body(s, articles, refs), breaking, noindex=(n < 5)))
     pages.append(page("sections.html", "أقسام موقع هلا بالخليج — الأخبار والخدمات", 
                       "أقسام موقع هلا بالخليج: الاقتصاد والأعمال، المواصلات والطرق، الصحة والحياة اليومية، المجتمع والتراث، البيئة، التعليم، المستهلك، والتاريخ.",
                       index_body(articles), breaking))

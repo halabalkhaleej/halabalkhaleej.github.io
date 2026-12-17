@@ -119,7 +119,25 @@ def related(page, pages, n=3):
     return out[:n]
 
 
-def render(page, shell_top, shell_foot, esc, site_url, breaking=""):
+
+
+def related_articles(page, articles, n=3):
+    """أحدث المقالات المنشورة المرتبطة بالصفحة المرجعية: نفس البلد أولًا ثم أخبار الخليج."""
+    if not articles:
+        return []
+    ck = page.get("country_key")
+    same = [a for a in articles if a.get("country_key") == ck]
+    gcc = [a for a in articles if a.get("country_key") == "gcc"]
+    out = []
+    for a in same + gcc + list(articles):
+        if a in out:
+            continue
+        out.append(a)
+        if len(out) >= n:
+            break
+    return out
+
+def render(page, shell_top, shell_foot, esc, site_url, breaking="", articles=None):
     slug = page["slug"]
     url = f"{site_url}/{ref_url(slug)}"
     title = page["title"]
@@ -196,6 +214,11 @@ def render(page, shell_top, shell_foot, esc, site_url, breaking=""):
             for r in rel)
         body.append('<div class="relbox"><h2>صفحات ذات صلة</h2><ul>' + items + '</ul>'
                     '<p class="astro-line"><a href="services.html">كل صفحات دليل الخدمات</a></p></div>')
+    _arts = related_articles(page, articles or [], 3)
+    if _arts:
+        _items = "".join(
+            f'<li><a href="article-{esc(a["slug"])}.html">{esc(a["title"])}</a></li>' for a in _arts)
+        body.append('<div class="relbox"><h2>أخبار مرتبطة</h2><ul>' + _items + '</ul></div>')
     body.append('<p class="backlink"><a href="index.html">← عودة إلى الرئيسية</a></p>')
     body.append("</article></div>")
 
@@ -232,7 +255,7 @@ def render(page, shell_top, shell_foot, esc, site_url, breaking=""):
     return top + "".join(body) + shell_foot
 
 
-def render_all(shell_top, shell_foot, esc, site_url, breaking=""):
+def render_all(shell_top, shell_foot, esc, site_url, breaking="", articles=None):
     """يبني كل الصفحات المقبولة. يعيد قائمة الصفحات المبنية."""
     import gates
     pages = load_pages()
@@ -242,7 +265,7 @@ def render_all(shell_top, shell_foot, esc, site_url, breaking=""):
     for p in kept:
         p["_related"] = related(p, kept)
     for p in kept:
-        html = render(p, shell_top, shell_foot, esc, site_url, breaking)
+        html = render(p, shell_top, shell_foot, esc, site_url, breaking, articles)
         with open(os.path.join(HERE, ref_url(p["slug"])), "w", encoding="utf-8") as f:
             f.write(html)
     if blocked:

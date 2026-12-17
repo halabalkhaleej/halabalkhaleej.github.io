@@ -363,7 +363,23 @@ def section_body():
     )
 
 
-def build_section(breaking):
+
+
+def _refs_block(refs, n=6):
+    """روابط الصفحات المرجعية داخل قسم الحاسبات: المقارنات الخليجية أولًا."""
+    pool = [p for p in (refs or []) if p.get("area_key") == "jobs"]
+    if not pool:
+        return ""
+    pool.sort(key=lambda p: (0 if p.get("country_key") == "gcc" else 1,
+                             (p.get("last_checked") or ""), p.get("slug")))
+    items = "".join(
+        f'<li><a href="ref-{B.esc(p["slug"])}.html">{B.esc(p.get("question") or p.get("title", ""))}</a></li>'
+        for p in pool[:n])
+    return ('<div class="calc-notes"><h2>صفحات مرجعية في هذا القسم</h2><ul>' + items + '</ul>'
+            '<p class="astro-line"><a href="services.html">كل صفحات دليل الخدمات</a></p></div>')
+
+
+def build_section(breaking, refs=None):
     url = f"{SITE}/section-calc.html"
     title = "حاسبات الخليج – احسبها صح | هلا بالخليج"
     desc = ("حاسبات عربية مجانية تعمل داخل المتصفح: محوّل العملات الخليجية، مكافأة نهاية الخدمة، "
@@ -375,7 +391,7 @@ def build_section(breaking):
     top = B.SHELL_TOP.format(title=title, desc=desc, breaking=breaking,
                              extra_head=extra, ga_tag=B.GA_TAG)
     top += B.ad_slot("leaderboard")
-    html = top + '<div class="wrap">' + section_body() + "</div>" + B.SHELL_FOOT
+    html = top + '<div class="wrap">' + section_body() + _refs_block(refs) + "</div>" + B.SHELL_FOOT
     return "section-calc.html", html
 
 
@@ -1047,9 +1063,9 @@ def build_zakat(breaking=""):
 
 
 # ============================ نقطة الدخول ============================
-def build(articles=None, breaking=""):
+def build(articles=None, breaking="", refs=None):
     pages = []
-    built = [build_section(breaking), build_currency(breaking), build_eos(breaking),
+    built = [build_section(breaking, refs), build_currency(breaking), build_eos(breaking),
              build_salary(breaking),
              build_zakat(breaking)]
     for item in built:

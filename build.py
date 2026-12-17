@@ -744,7 +744,69 @@ def context_links(a):
     links = " · ".join(f'<a href="{u}">{esc(t)}</a>' for u, t in items)
     return f'<p class="reltopics"><b>خدمات وأسعار مرتبطة:</b> {links}</p>'
 
-def render_article(a, breaking, related):
+
+# ---------- الربط الداخلي: المقالات <-> الصفحات المرجعية ----------
+REF_JOBS_SECTIONS = {"economy", "markets", "industry", "transport", "society", "health", "education"}
+REF_GOV_SECTIONS = {"security", "diplomacy", "tourism", "heritage"}
+_REF_CACHE = {"pages": None}
+
+
+def load_ref_pages():
+    """الصفحات المرجعية المقبولة، تُقرأ مرة واحدة لكل بناء."""
+    if _REF_CACHE["pages"] is None:
+        try:
+            import reference as _r
+            import gates as _g
+            pages = _r.load_pages()
+            kept, _ = _g.filter_reference_pages(pages)
+            _REF_CACHE["pages"] = kept or []
+        except Exception:
+            _REF_CACHE["pages"] = []
+    return _REF_CACHE["pages"]
+
+
+def ref_score(a, p):
+    """أهمية صفحة مرجعية لمقال: نفس البلد أولًا، ثم الموضوع، ثم المقارنات الخليجية."""
+    s = 0
+    ck = a.get("country_key", "")
+    if p.get("country_key") == ck:
+        s += 4
+    elif p.get("country_key") == "gcc":
+        s += 2
+    area = p.get("area_key")
+    sk = a.get("section_key", "")
+    if sk in REF_JOBS_SECTIONS and area == "jobs":
+        s += 2
+    if sk in REF_GOV_SECTIONS and area == "gov":
+        s += 2
+    topics = a.get("topics") or []
+    if "gulf-economy" in topics and area == "jobs":
+        s += 1
+    if "gulf-security" in topics and area == "gov":
+        s += 1
+    return s
+
+
+def refs_for_article(a, pages, n=3):
+    if not pages:
+        return []
+    scored = sorted(pages, key=lambda p: (-ref_score(a, p), (p.get("last_checked") or ""), p.get("slug")))
+    return scored[:n]
+
+
+def ref_link_block(a, pages, n=3):
+    """بلوك «صفحات مرجعية مرتبطة» داخل صفحة المقال، بنفس ستايل بلوك «اقرأ أيضًا»."""
+    picked = refs_for_article(a, pages, n)
+    if not picked:
+        return ""
+    items = "".join(
+        f'<li><a href="ref-{esc(p["slug"])}.html">{esc(p.get("question") or p.get("title", ""))}</a></li>'
+        for p in picked
+    )
+    return f'<div class="relbox"><h3>صفحات مرجعية مرتبطة</h3><ul>{items}</ul></div>'
+
+
+def render_article(a, breaking, related, ref_pages=None):
     fav_btn = ('<p class="favwrap"><button id="favbtn" class="favbtn" data-u="article-' + a["slug"] +
                '.html" data-t="' + esc(a["title"]) + '">☆ أضف إلى المفضلة</button>'
                '<button id="savebtn" class="favbtn savebtn" type="button">⤓ حفظ للقراءة دون إنترنت</button></p>')
@@ -915,6 +977,7 @@ def render_article(a, breaking, related):
 <p class="note">هذا الخبر مبني على المصادر المذكورة أعلاه فقط. أي رقم أو تصريح لم يرد في المصادر لا ينشر على الموقع. راجع <a href="editorial.html">سياسة التحرير</a>.</p>
 {ad_slot("article-end")}
 <div class="relbox"><h3>اقرأ أيضًا</h3><ul>{rel}</ul>{rel_topics}</div>
+{ref_link_block(a, ref_pages or [])}
 {fav_btn}
 <p class="backlink"><a href="index.html">← عودة إلى الرئيسية</a></p>
 </article>
@@ -1535,6 +1598,7 @@ def main():
 
     latest = articles[0]
     breaking = f'<a href="article-{latest["slug"]}.html">{esc(latest["title"])}</a>'
+    ref_pages = load_ref_pages()
 
     for a in articles:
         if a.get("photo"):
@@ -1543,7 +1607,7 @@ def main():
             build_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
         related = related_for(a, articles)
         with open(os.path.join(HERE, f'article-{a["slug"]}.html'), "w", encoding="utf-8") as f:
-            f.write(render_article(a, breaking, related))
+            f.write(render_article(a, breaking, related, ref_pages))
 
     with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_home(articles, breaking))
@@ -1570,13 +1634,13 @@ def main():
     import cities as _cities
     astro_pages += _cities.build(articles, breaking)
     import sections as _sections
-    astro_pages += _sections.build(articles, breaking)
+    astro_pages += _sections.build(articles, breaking, ref_pages)
     import mapgulf as _map
     astro_pages += _map.build(articles, breaking)
     import weekly as _weekly
     astro_pages += _weekly.build(articles, breaking)
     import calc as _calc
-    astro_pages += _calc.build(articles, breaking)
+    astro_pages += _calc.build(articles, breaking, ref_pages)
     import feat as _feat
     astro_pages += _feat.build(articles, breaking)
     import encyclopedia as _enc
@@ -1639,7 +1703,7 @@ def main():
     # الصفحات المرجعية الدائمة (صنف مستقل عن الأخبار)
     # الصفحات المرجعية شرط للبناء: أي فشل هنا يوقف البناء ولا يُنشر موقع ناقص الدليل.
     import reference as _ref
-    _refpages = _ref.render_all(SHELL_TOP, SHELL_FOOT, esc, SITE_URL, breaking)
+    _refpages = _ref.render_all(SHELL_TOP, SHELL_FOOT, esc, SITE_URL, breaking, articles)
 
     # sitemap
     urls = [f"{SITE_URL}/"] + [f"{SITE_URL}/{p}" for p in STATIC_PAGES]
@@ -1683,6 +1747,38 @@ def main():
            for a in articles}
     for _p in (_refpages or []):
         _lm[f'{SITE_URL}/ref-{_p["slug"]}.html'] = (_p.get("last_checked") or today)[:10]
+    # صفحات البلد والملف والمدينة: تاريخ آخر خبر يدخل في الصفحة، لا تاريخ البناء.
+    def _max_upd(items):
+        ds = [(x.get("updated") or x.get("published") or "")[:10] for x in items]
+        ds = [d for d in ds if d]
+        return max(ds) if ds else None
+    for _k in COUNTRY_ORDER:
+        _d = _max_upd([a for a in articles if a.get("country_key") == _k])
+        if _d:
+            _lm[f'{SITE_URL}/{COUNTRIES[_k]["file"]}'] = _d
+    for _k in topic_slugs:
+        _d = _max_upd([a for a in articles if _k in (a.get("topics") or [])])
+        if _d:
+            _lm[f'{SITE_URL}/' + topic_url(_k)] = _d
+    try:
+        import cities as _cities
+        for _c in getattr(_cities, "CITIES", []):
+            _d = _max_upd([a for a in articles if a.get("country_key") == _c[2]])
+            if _d:
+                _lm[f'{SITE_URL}/city-{_c[0]}.html'] = _d
+    except Exception:
+        pass
+    # صفحات الأبراج والعناصر: تاريخ محتوى ملف الفلك، لا يوم إعادة التوليد.
+    try:
+        import datetime as _dt
+        _astro_stamp = _dt.datetime.fromtimestamp(
+            os.path.getmtime(os.path.join(HERE, "astro.json"))).strftime("%Y-%m-%d")
+    except Exception:
+        _astro_stamp = None
+    if _astro_stamp:
+        for _p in astro_pages:
+            if _p.startswith(("burj-", "element-")):
+                _lm[f"{SITE_URL}/{_p}"] = _astro_stamp
     if _refpages:
         _lm[f"{SITE_URL}/services.html"] = max((_p.get("last_checked") or today)[:10] for _p in _refpages)
 

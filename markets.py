@@ -261,8 +261,9 @@ document.getElementById('amt').addEventListener('input',go);document.getElementB
 def head(cc, data):
     c = MK[cc]
     url = f"{SITE}/gold-{cc}.html"
-    # دبي سوق داخل سوق الإمارات: مفيش مصدر رسمي يفرّق سعرها، فالcanonical لصفحة الإمارات
-    canon = f"{SITE}/gold-ae.html" if cc == "dubai" else url
+    # كل صفحة ذهب تشير لنفسها: صفحة دبي لها نص مستقل عن دبي (سوق داخل سوق الإمارات)،
+    # وربطها بـcanonical بصفحة الإمارات كان يمنع فهرستها مع إن محتواها غير مكرر.
+    canon = url
     import seo_overrides as _seo
     _key = f"gold-{cc}"
     if _seo.has(_key):
