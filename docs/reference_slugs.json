@@ -46,6 +46,7 @@
   "gcc-salary-payment-rules",
   "gcc-sick-leave-comparison",
   "gcc-unlawful-dismissal-compensation",
+  "gcc-unpaid-leave",
   "gcc-wage-deduction-limits",
   "gcc-weekly-rest-day",
   "gcc-working-hours-overtime-comparison",
@@ -63,6 +64,7 @@
   "om-probation",
   "om-salary-dates",
   "om-sick-leave",
+  "om-unpaid-leave",
   "om-working-hours",
   "qa-annual-leave",
   "qa-end-of-service-gratuity",
@@ -81,8 +83,9 @@
   "sa-salary-dates",
   "sa-sick-leave",
   "sa-unlawful-termination-compensation",
+  "sa-unpaid-leave",
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T18:14:33.072071+02:00"
+ "last_run": "2026-12-17T18:29:54.680871+02:00"
 }
