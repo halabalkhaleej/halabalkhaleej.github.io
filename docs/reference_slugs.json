@@ -25,6 +25,7 @@
   "bh-end-of-service-gratuity",
   "bh-notice-period",
   "bh-probation",
+  "bh-ramadan-hours",
   "bh-salary-dates",
   "bh-sick-leave",
   "bh-working-hours",
@@ -41,6 +42,7 @@
   "gcc-notice-period-comparison",
   "gcc-overtime",
   "gcc-probation-period-comparison",
+  "gcc-ramadan-hours",
   "gcc-salary-payment-rules",
   "gcc-sick-leave-comparison",
   "gcc-unlawful-dismissal-compensation",
@@ -74,6 +76,7 @@
   "sa-notice-period",
   "sa-overtime",
   "sa-probation",
+  "sa-ramadan-hours",
   "sa-resignation-acceptance",
   "sa-salary-dates",
   "sa-sick-leave",
@@ -81,5 +84,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T17:57:35.731218+02:00"
+ "last_run": "2026-12-17T18:14:33.072071+02:00"
 }
