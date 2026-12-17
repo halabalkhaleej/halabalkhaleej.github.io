@@ -539,3 +539,5 @@ html[data-theme="light"] body.gl .intro,
 html[data-theme="light"] body.gl .appsec,
 html[data-theme="light"] body.gl .homestrip{background:var(--g-bg)}
 html[data-theme="light"] body.gl .adslot.ad-ph{background:rgba(0,0,0,.02)}
+html[data-theme="light"] body.gl .homestrip{color:#242424}
+html[data-theme="light"] body.gl .homestrip b{color:#7A5F10}
