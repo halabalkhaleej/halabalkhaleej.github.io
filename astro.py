@@ -221,20 +221,7 @@ def sign_body(s, d):
     return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), (s["name"], None)])}
 <h1 class="astro-h1">برج {esc(s["name"])} — الصفات والتوافق وتوقعات اليوم</h1>
 <p class="astro-sub">{esc(s["dates"])} · العنصر {esc(el["name"].replace("الأبراج ", ""))} · يحكمه {esc(s["ruler"])} · رمزه {esc(s["symbol"])}</p>
-<div class="hz">
-<div class="hz-head"><h2>توقعات اليوم — {esc(o["date"])}</h2><span class="hz-energy">الطاقة {o["energy"]}/5</span></div>
-<p class="hz-main">{esc(o["gen"])}</p>
-<div class="hz-grid">
-<div><h3>الحب</h3><p>{esc(o["love"])}</p></div>
-<div><h3>العمل</h3><p>{esc(o["work"])}</p></div>
-<div><h3>المال</h3><p>{esc(o["money"])}</p></div>
-</div>
-<div class="hz-grid">
-<div><h3>هذا الأسبوع</h3><p>{esc(o["week"])}</p></div>
-<div><h3>هذا الشهر</h3><p>{esc(o["month"])}</p></div>
-<div><h3>القمر اليوم</h3><p>{esc(ph)} — عمر القمر {age} يومًا.</p></div>
-</div>
-</div>
+<p class="astro-line"><b>توقعات اليوم لبرج {esc(s["name"])}:</b> تُنشر مرة واحدة في <a href="{daily_name(d)}">حظك اليوم – {esc(ar_day(d))}</a> لكل الأبراج الاثني عشر، وتُفتح أيضًا من <a href="astro.html#today">صفحة عالم الفلك والأبراج</a>. لا نكرر النص نفسه في صفحتين.</p>
 <h2>صفات برج {esc(s["name"])}</h2>
 <p>{esc(s["traits"])}</p>
 <div class="two"><div><h3>أقوى ما فيه</h3><ul class="ticks">{strengths}</ul></div>
@@ -285,6 +272,10 @@ def next_events(d):
 
 
 def hub_body(d):
+    sign_rows = "".join(
+        f'<tr><td><a href="burj-{s["slug"]}.html">{esc(s["name"])}</a></td><td>{esc(s["dates"])}</td>'
+        f'<td><a href="element-{s["element"]}.html">{esc(EL_BY[s["element"]]["name"].replace("الأبراج ", ""))}</a></td>'
+        f'<td>{esc(s["ruler"])}</td></tr>' for s in SIGNS)
     ph, _ = moon_phase(d)
     fut = next_events(d)
     nxt = fut[0]["name"] if fut else "لا حدث قريب"
@@ -294,14 +285,12 @@ def hub_body(d):
     return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", None)])}
 <h1 class="astro-h1">عالم الفلك والأبراج</h1>
 <p class="astro-lead">توقعات الأبراج اليومية والأسبوعية والشهرية، وصفات الأبراج والتوافق بينها، والعناصر الأربعة. ومعها قسم منفصل للفلك الحقيقي: الكواكب والنجوم والمجرات والكسوف وزخات الشهب والأحداث الفلكية القادمة.</p>
-<div class="hz">
+<div class="hz" id="today">
 <div class="hz-head"><h2>توقعات اليوم — {esc(ar_day(d))}</h2><span class="hz-energy">القمر: {esc(ph)}</span></div>
-<p class="hz-main">اختر برجك من القائمة، وسطر توقع اليوم مكتوب تحت اسم كل برج. التوقعات تتغير مع كل يوم جديد.</p>
+<p class="hz-main">توقعات الأبراج الاثني عشر لهذا اليوم منشورة مرة واحدة في صفحة واحدة: <a href="horoscope-{d.isoformat()}.html">حظك اليوم – {esc(ar_day(d))}</a>. توقعات اليوم تتغير مع كل يوم جديد، ولا نكرر نصها هنا ولا في صفحات الأبراج.</p>
 </div>
-<div class="sec-title"><h2>حظك اليوم</h2><span class="count">{esc(ar_day(d))}</span></div>
-<p class="daily-link"><a href="horoscope-{d.isoformat()}.html">اقرأ «حظك اليوم – {esc(ar_day(d))}» لكل الأبراج الاثني عشر</a></p>
-<div class="sec-title"><h2>توقعات الأبراج اليوم</h2><span class="count">12 برجًا</span></div>
-<div class="agrid">{sign_cards(d=d)}</div>
+<div class="sec-title"><h2>الأبراج الاثنا عشر</h2><span class="count">12 برجًا</span></div>
+<div class="tablewrap"><table class="atable"><thead><tr><th>البرج</th><th>تواريخه</th><th>العنصر</th><th>يحكمه</th></tr></thead><tbody>{sign_rows}</tbody></table></div>
 <div class="sec-title"><h2>العناصر الأربعة</h2></div>
 <div class="egrid">{els}</div>
 <div class="sec-title"><h2>من قسم الفلك</h2></div>
@@ -321,7 +310,19 @@ def hub_body(d):
 {disclaimer()}"""
 
 
+ECLIPSES = [("2027-02-06", "كسوف حلقي للشمس", "7 دقائق 51 ثانية", "تشيلي والأرجنتين والمحيط الأطلسي"),
+            ("2027-08-02", "كسوف كلي للشمس", "6 دقائق 23 ثانية", "المغرب وإسبانيا والجزائر وليبيا ومصر والسعودية واليمن والصومال"),
+            ("2028-01-26", "كسوف حلقي للشمس", "10 دقائق 27 ثانية", "الإكوادور وبيرو والبرازيل وسورينام وإسبانيا والبرتغال"),
+            ("2028-07-22", "كسوف كلي للشمس", "5 دقائق 10 ثوانٍ", "أستراليا ونيوزيلندا"),
+            ("2029-01-14", "كسوف جزئي للشمس", "—", "أمريكا الشمالية والوسطى"),
+            ("2029-06-12", "كسوف جزئي للشمس", "—", "القطب الشمالي وإسكندنافيا وألاسكا وشمال آسيا وكندا"),
+            ("2029-07-11", "كسوف جزئي للشمس", "—", "جنوب تشيلي وجنوب الأرجنتين"),
+            ("2029-12-05", "كسوف جزئي للشمس", "—", "جنوب الأرجنتين وجنوب تشيلي وأنتاركتيكا")]
+
+
 def calendar_body(d):
+    ecl_rows = "".join(f'<tr><td>{esc(ar_iso(x[0]))}</td><td>{esc(x[1])}</td><td>{esc(x[2])}</td>'
+                       f'<td>{esc(x[3])}</td></tr>' for x in ECLIPSES)
     rows = "".join(
         f'<tr><td>{esc(ar_iso(x["date"]))}</td><td>{esc(x["name"])}</td><td>{esc(x["kind"])}</td></tr>'
         for x in next_events(d)[:12])
@@ -330,6 +331,9 @@ def calendar_body(d):
 <p class="astro-lead">مواعيد الكسوف والخسوف وزخات الشهب في 2026 وما بعده، بالتواريخ المنشورة في المصادر العلمية المذكورة أسفل الصفحة.</p>
 <div class="tablewrap"><table class="atable"><thead><tr><th>التاريخ</th><th>الحدث</th><th>النوع</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="astro-line">القائمة محدثة بتاريخ {esc(ar_day(d))}، وتُعاد مع كل بناء للموقع.</p>
+<h2>الكسوف والخسوف 2027 – 2029</h2>
+<div class="tablewrap"><table class="atable"><thead><tr><th>التاريخ</th><th>النوع</th><th>مدة الكسوف المركزي</th><th>أين يُرى الكسوف الكلي أو الحلقي</th></tr></thead><tbody>{ecl_rows}</tbody></table></div>
+<p class="astro-line">من <a href="https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html" target="_blank" rel="noopener nofollow">NASA — Solar Eclipses: 2021-2030</a>. أقرب كسوف كلي يمر بالخليج هو <b>2 أغسطس 2027</b>: مساره يعبر مصر والسعودية واليمن، ومدة الكسوف الكلي فيه 6 دقائق و23 ثانية.</p>
 <h2>كيف تقرأ الجدول</h2>
 <ul class="ticks">
 <li>التواريخ هي التواريخ المنشورة في المصدر العلمي نفسه، لا تاريخ نشر أي خبر عنها.</li>
@@ -379,7 +383,16 @@ def meteors_body():
 {disclaimer()}"""
 
 
+PLANET_FACTS = {"عطارد": (4879, 57.9), "الزهرة": (12104, 108.2), "الأرض": (12756, 149.6),
+                "المريخ": (6792, 228.0), "المشتري": (142984, 778.5), "زحل": (120536, 1432.0),
+                "أورانوس": (51118, 2867.0), "نبتون": (49528, 4515.0)}
+
+
 def astronomy_body(d):
+    planet_rows = "".join(
+        f'<tr><td>{esc(p["name"])}</td><td>{PLANET_FACTS[p["name"]][0]:,}</td>'
+        f'<td>{PLANET_FACTS[p["name"]][1]}</td><td>{esc(p["note"])}</td></tr>'
+        for p in AST["planets"] if p["name"] in PLANET_FACTS)
     ph, age = moon_phase(d)
     planets = "".join(f'<li><b>{esc(p["name"])}</b> — {esc(p["note"])}</li>' for p in AST["planets"])
     phases = "".join(f'<tr><td>{esc(p["name"])}</td><td>{esc(p["note"])}</td></tr>'
@@ -388,6 +401,8 @@ def astronomy_body(d):
 <h1 class="astro-h1">الفلك: الكواكب والنجوم والمجرات</h1>
 <p class="astro-lead">هذا القسم للفلك الحقيقي لا للتنجيم: كواكب المجموعة الشمسية، والنجوم والمجرات، وأطوار القمر، والكسوف وزخات الشهب بمواعيدها العلمية.</p>
 <h2>المجموعة الشمسية</h2>
+<div class="tablewrap"><table class="atable"><thead><tr><th>الكوكب</th><th>القطر (كم)</th><th>المسافة من الشمس (مليون كم)</th><th>ملاحظة</th></tr></thead><tbody>{planet_rows}</tbody></table></div>
+<p class="astro-line">الأقطار والمسافات من <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank" rel="noopener nofollow">NASA — Planetary Fact Sheet (Metric)</a>. المسافة هي المتوسط إلى الشمس، والقطر بالمقياس المتري.</p>
 <ul class="planets">{planets}</ul>
 <h2>النجوم والمجرات</h2>
 <p>الشمس نجم عادي في مجرة درب التبانة، وهي مجرة حلزونية تضم مئات المليارات من النجوم. تبعد الشمس عن مركز المجرة نحو 26 ألف سنة ضوئية، وتدور حوله دورة كاملة في مئات الملايين من السنين. السنة الضوئية وحدة قياس للمسافات الشاسعة بين النجوم لا للزمن.</p>
@@ -468,20 +483,25 @@ def compatibility_body():
         for b in SIGNS:
             if a["slug"] == b["slug"]:
                 cells.append('<td class="self">—</td>')
-            elif b["name"] in a["best"]:
-                cells.append('<td class="c-best">ممتاز</td>')
-            elif b["name"] in a["good"]:
-                cells.append('<td class="c-good">جيد</td>')
-            elif b["name"] in a["hard"]:
-                cells.append('<td class="c-hard">مجهود</td>')
-            else:
-                cells.append('<td class="c-mid">عادي</td>')
+                continue
+            # المصفوفة متناظرة: عند اختلاف تصنيف الطرفين لبعضهما نعرض الأشد
+            say = lambda x, y: ("hard" if y["name"] in x["hard"] else
+                                "best" if y["name"] in x["best"] else
+                                "good" if y["name"] in x["good"] else "mid")
+            pair = {say(a, b), say(b, a)}
+            lvl = ("hard" if "hard" in pair else "best" if "best" in pair
+                   else "good" if "good" in pair else "mid")
+            cells.append({"hard": '<td class="c-hard">مجهود</td>',
+                          "best": '<td class="c-best">ممتاز</td>',
+                          "good": '<td class="c-good">جيد</td>',
+                          "mid": '<td class="c-mid">عادي</td>'}[lvl])
         rows.append(f'<tr><th>{esc(a["name"])}</th>{"".join(cells)}</tr>')
     return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("التوافق", None)])}
 <h1 class="astro-h1">التوافق بين الأبراج</h1>
 <p class="astro-lead">جدول التوافق كما يُذكر في المعتقدات الفلكية الشائعة: الأبراج من نفس العنصر أو العناصر المتوافقة تُعدّ أسهل في العلاقة، والمتقابلة تحتاج مجهودًا أكبر. هذا تصنيف ترفيهي لا حكم على أي علاقة حقيقية.</p>
 <div class="tablewrap"><table class="atable compat"><thead><tr><th>البرج</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <div class="legend"><span class="c-best">ممتاز</span><span class="c-good">جيد</span><span class="c-mid">عادي</span><span class="c-hard">يحتاج مجهودًا</span></div>
+<p class="astro-line">المصفوفة متناظرة: تصنيف الحمل للسرطان هو تصنيف السرطان للحمل. وحيث كانت قوائم الأبراج في المصدر مختلفة في الاتجاهين، نعرض التصنيف الأشد من الاثنين.</p>
 <h2>قاعدة العناصر</h2>
 <p>النار تتفق مع الهواء لأن الهواء يغذيها، والتراب يتفق مع الماء لأن الماء يخصب التراب. النار مع الماء والنار مع التراب علاقات تحتاج صبرًا، والهواء مع الماء يحتاج ترجمة دائمة بين الفكر والشعور.</p>
 <div class="egrid">{"".join(f'<a class="ecard" href="element-{e["slug"]}.html"><b>{esc(e["name"])}</b><span>{esc(e["short"])}</span></a>' for e in ELEMENTS)}</div>
