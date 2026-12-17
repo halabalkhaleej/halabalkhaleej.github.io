@@ -10,6 +10,8 @@ import math, os, html, re
 from datetime import datetime, timedelta, timezone
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
+import gates  # قائمة النطاقات الرسمية: صفة «رسمي» تُشتق من الرابط لا من وسم المحرر
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "img")
 # سجل lastmod: docs/ داخل المستودع لو موجود (نسخة نظيفة)، وإلا مجلد العمل
@@ -812,7 +814,7 @@ def render_article(a, breaking, related, ref_pages=None):
                '<button id="savebtn" class="favbtn savebtn" type="button">⤓ حفظ للقراءة دون إنترنت</button></p>')
     src_items = []
     for s in a["sources"]:
-        badge = '<span class="badge">مصدر رسمي</span>' if s.get("official") else ""
+        badge = '<span class="badge">مصدر رسمي</span>' if gates._is_official(s) else ""
         src_items.append(
             f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener nofollow">{esc(s["name"])}</a>{badge}'
             f'<span class="srcdate">نُشر في {esc(s["date"])}</span></li>'

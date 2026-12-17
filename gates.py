@@ -51,6 +51,33 @@ def _domain(url):
     d = m.group(1).lower()
     return d[4:] if d.startswith("www.") else d
 
+OFFICIAL_PATH = os.path.join(HERE, "official_domains.json")
+
+
+def _official_domains():
+    """النطاقات الرسمية من الملف: كل قائمة بلد + القوائم الدولية. الوسم official مشتق منها، لا يكتبه المحرر."""
+    try:
+        data = json.load(open(OFFICIAL_PATH, encoding="utf-8"))
+    except Exception:
+        return set()
+    out = set()
+    for k, v in data.items():
+        if isinstance(v, list) and k != "verified_live":
+            out.update(x.strip().lower() for x in v if isinstance(x, str))
+    return out
+
+
+OFFICIAL_DOMAINS = _official_domains()
+
+
+def _is_official(src):
+    """المصدر رسمي إذا كان نطاقه في القائمة الرسمية (أو نطاقًا فرعيًا منها)."""
+    d = _domain(src.get("url"))
+    if not d:
+        return False
+    return any(d == x or d.endswith("." + x) for x in OFFICIAL_DOMAINS)
+
+
 MIN_WORDS = 120
 DUP_THRESHOLD = 0.55          # تشابه العناوين + أول الكلمات
 STALE_HOURS = 72              # خبر أقدم من 3 أيام لا يُنشر كجديد
@@ -129,7 +156,12 @@ def check(article, published, now_iso):
 
     # 2ج) الخبر الرسمي الطبيعة يحتاج مصدرًا رسميًا مسمّى
     official_nature = any(w in (title + " " + article.get("lead", "")) for w in OFFICIAL_MARKERS)
-    if official_nature and not any(s.get("official") for s in srcs):
+    # صفة «رسمي» تُشتق من نطاق الرابط، ولا تُقبل من وسم المحرر
+    off = [s for s in srcs if _is_official(s)]
+    for s in srcs:
+        if s.get("official") and not _is_official(s):
+            bad.append(f"مصدر موسوم رسميًا ونطاقه ليس في قائمة النطاقات الرسمية: {_domain(s.get('url')) or 'بلا نطاق'}")
+    if official_nature and not off:
         bad.append("خبر رسمي بلا مصدر رسمي مسمّى")
 
     # 3) الحساسية: وفيات/حوادث/صحة/أمن تحتاج مصدرًا رسميًا + مصدرًا ثانيًا مستقلًا
@@ -147,13 +179,13 @@ def check(article, published, now_iso):
                     or any(w in scan for w in CASUALTY_WORDS)
                     or any(w in title_scan for w in SENSITIVE_WORDS))
     if is_sensitive:
-        official = [s for s in srcs if s.get("official")]
-        independent = [s for s in srcs if not s.get("official")]
+        official = off
+        independent = [s for s in srcs if not _is_official(s)]
         if not official:
             bad.append("خبر حساس بلا مصدر رسمي مسمّى")
         if not independent:
             bad.append("خبر حساس بلا مصدر ثانٍ مستقل")
-    elif not any(s.get("official") for s in srcs):
+    elif not off:
         # خبر غير حساس وغير رسمي: مصدران مستقلان كافيان، ويُسجّل تنبيه للمراجعة فقط
         article.setdefault("_soft_warnings", []).append("بلا مصدر رسمي مسمّى (خبر غير رسمي الطبيعة)")
 
@@ -380,6 +412,15 @@ def save_reference_manifest(m):
     json.dump(m, open(REFERENCE_MANIFEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def _ref_official_notes(page):
+    """تنبيه فقط (لا رفض): مصدر موسوم رسميًا ونطاقه ليس في قائمة النطاقات الرسمية."""
+    out = []
+    for s in page.get("sources") or []:
+        if s.get("official") and not _is_official(s):
+            out.append("مصدر موسوم رسميًا ونطاقه ليس في القائمة: %s" % (_domain(s.get("url")) or "بلا نطاق"))
+    return out
+
+
 def filter_reference_pages(pages, now_iso=None):
     """يرجع (المقبولة، المرفوضة) للصفحات المرجعية بقواعدها الخاصة."""
     from datetime import datetime, timezone, timedelta
@@ -401,6 +442,13 @@ def filter_reference_pages(pages, now_iso=None):
     man["blocked"] = {p.get("slug", ""): why for p, why in blocked}
     man["last_run"] = now_iso
     save_reference_manifest(man)
+    notes = 0
+    for p in kept:
+        for n in _ref_official_notes(p):
+            print("  تنبيه مصدر مرجعي: %s — %s" % (p.get("slug", "?"), n))
+            notes += 1
+    if notes:
+        print("بوابة المرجعي: %d تنبيه نطاق رسمي (لا رفض)" % notes)
     return kept, blocked
 
 

@@ -75,6 +75,28 @@ def _submit(urls):
         return e.code, e.read(400).decode("utf-8", "replace")
 
 
+def _extra_pages():
+    """صفحات غير المقالات: الدليل المرجعي وصفحات المدن. تُشعر أيضًا لأنها صفحات فهرسة."""
+    out = []
+    try:
+        refs = json.load(open(os.path.join(HERE, "reference_pages.json"), encoding="utf-8"))
+        for r in refs:
+            slug = r.get("slug")
+            if slug:
+                out.append((f"{SITE_URL}/ref-{slug}.html",
+                            str(r.get("last_checked") or r.get("updated") or "static")))
+    except Exception:
+        pass
+    try:
+        cities = json.load(open(os.path.join(HERE, "cities.json"), encoding="utf-8"))
+        for c in cities:
+            if c.get("url"):
+                out.append((f"{SITE_URL}/{c['url']}", "city"))
+    except Exception:
+        pass
+    return out
+
+
 def pending(articles):
     state = _load_state()
     out = []
@@ -87,6 +109,9 @@ def pending(articles):
         if state.get(url) == stamp:
             continue
         out.append((url, stamp))
+    for url, stamp in _extra_pages():
+        if state.get(url) != stamp:
+            out.append((url, stamp))
     return out
 
 
