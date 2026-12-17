@@ -438,7 +438,7 @@ def hub_body(d):
 <p class="astro-lead">توقعات الأبراج اليومية والأسبوعية والشهرية، وصفات الأبراج والتوافق بينها، والعناصر الأربعة. ومعها قسم منفصل للفلك الحقيقي: الكواكب والنجوم والمجرات والكسوف وزخات الشهب والأحداث الفلكية القادمة.</p>
 <div class="hz" id="today">
 <div class="hz-head"><h2>توقعات اليوم — {esc(ar_day(d))}</h2><span class="hz-energy">القمر: {esc(ph)}</span></div>
-<p class="hz-main">توقعات الأبراج الاثني عشر لهذا اليوم منشورة مرة واحدة في صفحة واحدة: <a href="horoscope-{d.isoformat()}.html">حظك اليوم – {esc(ar_day(d))}</a>. توقعات اليوم تتغير مع كل يوم جديد، ولا نكرر نصها هنا ولا في صفحات الأبراج.</p>
+<p class="hz-main">توقعات الأبراج الاثني عشر لهذا اليوم منشورة مرة واحدة في صفحة واحدة: <a href="horoscope-{d.isoformat()}.html">حظك اليوم – {esc(ar_day(d))}</a>. توقعات اليوم تتغير مع كل يوم جديد، والنص الكامل لكل برج في صفحة برجه، وهذه الصفحة مدخل واحد إليها.</p>
 </div>
 <div class="sec-title"><h2>الأبراج الاثنا عشر</h2><span class="count">12 برجًا</span></div>
 <div class="tablewrap"><table class="atable"><thead><tr><th>البرج</th><th>تواريخه</th><th>العنصر</th><th>يحكمه</th></tr></thead><tbody>{sign_rows}</tbody></table></div>
