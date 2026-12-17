@@ -1152,6 +1152,7 @@ def render_home(articles, breaking):
     body = body.replace('<div class="cbox"><h3>عُمان', '<div class="cbox" id="om"><h3>عُمان')
     body = body.replace('<div class="cbox" id="sa"><h3>السعودية', '<div class="cbox" id="sa"><h3>السعودية')
     body = body.replace('<div class="cbox"><h3>السعودية', '<div class="cbox" id="sa"><h3>السعودية')
+    top = top.replace("<body>", '<body class="gl">', 1)  # طبقة زجاجية للرئيسية فقط لحد الموافقة
     return top + body + SHELL_FOOT
 
 
