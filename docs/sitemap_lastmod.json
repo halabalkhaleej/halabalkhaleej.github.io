@@ -709,7 +709,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "b0c5b498fb3ea1c9e2ae0054f2dc2cce"
+"h": "8f4cd2cfbefae6c2dab3bc5c11d5be96"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -865,6 +865,10 @@
 },
 "https://halabalkhaleej.github.io/ref-ae-end-of-service-gratuity.html": {
 "d": "2026-12-16",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-ae-experience-certificate.html": {
+"d": "2026-12-17",
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-ae-flexible-work.html": {
@@ -1069,6 +1073,10 @@
 },
 "https://halabalkhaleej.github.io/ref-gcc-salary-payment-rules.html": {
 "d": "2026-12-16",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-gcc-service-certificate.html": {
+"d": "2026-12-17",
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-gcc-shift-work.html": {

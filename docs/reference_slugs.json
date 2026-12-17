@@ -3,6 +3,7 @@
   "ae-annual-leave",
   "ae-emirates-id-fees",
   "ae-end-of-service-gratuity",
+  "ae-experience-certificate",
   "ae-flexible-work",
   "ae-free-zones-end-of-service",
   "ae-golden-residency",
@@ -54,6 +55,7 @@
   "gcc-ramadan-hours",
   "gcc-rest-day-pay",
   "gcc-salary-payment-rules",
+  "gcc-service-certificate",
   "gcc-shift-work",
   "gcc-sick-leave-comparison",
   "gcc-study-leave",
@@ -108,5 +110,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T21:18:57.416718+02:00"
+ "last_run": "2026-12-17T21:35:53.518103+02:00"
 }
