@@ -17,6 +17,7 @@
   "ae-endowment-district-construction",
   "ae-etisalat-ai-voice-assistants",
   "ae-federal-hr-family-leave-amendments",
+  "ae-fm-israeli-counterpart-abu-dhabi",
   "ae-freezone-decree",
   "ae-gargash-gcc-trust",
   "ae-ihya-fishing-areas-rehabilitation",
@@ -125,7 +126,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-17T21:48:42.254853+02:00",
+ "last_run": "2026-12-17T21:55:02.474043+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
