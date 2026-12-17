@@ -89,6 +89,7 @@
   "sa-cma-reits-rules-consultation",
   "sa-coalition-drones-sanaa-university",
   "sa-coalition-houthi-camp-strike",
+  "sa-coalition-two-ballistic-missiles-east",
   "sa-consumer-protection-law",
   "sa-cooperatives-regulations-20-percent",
   "sa-data-protection-register-providers",
@@ -119,7 +120,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-17T05:56:49.389340+02:00",
+ "last_run": "2026-12-17T07:45:47.015243+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
