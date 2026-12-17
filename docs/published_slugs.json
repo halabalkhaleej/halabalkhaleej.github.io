@@ -94,6 +94,7 @@
   "sa-cooperatives-regulations-20-percent",
   "sa-data-protection-register-providers",
   "sa-defence-minister-istanbul-erdogan",
+  "sa-defense-minister-london-official-visit",
   "sa-eastern-fog-dust-warning-17dec",
   "sa-fixed-investment-q3",
   "sa-fm-berlin-quartet-e4-meeting",
@@ -122,10 +123,8 @@
   "sa-westinghouse-nuclear",
   "sa-wheat-tender-595"
  ],
- "blocked": {
-  "sa-defense-minister-london-official-visit": "رقم في stat غير موجود في النص: 17"
- },
- "last_run": "2026-12-17T17:48:44.668056+02:00",
+ "blocked": {},
+ "last_run": "2026-12-17T17:52:44.079265+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
