@@ -521,3 +521,21 @@ body.gl footer{border-top:1px solid var(--g-bd)}
     transition:none!important;transform:none!important}
   body.gl .ncard:hover{transform:none}
 }
+/* الوضع النهاري: نفس الطبقة الزجاجية بقيم فاتحة، حتى لا تكسر مبدّل الثيم */
+html[data-theme="light"] body.gl{
+  --g-bg:linear-gradient(155deg,rgba(255,255,255,.88),rgba(255,255,255,.60) 50%,rgba(255,255,255,.80));
+  --g-bg-soft:linear-gradient(155deg,rgba(255,255,255,.80),rgba(255,255,255,.55) 60%,rgba(255,255,255,.72));
+  --g-bd:rgba(20,20,20,.10);
+  --g-bd-gold:rgba(154,122,24,.40);
+  --g-hi:inset 0 1px 0 rgba(255,255,255,.95);
+  --g-sh:0 10px 26px rgba(70,60,25,.12);
+}
+html[data-theme="light"] body.gl .top{background:rgba(255,255,255,.72);color:#2A2A2A}
+html[data-theme="light"] body.gl nav{background:rgba(255,255,255,.70)}
+html[data-theme="light"] body.gl .chip{background:rgba(0,0,0,.04);border-color:rgba(20,20,20,.12)}
+html[data-theme="light"] body.gl .ncard,
+html[data-theme="light"] body.gl .cbox,
+html[data-theme="light"] body.gl .intro,
+html[data-theme="light"] body.gl .appsec,
+html[data-theme="light"] body.gl .homestrip{background:var(--g-bg)}
+html[data-theme="light"] body.gl .adslot.ad-ph{background:rgba(0,0,0,.02)}
