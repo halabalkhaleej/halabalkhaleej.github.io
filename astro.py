@@ -152,11 +152,12 @@ def moon_phase(d):
     return AST["moon_phases"][idx]["name"], round(age, 1)
 
 
-def head_block(title, desc, path, ld=None, image=None):
+def head_block(title, desc, path, ld=None, image=None, canonical=None):
     url = f"{SITE}/{path}"
+    canon = f"{SITE}/{canonical}" if canonical else url
     img = image or f"{SITE}/favicon.png"
     extra = (
-        f'<link rel="canonical" href="{esc(url)}">'
+        f'<link rel="canonical" href="{esc(canon)}">'
         f'<meta property="og:type" content="website">'
         f'<meta property="og:site_name" content="هلا بالخليج">'
         f'<meta property="og:locale" content="ar_AR">'
@@ -175,10 +176,10 @@ def head_block(title, desc, path, ld=None, image=None):
     return extra
 
 
-def page(title, desc, path, body, ld=None, breaking="", image=None):
+def page(title, desc, path, body, ld=None, breaking="", image=None, canonical=None):
     top = B.SHELL_TOP.format(
         title=title, desc=desc, breaking=breaking,
-        extra_head=head_block(title, desc, path, ld, image), ga_tag=B.GA_TAG,
+        extra_head=head_block(title, desc, path, ld, image, canonical), ga_tag=B.GA_TAG,
     )
     top += B.ad_slot("leaderboard")
     return top + '<div class="wrap">' + body + '</div>' + B.SHELL_FOOT
@@ -475,6 +476,20 @@ def moon_body(d):
 {disclaimer()}"""
 
 
+def elements_detail():
+    """محتوى صفحات العناصر الأربعة كاملًا داخل صفحة التوافق (قرار محمود 18 ديسمبر)."""
+    out = []
+    for e in ELEMENTS:
+        signs = " · ".join(f'<a href="burj-{BY_SLUG[k]["slug"]}.html">{esc(BY_SLUG[k]["name"])}</a>'
+                           for k in e["signs"])
+        rels = "".join(f'<li><b>{esc(EL_BY[k]["name"])}:</b> {esc(v)}</li>' for k, v in e["with"].items())
+        out.append(f'<div class="cbox"><h3>{esc(e["name"])}</h3>'
+                   f'<p>{esc(e["desc"])}</p>'
+                   f'<p class="astro-line">أبراجه: {signs}</p>'
+                   f'<ul>{rels}</ul></div>')
+    return '<div class="cgrid">' + "".join(out) + '</div>'
+
+
 def compatibility_body():
     head = "".join(f"<th>{esc(s['name'])}</th>" for s in SIGNS)
     rows = []
@@ -505,6 +520,8 @@ def compatibility_body():
 <h2>قاعدة العناصر</h2>
 <p>النار تتفق مع الهواء لأن الهواء يغذيها، والتراب يتفق مع الماء لأن الماء يخصب التراب. النار مع الماء والنار مع التراب علاقات تحتاج صبرًا، والهواء مع الماء يحتاج ترجمة دائمة بين الفكر والشعور.</p>
 <div class="egrid">{"".join(f'<a class="ecard" href="element-{e["slug"]}.html"><b>{esc(e["name"])}</b><span>{esc(e["short"])}</span></a>' for e in ELEMENTS)}</div>
+<div class="sec-title"><h2>العناصر الأربعة بالتفصيل</h2></div>
+{elements_detail()}
 {disclaimer()}"""
 
 
@@ -566,9 +583,9 @@ def daily_head(d):
 def build(articles, breaking=""):
     d = today()
     pages = []
-    def write(name, title, desc, body, ld=None):
+    def write(name, title, desc, body, ld=None, canonical=None):
         with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
-            f.write(page(title, desc, name, body, ld, breaking))
+            f.write(page(title, desc, name, body, ld, breaking, canonical=canonical))
         pages.append(name)
 
     for s in SIGNS:
@@ -601,7 +618,8 @@ def build(articles, breaking=""):
               "publisher": {"@id": SITE + "/#organization"}}
         write(f"element-{e['slug']}.html",
               f"{e['name']} — {e['short']} | هلا بالخليج",
-              f"{e['name']}: {e['short']}، وصفاتها وعلاقتها ببقية العناصر في التنجيم.", element_body(e), ld)
+              f"{e['name']}: {e['short']}، وصفاتها وعلاقتها ببقية العناصر في التنجيم.", element_body(e), ld,
+              canonical="compatibility.html")
 
     write("astro.html", "عالم الفلك والأبراج — توقعات اليوم والتوافق | هلا بالخليج",
           "توقعات الأبراج اليومية والأسبوعية والشهرية، صفات الأبراج والتوافق والعناصر الأربعة، وقسم للفلك الحقيقي.",
