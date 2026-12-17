@@ -709,7 +709,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "a895611e7adf7efc66f96a9adcb4b43e"
+"h": "835c2aff7d2fcc9fc020b4574536bbdc"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -867,6 +867,10 @@
 "d": "2026-12-16",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-ae-flexible-work.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-ae-free-zones-end-of-service.html": {
 "d": "2026-12-17",
 "h": ""
@@ -1001,6 +1005,10 @@
 },
 "https://halabalkhaleej.github.io/ref-gcc-end-of-service-comparison.html": {
 "d": "2026-12-16",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-gcc-flexible-work.html": {
+"d": "2026-12-17",
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-gcc-gratuity-on-resignation.html": {

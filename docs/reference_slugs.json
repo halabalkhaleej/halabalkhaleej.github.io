@@ -3,6 +3,7 @@
   "ae-annual-leave",
   "ae-emirates-id-fees",
   "ae-end-of-service-gratuity",
+  "ae-flexible-work",
   "ae-free-zones-end-of-service",
   "ae-golden-residency",
   "ae-icp-fees",
@@ -37,6 +38,7 @@
   "gcc-casual-leave",
   "gcc-dismissal-without-notice-grounds",
   "gcc-end-of-service-comparison",
+  "gcc-flexible-work",
   "gcc-gratuity-on-resignation",
   "gcc-gratuity-wage-base",
   "gcc-hajj-leave",
@@ -104,5 +106,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T20:45:03.362403+02:00"
+ "last_run": "2026-12-17T21:01:39.116551+02:00"
 }
