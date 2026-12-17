@@ -132,6 +132,8 @@ def city_body(slug, articles, faq_html=""):
     rows = [a for a in articles if a["country_key"] == key][:4]
     news = "".join(card(a) for a in rows) or '<p class="astro-line">لا توجد أخبار منشورة عن هذه الدولة بعد.</p>'
     climate_html = climate_block(slug, name)
+    import city_facts as _cf
+    _fact = _cf.block(slug)
     others = "".join(f'<li><a href="{city_url(s)}">{esc(n)}</a></li>'
                      for s, n, k, *_ in BY_COUNTRY[key] if s != slug)
     otherc = "".join(f'<li><a href="{cc2["page"]}">أخبار {esc(cc2["name"])}</a></li>'
@@ -140,6 +142,7 @@ def city_body(slug, articles, faq_html=""):
 <h1 class="astro-h1">أخبار {esc(name)} اليوم</h1>
 {city_switch(key, slug)}
 <p class="astro-lead">{esc(name)} — {esc(desc)}. هنا آخر أخبار {esc(cc["name"])} وخدمات المدينة من الموقع.</p>
+{_fact}
 <div class="sec-title"><h2>خدمات {esc(name)}</h2></div>
 <div class="cgrid">
 <div class="cbox"><h3>أسعار الذهب والعملات</h3><p>الأسعار في {esc(cc["name"])} بالعملة المحلية، مع سعر الأونصة العالمي وتاريخ آخر تحديث.</p><ul><li><a href="gold-{key}.html">أسعار الذهب والعملات في {esc(cc["name"])}</a></li></ul></div>
