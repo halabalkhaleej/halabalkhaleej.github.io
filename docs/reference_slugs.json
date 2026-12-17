@@ -21,6 +21,7 @@
   "ae-unemployment-insurance",
   "ae-visit-visa-fees",
   "bh-annual-leave",
+  "bh-casual-leave",
   "bh-end-of-service-gratuity",
   "bh-notice-period",
   "bh-probation",
@@ -29,6 +30,7 @@
   "bh-working-hours",
   "gcc-annual-leave-comparison",
   "gcc-annual-leave-encashment",
+  "gcc-casual-leave",
   "gcc-dismissal-without-notice-grounds",
   "gcc-end-of-service-comparison",
   "gcc-gratuity-on-resignation",
@@ -77,5 +79,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T17:23:02.749696+02:00"
+ "last_run": "2026-12-17T17:40:12.783870+02:00"
 }

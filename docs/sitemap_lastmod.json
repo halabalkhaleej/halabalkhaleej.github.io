@@ -701,7 +701,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "40f5ec6db53a39b72834f49b92785130"
+"h": "771a0a7cefb8950928f44abebd26777f"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -931,6 +931,10 @@
 "d": "2026-12-17",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-bh-casual-leave.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-bh-end-of-service-gratuity.html": {
 "d": "2026-12-16",
 "h": ""
@@ -960,6 +964,10 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-gcc-annual-leave-encashment.html": {
+"d": "2026-12-17",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-gcc-casual-leave.html": {
 "d": "2026-12-17",
 "h": ""
 },
