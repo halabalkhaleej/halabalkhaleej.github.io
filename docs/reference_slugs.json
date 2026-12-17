@@ -7,6 +7,7 @@
   "ae-golden-residency",
   "ae-icp-fees",
   "ae-labour-complaint",
+  "ae-maternity-leave",
   "ae-notice-period",
   "ae-overtime",
   "ae-probation",
@@ -55,6 +56,7 @@
   "gcc-working-hours-overtime-comparison",
   "kw-annual-leave",
   "kw-end-of-service-gratuity",
+  "kw-maternity-leave",
   "kw-notice-period",
   "kw-probation",
   "kw-public-holidays",
@@ -64,6 +66,7 @@
   "om-annual-leave",
   "om-end-of-service-gratuity",
   "om-labour-complaint",
+  "om-maternity-leave",
   "om-night-work",
   "om-notice-period",
   "om-probation",
@@ -92,5 +95,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T19:04:14.387327+02:00"
+ "last_run": "2026-12-17T19:21:11.627170+02:00"
 }
