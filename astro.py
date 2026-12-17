@@ -222,7 +222,21 @@ def sign_body(s, d):
     return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), (s["name"], None)])}
 <h1 class="astro-h1">برج {esc(s["name"])} — الصفات والتوافق وتوقعات اليوم</h1>
 <p class="astro-sub">{esc(s["dates"])} · العنصر {esc(el["name"].replace("الأبراج ", ""))} · يحكمه {esc(s["ruler"])} · رمزه {esc(s["symbol"])}</p>
-<p class="astro-line"><b>توقعات اليوم لبرج {esc(s["name"])}:</b> تُنشر مرة واحدة في <a href="{daily_name(d)}">حظك اليوم – {esc(ar_day(d))}</a> لكل الأبراج الاثني عشر، وتُفتح أيضًا من <a href="astro.html#today">صفحة عالم الفلك والأبراج</a>. لا نكرر النص نفسه في صفحتين.</p>
+<div class="hz" id="today">
+<div class="hz-head"><h2>حظك اليوم — {esc(o["date"])}</h2><span class="hz-energy">الطاقة {o["energy"]}/5</span></div>
+<p class="hz-main">{esc(o["gen"])}</p>
+<div class="hz-grid">
+<div><h3>الحب</h3><p>{esc(o["love"])}</p></div>
+<div><h3>العمل</h3><p>{esc(o["work"])}</p></div>
+<div><h3>المال</h3><p>{esc(o["money"])}</p></div>
+</div>
+<div class="hz-grid">
+<div><h3>هذا الأسبوع</h3><p>{esc(o["week"])}</p></div>
+<div><h3>هذا الشهر</h3><p>{esc(o["month"])}</p></div>
+<div><h3>القمر اليوم</h3><p>{esc(ph)} — عمر القمر {age} يومًا.</p></div>
+</div>
+</div>
+<p class="astro-line">ملخص اليوم لكل الأبراج الاثني عشر: <a href="{daily_name(d)}">حظك اليوم – {esc(ar_day(d))}</a></p>
 <h2>صفات برج {esc(s["name"])}</h2>
 <p>{esc(s["traits"])}</p>
 <div class="two"><div><h3>أقوى ما فيه</h3><ul class="ticks">{strengths}</ul></div>
@@ -529,29 +543,26 @@ def daily_name(d):
     return f"horoscope-{d.isoformat()}.html"
 
 
+def _teaser(t, n=12):
+    w = (t or "").split()
+    return " ".join(w[:n]) + ("…" if len(w) > n else "")
+
+
 def daily_body(d):
     rows = []
     for sg in SIGNS:
         o = outlook(sg, d)
-        el = EL_BY[sg["element"]]
-        rows.append(f"""<div class="hz sign-row">
-<div class="hz-head"><h2><a href="burj-{sg["slug"]}.html">برج {esc(sg["name"])}</a></h2>
-<span class="hz-energy">الطاقة {o["energy"]}/5</span></div>
-<div class="hz-grid">
-<div><h3>الحب والعلاقات</h3><p>{esc(o["love"])}</p></div>
-<div><h3>العمل والمال</h3><p>{esc(o["work"])} {esc(o["money"])}</p></div>
-<div><h3>الحالة العامة</h3><p>{esc(o["gen"])}</p></div>
-</div>
-<p class="astro-line">العنصر: <a href="element-{el["slug"]}.html">{esc(el["name"])}</a> · <a href="burj-{sg["slug"]}.html">صفحة برج {esc(sg["name"])}</a></p>
-</div>""")
+        rows.append(f'<tr><td><a href="burj-{sg["slug"]}.html">برج {esc(sg["name"])}</a></td>'
+                    f'<td>{o["energy"]}/5</td><td>{esc(_teaser(o["gen"]))}</td>'
+                    f'<td><a href="burj-{sg["slug"]}.html">التوقع الكامل</a></td></tr>')
     ph, age = moon_phase(d)
     prev = d - timedelta(days=1)
     return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), ("حظك اليوم", None)])}
 <h1 class="astro-h1">حظك اليوم – {esc(ar_day(d))}</h1>
 <p class="astro-sub">توقعات الأبراج الاثني عشر لليوم {esc(ar_day(d))} · القمر: {esc(ph)}</p>
-<p class="astro-lead">توقعات اليوم لكل برج في الحب والعلاقات والعمل والمال والحالة العامة، تُكتب لليوم الحالي وتتغير مع كل يوم جديد. اضغط على اسم البرج لصفحته الكاملة.</p>
+<p class="astro-lead">هذه صفحة مختصرة: سطر لكل برج، والتوقع الكامل لكل برج — الحب والعمل والمال والأسبوع والشهر — في صفحة برجه نفسها. الصفحة تُبنى كل يوم من نفس مصدر التوقعات الذي تُبنى منه صفحات الأبراج.</p>
 {disclaimer()}
-{"".join(rows)}
+<div class="tablewrap"><table class="atable"><thead><tr><th>البرج</th><th>الطاقة</th><th>ملخص اليوم</th><th>التوقع الكامل</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <div class="hz">
 <div class="hz-head"><h2>روابط سريعة</h2></div>
 <p><a class="more" href="astro.html">كل الأبراج والتوقعات</a> · <a class="more" href="compatibility.html">التوافق بين الأبراج</a> · <a class="more" href="moon.html">أطوار القمر</a> · <a class="more" href="astronomy.html">الفلك الحقيقي</a></p>
