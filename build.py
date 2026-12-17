@@ -1822,6 +1822,47 @@ def main():
     with open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm))
 
+    # خريطة أخبار Google News: تُولَّد من نفس بيانات المقالات، آخر ٤٨ ساعة فقط،
+    # وتُعاد كتابتها مع كل بناء حتى لا تبقى فيها مقالات قديمة.
+    try:
+        from datetime import datetime as _dtm, timedelta as _td, timezone as _tz
+        _cut = _dtm.now(_tz.utc) - _td(hours=48)
+        def _pdt(a):
+            s = a.get("published") or a.get("updated") or ""
+            try:
+                return _dtm.fromisoformat(s)
+            except Exception:
+                return None
+        _recent = []
+        for a in articles:
+            d = _pdt(a)
+            if d is None:
+                continue
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=_tz.utc)
+            if d >= _cut:
+                _recent.append((d, a))
+        _recent.sort(key=lambda x: x[0], reverse=True)
+        _recent = _recent[:1000]
+        ns = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+              'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">']
+        for d, a in _recent:
+            ns.append(
+                "<url><loc>%s/article-%s.html</loc><news:news>"
+                "<news:publication><news:name>هلا بالخليج</news:name>"
+                "<news:language>ar</news:language></news:publication>"
+                "<news:publication_date>%s</news:publication_date>"
+                "<news:title>%s</news:title></news:news></url>"
+                % (SITE_URL, a["slug"], d.astimezone(_tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   a["title"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")))
+        ns.append("</urlset>")
+        with open(os.path.join(HERE, "news-sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write("\n".join(ns))
+        print("news-sitemap: %d مقالًا في آخر ٤٨ ساعة" % len(_recent))
+    except Exception as _e:
+        print("تعذّر توليد news-sitemap:", _e)
+
     # خرائط الموقع: ملف واحد مسطّح /sitemap.xml فقط (لا فهرس ولا ملف تجريبي)
 
     # news-sitemap.xml أُزيل بقرار المالك: خريطة واحدة فقط (sitemap.xml).
