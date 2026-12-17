@@ -254,6 +254,9 @@ SIGN_OPEN = {
 }
 
 
+ELEMENT_NOUN = {"fire": "النار", "earth": "التراب", "air": "الهواء", "water": "الماء"}
+
+
 def outlook(sign, d):
     s = sign["slug"]
     base = f"{s}-{d.isoformat()}"
@@ -354,7 +357,7 @@ def sign_body(s, d):
                      for x in SIGNS if x["slug"] != s["slug"])
     return f"""{crumbs([("الرئيسية", "index.html"), ("عالم الفلك والأبراج", "astro.html"), (s["name"], None)])}
 <h1 class="astro-h1">برج {esc(s["name"])} — الصفات والتوافق وتوقعات اليوم</h1>
-<p class="astro-sub">{esc(s["dates"])} · العنصر {esc(el["name"].replace("الأبراج ", ""))} · يحكمه {esc(s["ruler"])} · رمزه {esc(s["symbol"])}</p>
+<p class="astro-sub">{esc(s["dates"])} · العنصر: {esc(ELEMENT_NOUN.get(s["element"], el["name"]))} · يحكمه {esc(s["ruler"])} · رمزه {esc(s["symbol"])}</p>
 <div class="hz" id="today">
 <div class="hz-head"><h2>حظك اليوم — {esc(o["date"])}</h2><span class="hz-energy">الطاقة {o["energy"]}/5</span></div>
 <p class="hz-main">{esc(o["gen"])}</p>
@@ -422,7 +425,7 @@ def next_events(d):
 def hub_body(d):
     sign_rows = "".join(
         f'<tr><td><a href="burj-{s["slug"]}.html">{esc(s["name"])}</a></td><td>{esc(s["dates"])}</td>'
-        f'<td><a href="element-{s["element"]}.html">{esc(EL_BY[s["element"]]["name"].replace("الأبراج ", ""))}</a></td>'
+        f'<td><a href="element-{s["element"]}.html">{esc(ELEMENT_NOUN.get(s["element"], EL_BY[s["element"]]["name"]))}</a></td>'
         f'<td>{esc(s["ruler"])}</td></tr>' for s in SIGNS)
     ph, _ = moon_phase(d)
     fut = next_events(d)
