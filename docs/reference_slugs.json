@@ -44,6 +44,7 @@
   "gcc-probation-period-comparison",
   "gcc-ramadan-hours",
   "gcc-salary-payment-rules",
+  "gcc-shift-work",
   "gcc-sick-leave-comparison",
   "gcc-unlawful-dismissal-compensation",
   "gcc-unpaid-leave",
@@ -60,6 +61,7 @@
   "om-annual-leave",
   "om-end-of-service-gratuity",
   "om-labour-complaint",
+  "om-night-work",
   "om-notice-period",
   "om-probation",
   "om-salary-dates",
@@ -87,5 +89,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T18:29:54.680871+02:00"
+ "last_run": "2026-12-17T18:45:39.805306+02:00"
 }
