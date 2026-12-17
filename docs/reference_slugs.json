@@ -45,6 +45,7 @@
   "gcc-maternity-leave-comparison",
   "gcc-notice-period-comparison",
   "gcc-nursing-hours",
+  "gcc-occasional-leave",
   "gcc-overtime",
   "gcc-probation-period-comparison",
   "gcc-ramadan-hours",
@@ -88,6 +89,7 @@
   "sa-end-of-service-gratuity",
   "sa-hajj-leave",
   "sa-notice-period",
+  "sa-occasional-leave",
   "sa-overtime",
   "sa-probation",
   "sa-ramadan-hours",
@@ -99,5 +101,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T19:54:45.996513+02:00"
+ "last_run": "2026-12-17T20:12:05.856309+02:00"
 }
