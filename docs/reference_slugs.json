@@ -39,6 +39,7 @@
   "gcc-casual-leave",
   "gcc-dismissal-without-notice-grounds",
   "gcc-end-of-service-comparison",
+  "gcc-final-settlement",
   "gcc-flexible-work",
   "gcc-gratuity-on-resignation",
   "gcc-gratuity-wage-base",
@@ -110,5 +111,5 @@
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T21:57:59.075666+02:00"
+ "last_run": "2026-12-17T22:04:23.259695+02:00"
 }
