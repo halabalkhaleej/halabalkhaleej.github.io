@@ -693,7 +693,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "d6d641d44548ad3922c1ae93c0fa5396"
+"h": "ca1a41451c1aa063f040ca33d162f92e"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -907,6 +907,10 @@
 "d": "2026-12-16",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-bh-annual-leave.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-bh-end-of-service-gratuity.html": {
 "d": "2026-12-16",
 "h": ""
@@ -975,6 +979,10 @@
 "d": "2026-12-17",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-kw-annual-leave.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-kw-end-of-service-gratuity.html": {
 "d": "2026-12-16",
 "h": ""
@@ -989,6 +997,10 @@
 },
 "https://halabalkhaleej.github.io/ref-om-salary-dates.html": {
 "d": "2026-12-16",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-qa-annual-leave.html": {
+"d": "2026-12-17",
 "h": ""
 },
 "https://halabalkhaleej.github.io/ref-qa-end-of-service-gratuity.html": {
