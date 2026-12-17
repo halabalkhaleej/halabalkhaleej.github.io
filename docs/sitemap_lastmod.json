@@ -693,7 +693,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-17",
-"h": "3b0ddbbdcb9ce6cec2c61b4deb50018d"
+"h": "d6d641d44548ad3922c1ae93c0fa5396"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-16",
@@ -999,6 +999,10 @@
 "d": "2026-12-16",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-sa-annual-leave.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-sa-end-of-service-gratuity.html": {
 "d": "2026-12-16",
 "h": ""
@@ -1011,7 +1015,15 @@
 "d": "2026-12-16",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-sa-sick-leave.html": {
+"d": "2026-12-17",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-sa-unlawful-termination-compensation.html": {
+"d": "2026-12-17",
+"h": ""
+},
+"https://halabalkhaleej.github.io/ref-sa-working-hours.html": {
 "d": "2026-12-17",
 "h": ""
 },
