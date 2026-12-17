@@ -57,6 +57,7 @@
   "gcc-unpaid-leave",
   "gcc-wage-deduction-limits",
   "gcc-weekly-rest-day",
+  "gcc-widow-iddah",
   "gcc-working-hours-overtime-comparison",
   "kw-annual-leave",
   "kw-end-of-service-gratuity",
@@ -98,8 +99,9 @@
   "sa-sick-leave",
   "sa-unlawful-termination-compensation",
   "sa-unpaid-leave",
+  "sa-widow-iddah",
   "sa-working-hours"
  ],
  "blocked": {},
- "last_run": "2026-12-17T20:12:05.856309+02:00"
+ "last_run": "2026-12-17T20:28:20.493633+02:00"
 }
