@@ -1723,8 +1723,7 @@ def main():
     _stamp = '<meta name="robots" content="noindex, follow">'
     _stamped = []
     for _f in sorted(_glob.glob(os.path.join(HERE, "archive*.html"))) + \
-            sorted(_glob.glob(os.path.join(HERE, "horoscope-*.html"))) + \
-            [os.path.join(HERE, "search.html"), os.path.join(HERE, "favourites.html")]:
+            sorted(_glob.glob(os.path.join(HERE, "horoscope-*.html"))):
         _b = os.path.basename(_f)
         if _b == _today_page:
             continue
