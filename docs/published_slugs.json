@@ -111,6 +111,7 @@
   "sa-defense-minister-london-official-visit",
   "sa-dust-winds-alert-18-dec",
   "sa-eastern-fog-dust-warning-17dec",
+  "sa-eastern-region-ballistic-missile-intercepted-22dec",
   "sa-fixed-investment-q3",
   "sa-fm-berlin-quartet-e4-meeting",
   "sa-fm-leads-g20-delegation",
@@ -145,7 +146,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-21T11:50:03.357454+02:00",
+ "last_run": "2026-12-22T02:05:29.438498+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
