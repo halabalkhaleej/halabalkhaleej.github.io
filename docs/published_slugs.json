@@ -101,6 +101,7 @@
   "sa-air-defence-intercept",
   "sa-alula-half-marathon-2026",
   "sa-budget-2027",
+  "sa-cabinet-makkah-joint-defence-hq-agreement",
   "sa-cabinet-secret-documents-penalties",
   "sa-cma-reits-rules-consultation",
   "sa-coalition-drones-sanaa-university",
@@ -148,7 +149,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-22T14:10:28.713161+02:00",
+ "last_run": "2026-12-22T16:10:05.726310+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
