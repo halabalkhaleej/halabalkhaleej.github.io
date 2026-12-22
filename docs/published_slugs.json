@@ -60,6 +60,7 @@
   "gcc-rate-hike",
   "gcc-sg-condemns-jazan-attack",
   "hormuz-bulk-carrier-projectile-fire",
+  "kw-air-defences-intercept-missiles-drones-22dec",
   "kw-cash-payment-ban-decision-220",
   "kw-commerce-activities-222",
   "kw-coops-boards-dissolved-2026",
@@ -149,7 +150,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-22T16:10:05.726310+02:00",
+ "last_run": "2026-12-22T18:11:13.284549+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
