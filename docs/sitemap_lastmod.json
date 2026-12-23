@@ -1,7 +1,7 @@
 {
 "https://halabalkhaleej.github.io/": {
 "d": "2026-12-23",
-"h": "a6e28fe0844be53b3566a2ab4a441ebc"
+"h": "f1dff01fce94bd0d5fa751fce37886ee"
 },
 "https://halabalkhaleej.github.io/about.html": {
 "d": "2026-12-18",
@@ -21,6 +21,10 @@
 },
 "https://halabalkhaleej.github.io/article-ae-aquabonds-water-platform.html": {
 "d": "2026-12-10",
+"h": ""
+},
+"https://halabalkhaleej.github.io/article-ae-bahrain-joint-committee-8-mous-23dec.html": {
+"d": "2026-12-23",
 "h": ""
 },
 "https://halabalkhaleej.github.io/article-ae-barakah-exercise-2026.html": {
@@ -609,11 +613,11 @@
 },
 "https://halabalkhaleej.github.io/astro.html": {
 "d": "2026-12-23",
-"h": "41d7a381520cbb976ba22b78bcad123a"
+"h": "2303d177e9ecc2d6e7be1a69592273f0"
 },
 "https://halabalkhaleej.github.io/astronomy.html": {
 "d": "2026-12-23",
-"h": "47a9f033e760a2401942ea9030e2de22"
+"h": "5163e196b67624456bb956057a8a4add"
 },
 "https://halabalkhaleej.github.io/bahrain.html": {
 "d": "2026-12-16",
@@ -669,31 +673,31 @@
 },
 "https://halabalkhaleej.github.io/calc-currency.html": {
 "d": "2026-12-23",
-"h": "e956f026c953ba2192b78b3ed0650463"
+"h": "cf280e541442e3ff7708b05f0d659247"
 },
 "https://halabalkhaleej.github.io/calc-end-of-service.html": {
 "d": "2026-12-23",
-"h": "d6e867231a5e97a55bcee5b106d976b5"
+"h": "5559765532a53885c220f09416a3ab8c"
 },
 "https://halabalkhaleej.github.io/calc-net-salary.html": {
 "d": "2026-12-23",
-"h": "e1bdcdaa4feffa3acc05fe92da5e3869"
+"h": "62a7628c3af4b5cc233a3350985160ee"
 },
 "https://halabalkhaleej.github.io/calc-zakat.html": {
 "d": "2026-12-23",
-"h": "2a867abcd1e511b8ea937297928dfa25"
+"h": "dc7231543859fc688c655896ab6b9f89"
 },
 "https://halabalkhaleej.github.io/calendar.html": {
 "d": "2026-12-23",
-"h": "43bacaeed8b4cbfc0aad985fb6440e73"
+"h": "318e19807d7d704b7b27b7bf0967dc9c"
 },
 "https://halabalkhaleej.github.io/chinese.html": {
 "d": "2026-12-23",
-"h": "e9d1a187c04cf2997b8dcedb15d0449b"
+"h": "c475e8ca32576e56842ef5f322bf15b3"
 },
 "https://halabalkhaleej.github.io/cities.html": {
 "d": "2026-12-23",
-"h": "5cec1aa21842defee96d50fef2c18fc2"
+"h": "7dc9883a14e8c419fc3a465b3a7e15c1"
 },
 "https://halabalkhaleej.github.io/city-abha.html": {
 "d": "2026-12-23",
@@ -781,7 +785,7 @@
 },
 "https://halabalkhaleej.github.io/compatibility.html": {
 "d": "2026-12-23",
-"h": "d3caf01ff1398ac7ecc04bc39de158b8"
+"h": "16711f679a0dbbb75952e69c65676242"
 },
 "https://halabalkhaleej.github.io/contact.html": {
 "d": "2026-12-18",
@@ -789,11 +793,11 @@
 },
 "https://halabalkhaleej.github.io/corrections.html": {
 "d": "2026-12-23",
-"h": "9e7ac00672f716518785cb373809a22c"
+"h": "1170e05ed974fab5535de5b2a837e053"
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-23",
-"h": "843cb28013f55830f4cf8d8375afed83"
+"h": "129c1264259a3060e7720590829b24bb"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-18",
@@ -801,7 +805,7 @@
 },
 "https://halabalkhaleej.github.io/eclipses.html": {
 "d": "2026-12-23",
-"h": "5aaf9c25c4a9ce3d978622b405b0e19f"
+"h": "059290527380c4f3fc8a2e8d1bcff58f"
 },
 "https://halabalkhaleej.github.io/editorial.html": {
 "d": "2026-12-18",
@@ -809,59 +813,59 @@
 },
 "https://halabalkhaleej.github.io/encyclopedia.html": {
 "d": "2026-12-23",
-"h": "518c876f296d2a03ed045e98ef7fe789"
+"h": "5b421c3f5e50ad92f418e0cbb153df34"
 },
 "https://halabalkhaleej.github.io/gold-ae.html": {
 "d": "2026-12-23",
-"h": "0db8c735eafcb4f67b8552840d1d7d9c"
+"h": "d00b1a489c44309919f082bb32e0dbbb"
 },
 "https://halabalkhaleej.github.io/gold-bh.html": {
 "d": "2026-12-23",
-"h": "a045cb3f6539329f625eeab15509408a"
+"h": "d6f547e5f61f8272ce607351ce0cbaf5"
 },
 "https://halabalkhaleej.github.io/gold-compare.html": {
 "d": "2026-12-23",
-"h": "52346492cf6bbcdc8c9f832cb46504c6"
+"h": "1ebd5ff2d0980f5985beb571c227c485"
 },
 "https://halabalkhaleej.github.io/gold-dubai.html": {
 "d": "2026-12-23",
-"h": "8de47e5a7bfee1def26023dc97ddc913"
+"h": "11f8fdf1f45b14fbd3e3429231d01aef"
 },
 "https://halabalkhaleej.github.io/gold-kw.html": {
 "d": "2026-12-23",
-"h": "8160b56fdb419638afeb4a989b2816cb"
+"h": "f0ae721fdacbe627b0a708f969d05feb"
 },
 "https://halabalkhaleej.github.io/gold-om.html": {
 "d": "2026-12-23",
-"h": "370647e300a2dc672ea8e524534a91fb"
+"h": "9a7c6d5556b26816e3e84eca2214d218"
 },
 "https://halabalkhaleej.github.io/gold-qa.html": {
 "d": "2026-12-23",
-"h": "bb2024087bc2e0e4d6397d4b1bbd4c2d"
+"h": "4a6e9e432d0236a35eb4673dbc8f5420"
 },
 "https://halabalkhaleej.github.io/gold-sa.html": {
 "d": "2026-12-23",
-"h": "14376b06fec4d20ca6dbbf767b5d6b1a"
+"h": "1493b98ad15d0c813ced57090d6f10e4"
 },
 "https://halabalkhaleej.github.io/holidays-ae.html": {
 "d": "2026-12-23",
-"h": "9b383d10de4e23a38820e5bd7a31e846"
+"h": "f41d71db12edeb7d3a6020d19e78323e"
 },
 "https://halabalkhaleej.github.io/holidays-om.html": {
 "d": "2026-12-23",
-"h": "b89553563c15ee35de5336b246712082"
+"h": "a9bbe9c6e4fdd70c1603f730453bbe70"
 },
 "https://halabalkhaleej.github.io/holidays-qa.html": {
 "d": "2026-12-23",
-"h": "f23dc9b00462740d0a91313e149cd69c"
+"h": "d8ef1a11582a50314f2fe667425f10cd"
 },
 "https://halabalkhaleej.github.io/holidays-sa.html": {
 "d": "2026-12-23",
-"h": "16ad4618f80486cc1f12e0b33f0d5594"
+"h": "da34d4f211226cc9171d37a5ebf217cc"
 },
 "https://halabalkhaleej.github.io/horoscope-2026-12-23.html": {
 "d": "2026-12-23",
-"h": "47c7cdec363d2b067566c96c8a7fda8d"
+"h": "134b667a1f8fe5918e39dabf760ab0ee"
 },
 "https://halabalkhaleej.github.io/kuwait.html": {
 "d": "2026-12-22",
@@ -869,19 +873,19 @@
 },
 "https://halabalkhaleej.github.io/map.html": {
 "d": "2026-12-23",
-"h": "c7c3ddf91bf8ced1bb1992addbb0e1be"
+"h": "f1ed0202cfa3a88547040c5f44c21a14"
 },
 "https://halabalkhaleej.github.io/meteors.html": {
 "d": "2026-12-23",
-"h": "7d50aaa890c52e7cda0cab6cc9ae0b8f"
+"h": "094a944558f9c5f7824469f6ec13f0cf"
 },
 "https://halabalkhaleej.github.io/moon.html": {
 "d": "2026-12-23",
-"h": "c91baa1e9d68cc3d27110ebc9262ab02"
+"h": "f5335d16baa5cd083143ab1e548473ba"
 },
 "https://halabalkhaleej.github.io/now.html": {
 "d": "2026-12-23",
-"h": "d68d291fdf9d038e08f9bfe57de79306"
+"h": "416f4dd809e7afbebb9e5721d24a2cb2"
 },
 "https://halabalkhaleej.github.io/oman.html": {
 "d": "2026-12-15",
@@ -889,7 +893,7 @@
 },
 "https://halabalkhaleej.github.io/planets.html": {
 "d": "2026-12-23",
-"h": "2d202f58e3280d2d945707bb5724ae0c"
+"h": "89a9f1b079b867d0b9fd65ee68f8c4bc"
 },
 "https://halabalkhaleej.github.io/privacy.html": {
 "d": "2026-12-18",
@@ -1345,23 +1349,23 @@
 },
 "https://halabalkhaleej.github.io/section-calc.html": {
 "d": "2026-12-23",
-"h": "f80d9c9f8be9db795ec275037d07245e"
+"h": "c887869ebec9300670492e38bee0f4cf"
 },
 "https://halabalkhaleej.github.io/section-economy.html": {
 "d": "2026-12-23",
-"h": "1c9912f45266e7de8a439168e34c29ee"
+"h": "8658548a9ece166fa814ce638e11142f"
 },
 "https://halabalkhaleej.github.io/section-heritage.html": {
 "d": "2026-12-23",
-"h": "b8469f23bbb6408752c95dbe0e11d9d5"
+"h": "3d46fbe960a9f632a3773ae01cf142d3"
 },
 "https://halabalkhaleej.github.io/section-services.html": {
 "d": "2026-12-23",
-"h": "1c50c3bd1d5d10dc1124b978af9c50e2"
+"h": "dbb6485dff2fff75d3808f2249d3641d"
 },
 "https://halabalkhaleej.github.io/sections.html": {
 "d": "2026-12-23",
-"h": "6e256feca81211ad0201b2955cf2d87c"
+"h": "9f2469322f7c473c5aee7e20ad0c897d"
 },
 "https://halabalkhaleej.github.io/services.html": {
 "d": "2026-12-23",
@@ -1376,7 +1380,7 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/topic-gulf-economy.html": {
-"d": "2026-12-17",
+"d": "2026-12-23",
 "h": ""
 },
 "https://halabalkhaleej.github.io/topic-gulf-security.html": {
@@ -1417,6 +1421,6 @@
 },
 "https://halabalkhaleej.github.io/weekly.html": {
 "d": "2026-12-23",
-"h": "4091af16056bc5e85e776c31e7d9202c"
+"h": "26b26b6d9fd633aa2bb5386872b87195"
 }
 }
