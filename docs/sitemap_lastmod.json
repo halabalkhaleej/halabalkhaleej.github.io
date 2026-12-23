@@ -665,7 +665,7 @@
 },
 "https://halabalkhaleej.github.io/calc-currency.html": {
 "d": "2026-12-23",
-"h": "ab1c31d1ea70dadc2151931732527277"
+"h": "004fa6c0f1ecb40dd3c3bbf2f7405b50"
 },
 "https://halabalkhaleej.github.io/calc-end-of-service.html": {
 "d": "2026-12-23",
@@ -789,7 +789,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2026-12-23",
-"h": "0efc9a52671f7ae17f3fa8cfe0879b94"
+"h": "eb8a0e287689bbc6df4aac0004075a6f"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-18",
@@ -809,35 +809,35 @@
 },
 "https://halabalkhaleej.github.io/gold-ae.html": {
 "d": "2026-12-23",
-"h": "1185a013a472abe8fd310bb7f4001fb5"
+"h": "e2bc2c6f53448a01c2e8785437ca34b3"
 },
 "https://halabalkhaleej.github.io/gold-bh.html": {
 "d": "2026-12-23",
-"h": "0d269a86aa5e647758c3b9bf450d2fdf"
+"h": "7770b11e32c818ea268cf5761ddb0df7"
 },
 "https://halabalkhaleej.github.io/gold-compare.html": {
 "d": "2026-12-23",
-"h": "07b228a94c898d685c6371d0abcc220a"
+"h": "1a91141b1e849cbc4e63dd3eba135b50"
 },
 "https://halabalkhaleej.github.io/gold-dubai.html": {
 "d": "2026-12-23",
-"h": "6cf04fb4fecdebc14c8504e993753d82"
+"h": "bad5dc321287150bed3243d8d8b62715"
 },
 "https://halabalkhaleej.github.io/gold-kw.html": {
 "d": "2026-12-23",
-"h": "8054cef595480c0259151b71fe39f129"
+"h": "5e5d719e453a310eacaac6baea63705b"
 },
 "https://halabalkhaleej.github.io/gold-om.html": {
 "d": "2026-12-23",
-"h": "18a61e0fcc02a2e50f2ebc683bb68e4a"
+"h": "577d801b32d6e5fb2ec8d8ac6f71cf24"
 },
 "https://halabalkhaleej.github.io/gold-qa.html": {
 "d": "2026-12-23",
-"h": "3b4e6e380b2fab81bedb8fa823f5b254"
+"h": "9f56cfaf396cab13f3076e7ae2dac88c"
 },
 "https://halabalkhaleej.github.io/gold-sa.html": {
 "d": "2026-12-23",
-"h": "2ab0bf5716c134aaf558c092359780a0"
+"h": "b32f12876c2428f9af8003c7927a5c4c"
 },
 "https://halabalkhaleej.github.io/holidays-ae.html": {
 "d": "2026-12-23",
@@ -1155,6 +1155,10 @@
 "d": "2026-12-17",
 "h": ""
 },
+"https://halabalkhaleej.github.io/ref-gcc-work-injury-compensation.html": {
+"d": "2026-12-23",
+"h": ""
+},
 "https://halabalkhaleej.github.io/ref-gcc-working-hours-overtime-comparison.html": {
 "d": "2026-12-22",
 "h": ""
@@ -1356,7 +1360,7 @@
 "h": "c605dfd3f9518566b81e9b9e634f78a2"
 },
 "https://halabalkhaleej.github.io/services.html": {
-"d": "2026-12-22",
+"d": "2026-12-23",
 "h": ""
 },
 "https://halabalkhaleej.github.io/terms.html": {
