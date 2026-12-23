@@ -1735,18 +1735,16 @@ def main():
         f.write(_top404 + _nf + SHELL_FOOT)
     print("built 404.html")
 
-    # noindex, follow للأرشيف وصفحات حظك اليوم السابقة (قرار محمود 18 ديسمبر 2026).
-    # الصفحات تفضل حية بنفس الروابط؛ الوسم يمنع فهرستها فقط. صفحة اليوم لا تُوسم.
+    # noindex, follow للأرشيف ولكل صفحات «حظك اليوم» بما فيها صفحة اليوم
+    # (باتش الهورسكوب بموافقة محمود، 23 ديسمبر 2026).
+    # الصفحات تفضل حية بنفس الروابط وموجودة في التنقل؛ الوسم يمنع فهرستها فقط،
+    # والـsitemap يستثني أي صفحة عليها الوسم تلقائيًا.
     import glob as _glob
-    from zoneinfo import ZoneInfo as _ZI
-    _today_page = "horoscope-%s.html" % datetime.now(_ZI("Africa/Cairo")).date().isoformat()
     _stamp = '<meta name="robots" content="noindex, follow">'
     _stamped = []
     for _f in sorted(_glob.glob(os.path.join(HERE, "archive*.html"))) + \
             sorted(_glob.glob(os.path.join(HERE, "horoscope-*.html"))):
         _b = os.path.basename(_f)
-        if _b == _today_page:
-            continue
         _t = open(_f, encoding="utf-8").read()
         if _stamp in _t or "</head>" not in _t:
             continue
