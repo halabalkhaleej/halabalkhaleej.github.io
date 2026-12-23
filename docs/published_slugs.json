@@ -34,6 +34,7 @@
   "ae-tax-procedures-amendment",
   "ae-unified-market-index",
   "ae-water-initiative-250m",
+  "ae-year-of-determination-2027-feb-28",
   "bh-budget-2027-2028-shura",
   "bh-cabinet-housing-6000-services",
   "bh-ewa-water-leak-notifications",
@@ -151,7 +152,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-23T10:18:33.692887+02:00",
+ "last_run": "2026-12-23T18:15:13.284465+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
