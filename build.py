@@ -840,6 +840,12 @@ def render_article(a, breaking, related, ref_pages=None):
                 _ctx = context_links(a)
                 if _ctx:
                     body.append(_ctx)
+                _ib = a.get("_inbody") or []
+                if _ib:
+                    _ccname = CTX_NAMES.get(a.get("country_key", ""), "الخليج")
+                    _iblinks = " · ".join(
+                        f'<a href="article-{esc(sl)}.html">{esc(ti)}</a>' for sl, ti in _ib)
+                    body.append(f'<p class="reltopics"><b>اقرأ أيضًا في {_ccname}:</b> {_iblinks}</p>')
                 _ctx_done = True
             if key == "details" and i == 1:
                 body.append(ad_slot("article-inline"))
@@ -1226,6 +1232,19 @@ def topic_chips(a, sep=" · "):
         if t in TOPICS:
             out.append(f'<a href="{topic_url(t)}">{esc(TOPICS[t]["label"])}</a>')
     return sep.join(out)
+
+
+def inbody_links(a, articles, exclude, n=3):
+    """روابط مقالات من نفس الدولة داخل متن الخبر — مسارات اكتشاف غير معتمدة على الرئيسية."""
+    cc = a.get("country_key", "")
+    if not cc:
+        return []
+    skip = {x["slug"] for x in exclude} | {a["slug"]}
+    pool = [x for x in articles
+            if x.get("country_key") == cc and x["slug"] not in skip]
+    pool.sort(key=lambda x: (x.get("section_key") == a.get("section_key"), x["published"]),
+              reverse=True)
+    return [(x["slug"], x["title"]) for x in pool[:n]]
 
 
 def related_for(a, articles, n=3):
@@ -1621,6 +1640,7 @@ def main():
         else:
             build_image(a, os.path.join(IMG_DIR, a["slug"] + ".jpg"))
         related = related_for(a, articles)
+        a["_inbody"] = inbody_links(a, articles, related)
         with open(os.path.join(HERE, f'article-{a["slug"]}.html'), "w", encoding="utf-8") as f:
             f.write(render_article(a, breaking, related, ref_pages))
 
