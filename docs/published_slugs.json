@@ -144,6 +144,7 @@
   "sa-ndmc-december-sukuk-6-2-billion",
   "sa-riyadh-alert-missiles-intercepted",
   "sa-riyadh-cruise-missile-drone-intercepted-19dec",
+  "sa-riyadh-four-drones-intercepted-23dec",
   "sa-riyadh-school-elevator-deaths",
   "sa-riyadh-tawazoun-10396-plots",
   "sa-riyadh-tower-strike",
@@ -154,7 +155,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-23T22:13:45.850872+02:00",
+ "last_run": "2026-12-24T00:14:17.618677+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
