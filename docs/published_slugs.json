@@ -79,6 +79,7 @@
   "kw-coops-boards-dissolved-2026",
   "kw-crown-prince-centcom",
   "kw-drone-attacks-ali-al-salem",
+  "kw-drone-attacks-iraq-origin-25dec",
   "kw-home-dialysis-decision-392",
   "kw-informed-consent-decision-393",
   "kw-judicial-seizure-decision-221",
@@ -173,7 +174,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-25T22:19:01.724890+02:00",
+ "last_run": "2026-12-26T00:19:42.066148+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
