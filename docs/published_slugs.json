@@ -44,6 +44,7 @@
   "ae-unified-market-index",
   "ae-water-initiative-250m",
   "ae-year-of-determination-2027-feb-28",
+  "ae-zero-vat-medical-products-25dec",
   "bh-budget-2027-2028-law-24dec",
   "bh-budget-2027-2028-shura",
   "bh-cabinet-housing-6000-services",
@@ -172,7 +173,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-25T22:10:36.371206+02:00",
+ "last_run": "2026-12-25T22:19:01.724890+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
