@@ -21,6 +21,7 @@
   "ae-dubai-south-mro",
   "ae-ede-97-drug-price-cuts",
   "ae-endowment-district-construction",
+  "ae-enoc-caohk-jet-fuel-framework-25dec",
   "ae-etisalat-ai-voice-assistants",
   "ae-etisalat-national-ai-programme-24dec",
   "ae-federal-hr-family-leave-amendments",
@@ -171,7 +172,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-25T18:18:47.997192+02:00",
+ "last_run": "2026-12-25T20:19:01.620616+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
