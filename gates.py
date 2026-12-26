@@ -265,8 +265,79 @@ def check(article, published, now_iso):
     return bad
 
 
+DAILY_CAP = 8          # سقف صلب: لا يُنشر أكثر من 8 مقالات في اليوم نفسه
+DAILY_SOFT = 6         # فوق 6 يحتاج سببًا مسجلًا في docs/daily_reasons.json
+QUEUE_FILE = os.path.join(DOCS, "held_queue.json")
+
+
+def _day(iso):
+    return (iso or "")[:10]
+
+
+def _daily_reasons():
+    try:
+        return json.load(open(os.path.join(DOCS, "daily_reasons.json"), encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _enforce_daily_cap(articles):
+    """سقف عددي (قرار main، 26 ديسمبر): 8 كحد أقصى، وما زاد يذهب لقائمة انتظار لبكرة.
+
+    يعيد (المقالات المسموح بها، قائمة (مقال، سبب) المحجوزة).
+    المقالات المنشورة سابقًا لا تُمس. الترتيب: الأقدم نشرًا أولًا.
+    """
+    manifest = load_manifest()
+    known = set(manifest.get("published", []))
+    counts = {}
+    for a in articles:
+        if a.get("slug") in known:
+            counts[_day(a.get("published"))] = counts.get(_day(a.get("published")), 0) + 1
+    reasons = _daily_reasons()
+    order = sorted(range(len(articles)), key=lambda i: articles[i].get("published", ""))
+    allowed = [False] * len(articles)
+    queued = []
+    for i in order:
+        a = articles[i]
+        if a.get("slug") in known:
+            allowed[i] = True
+            continue
+        d = _day(a.get("published"))
+        if counts.get(d, 0) >= DAILY_CAP:
+            queued.append((a, "سقف اليوم (%d) مكتمل — يُنشر غدًا" % DAILY_CAP))
+            continue
+        if counts.get(d, 0) >= DAILY_SOFT and not reasons.get(d):
+            queued.append((a, "فوق المعدل (%d) بلا سبب مسجل في daily_reasons.json" % DAILY_SOFT))
+            continue
+        counts[d] = counts.get(d, 0) + 1
+        allowed[i] = True
+    if queued:
+        try:
+            prev = json.load(open(QUEUE_FILE, encoding="utf-8"))
+        except Exception:
+            prev = []
+        have = {x.get("slug") for x in prev}
+        for a, why in queued:
+            if a.get("slug") not in have:
+                prev.append({"slug": a.get("slug"), "title": a.get("title", ""),
+                             "queued_at": datetime_now_iso(), "reason": why})
+        os.makedirs(DOCS, exist_ok=True)
+        json.dump(prev, open(QUEUE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return [a for a, ok in zip(articles, allowed) if ok], queued
+
+
+def datetime_now_iso():
+    from datetime import datetime, timezone, timedelta
+    return datetime.now(timezone(timedelta(hours=2))).isoformat()
+
+
 def filter_articles(articles):
     """يرجع (المقالات المسموح ببنائها، قائمة المرفوضة)."""
+    articles, _queued = _enforce_daily_cap(articles)
+    if _queued:
+        print("سقف النشر اليومي: حُجز %d مقالًا لقائمة الانتظار" % len(_queued))
+        for a, why in _queued:
+            print("  - %s: %s" % (a.get("slug", "?"), why))
     manifest = load_manifest()
     known = set(manifest.get("published", []))
     stopped = os.path.exists(STOP_FLAG)
