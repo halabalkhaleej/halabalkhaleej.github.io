@@ -216,6 +216,14 @@ def check(article, published, now_iso):
         if _roots(cap) and not (_roots(cap) & _subj) and not re.search(r"\d", cap):
             bad.append("stat_caption لا تصف موضوع الخبر: لا تشترك مع العنوان أو المقدمة ولا تحمل رقمًا")
 
+    # 4د) أخبار «إطلاق منصة/مبادرة» تحتاج عنصر قيمة صريحًا (قرار main، 26 ديسمبر):
+    #     رقم أو قرار أو أثر ملموس ينتفع به القارئ، مكتوب في حقل value_add.
+    LAUNCH_VERBS = ("يطلق", "تطلق", "يدشن", "تدشن", "إطلاق", "تدشين", "يعلن عن منصة", "تعلن عن منصة")
+    if any(w in (title + " " + article.get("lead", "")) for w in LAUNCH_VERBS):
+        va = (article.get("value_add") or "").strip()
+        if len(va.split()) < 5:
+            bad.append("خبر إطلاق بلا عنصر قيمة (value_add): رقم أو قرار أو أثر ملموس")
+
     # 4ب) سجل فجوة المنافس (خطة التوسع، 16 ديسمبر): أربعة حقول إلزامية لكل مقال جديد
     cg = article.get("competitor_gap") or {}
     if not isinstance(cg, dict):
