@@ -32,6 +32,7 @@
   "ae-hamriyah-desalination-financial-close",
   "ae-housing-pulse-platform-25dec",
   "ae-ihya-fishing-areas-rehabilitation",
+  "ae-khorfakkan-marine-festival-26dec",
   "ae-labour-law-amendment-fictitious-firms",
   "ae-lng-tanker-projectile-khor-fakkan",
   "ae-musaffah-fire-extinguished",
@@ -58,6 +59,7 @@
   "gcc-budaiwi-gulf-forum-washington",
   "gcc-budaiwi-uae-us-prisoner-swap",
   "gcc-condemnations-riyadh",
+  "gcc-eu-climate-laws-concern-26dec",
   "gcc-hafeet-rail-60",
   "gcc-hormuz-centcom",
   "gcc-hormuz-mines-tankers",
@@ -174,7 +176,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-26T06:35:42.116739+02:00",
+ "last_run": "2026-12-26T12:22:33.646028+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
