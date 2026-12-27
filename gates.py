@@ -273,7 +273,7 @@ def check(article, published, now_iso):
     return bad
 
 
-DAILY_CAP = 8          # سقف صلب: لا يُنشر أكثر من 8 مقالات في اليوم نفسه
+DAILY_CAP = 12         # سقف صلب (قرار main، 27 ديسمبر مساءً): 12 مقالًا في اليوم، بعد تشديد البوابات
 DAILY_SOFT = 6         # فوق 6 يحتاج سببًا مسجلًا في docs/daily_reasons.json
 QUEUE_FILE = os.path.join(DOCS, "held_queue.json")
 
