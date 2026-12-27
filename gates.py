@@ -276,6 +276,7 @@ def check(article, published, now_iso):
 DAILY_CAP = 12         # سقف صلب (قرار main، 27 ديسمبر مساءً): 12 مقالًا في اليوم، بعد تشديد البوابات
 DAILY_SOFT = 6         # فوق 6 يحتاج سببًا مسجلًا في docs/daily_reasons.json
 QUEUE_FILE = os.path.join(DOCS, "held_queue.json")
+REJECTED_FILE = os.path.join(DOCS, "rejected.json")   # سجل الرفض الكامل (قرار main، 27 ديسمبر): لا يُحذف منه شيء
 
 
 def _day(iso):
@@ -339,6 +340,41 @@ def datetime_now_iso():
     return datetime.now(timezone(timedelta(hours=2))).isoformat()
 
 
+def _log_rejected(article, why, now_iso):
+    """يسجل كل مقال مرفوض في docs/rejected.json مع السبب والتاريخ.
+
+    السقف اليومي يعدّ المنشور فقط؛ هذا الملف هو سجل الرفض الكامل للتقرير والمراجعة.
+    """
+    try:
+        data = json.load(open(REJECTED_FILE, encoding="utf-8"))
+        if not isinstance(data, list):
+            data = []
+    except Exception:
+        data = []
+    slug = article.get("slug", "")
+    for row in data:
+        if row.get("slug") == slug and row.get("reasons") == why:
+            row["last_seen"] = now_iso
+            row["count"] = int(row.get("count", 1)) + 1
+            break
+    else:
+        data.append({
+            "slug": slug,
+            "title": article.get("title", ""),
+            "country_key": article.get("country_key", ""),
+            "published_field": article.get("published", ""),
+            "reasons": why,
+            "first_seen": now_iso,
+            "last_seen": now_iso,
+            "count": 1,
+        })
+    try:
+        os.makedirs(DOCS, exist_ok=True)
+        json.dump(data, open(REJECTED_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("  تعذّر تسجيل الرفض في rejected.json: %s" % e)
+
+
 def filter_articles(articles):
     """يرجع (المقالات المسموح ببنائها، قائمة المرفوضة)."""
     articles, _queued = _enforce_daily_cap(articles)
@@ -382,6 +418,17 @@ def filter_articles(articles):
     for a, why in blocked:
         log({"slug": a.get("slug", ""), "title": a.get("title", ""),
              "checked_at": now_iso, "result": "blocked", "reasons": why})
+        _log_rejected(a, why, now_iso)
+
+    # نظّف سجل الرفض من أي مقال نُشر لاحقًا (قرار main: السجل للتقرير لا للعقاب)
+    try:
+        rej = json.load(open(REJECTED_FILE, encoding="utf-8"))
+        if isinstance(rej, list):
+            keep = [r for r in rej if r.get("slug") not in known]
+            if len(keep) != len(rej):
+                json.dump(keep, open(REJECTED_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
 
     manifest["published"] = sorted(known)
     manifest["blocked"] = {a.get("slug", ""): why for a, why in blocked}

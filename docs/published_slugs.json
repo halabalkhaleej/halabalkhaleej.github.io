@@ -188,8 +188,10 @@
   "sa-westinghouse-nuclear",
   "sa-wheat-tender-595"
  ],
- "blocked": {},
- "last_run": "2026-12-27T20:24:13.933758+02:00",
+ "blocked": {
+  "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى"
+ },
+ "last_run": "2026-12-27T21:05:08.225083+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
