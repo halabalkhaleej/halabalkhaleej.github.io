@@ -131,6 +131,7 @@
   "sa-coalition-drones-sanaa-university",
   "sa-coalition-houthi-camp-strike",
   "sa-coalition-two-ballistic-missiles-east",
+  "sa-coalition-two-drones-west-27dec",
   "sa-consumer-protection-law",
   "sa-cooperatives-regulations-20-percent",
   "sa-data-protection-register-providers",
@@ -161,6 +162,7 @@
   "sa-jazan-power-station-targeted",
   "sa-jeddah-gas-jazan-port-attacks",
   "sa-kingdom-riyad-bank-stake",
+  "sa-mangrove-carbon-projects-icr-27dec",
   "sa-mbs-cancels-g20-trip",
   "sa-mecca-alliance-call-erdogan",
   "sa-najran-early-warning-danger-passed",
@@ -181,7 +183,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-27T08:25:38.108071+02:00",
+ "last_run": "2026-12-27T10:23:57.803049+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
