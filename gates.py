@@ -376,12 +376,11 @@ def _log_rejected(article, why, now_iso):
 
 
 def filter_articles(articles):
-    """يرجع (المقالات المسموح ببنائها، قائمة المرفوضة)."""
-    articles, _queued = _enforce_daily_cap(articles)
-    if _queued:
-        print("سقف النشر اليومي: حُجز %d مقالًا لقائمة الانتظار" % len(_queued))
-        for a, why in _queued:
-            print("  - %s: %s" % (a.get("slug", "?"), why))
+    """يرجع (المقالات المسموح ببنائها، قائمة المرفوضة).
+
+    الترتيب مهم (إصلاح 27 ديسمبر): تُفحص البوابات أولًا لكل مقال جديد، ثم يُطبَّق
+    السقف اليومي على ما اجتاز فقط — كي لا يستهلك المقال المرفوض خانة من السقف.
+    """
     manifest = load_manifest()
     known = set(manifest.get("published", []))
     stopped = os.path.exists(STOP_FLAG)
@@ -392,7 +391,11 @@ def filter_articles(articles):
     for a in articles:
         if a.get("slug") in known:
             kept.append(a)                     # منشور سابقًا: لا يُسحب ولا يُحذف
-            continue
+
+    fresh = [a for a in articles if a.get("slug") not in known]
+    fresh.sort(key=lambda a: a.get("published", ""))
+    passed = []
+    for a in fresh:
         if stopped:
             blocked.append((a, "النشر الآلي متوقف (PUBLISH_STOP)"))
             continue
@@ -400,13 +403,27 @@ def filter_articles(articles):
         if reasons:
             blocked.append((a, "; ".join(reasons)))
         else:
-            kept.append(a)
-            known.add(a["slug"])
-            log({"slug": a["slug"], "title": a.get("title", ""),
-                 "detected": a.get("detected_at", ""), "published": a.get("published", ""),
-                 "checked_at": now_iso, "result": "published",
-                 "sources": [{"name": s.get("name"), "url": s.get("url"),
-                              "official": bool(s.get("official"))} for s in a.get("sources", [])]})
+            passed.append(a)
+
+    # السقف اليومي على ما اجتاز البوابات فقط
+    candidates = kept + passed
+    capped, queued = _enforce_daily_cap(candidates)
+    if queued:
+        print("سقف النشر اليومي: حُجز %d مقالًا لقائمة الانتظار" % len(queued))
+        for a, why in queued:
+            print("  - %s: %s" % (a.get("slug", "?"), why))
+    kept = capped
+
+    for a in kept:
+        slug = a.get("slug", "")
+        if slug in known:
+            continue
+        known.add(slug)
+        log({"slug": slug, "title": a.get("title", ""),
+             "detected": a.get("detected_at", ""), "published": a.get("published", ""),
+             "checked_at": now_iso, "result": "published",
+             "sources": [{"name": s.get("name"), "url": s.get("url"),
+                          "official": bool(s.get("official"))} for s in a.get("sources", [])]})
 
     for a in kept:
         for w in (a.get("_soft_warnings") or []):
@@ -419,16 +436,6 @@ def filter_articles(articles):
         log({"slug": a.get("slug", ""), "title": a.get("title", ""),
              "checked_at": now_iso, "result": "blocked", "reasons": why})
         _log_rejected(a, why, now_iso)
-
-    # نظّف سجل الرفض من أي مقال نُشر لاحقًا (قرار main: السجل للتقرير لا للعقاب)
-    try:
-        rej = json.load(open(REJECTED_FILE, encoding="utf-8"))
-        if isinstance(rej, list):
-            keep = [r for r in rej if r.get("slug") not in known]
-            if len(keep) != len(rej):
-                json.dump(keep, open(REJECTED_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    except Exception:
-        pass
 
     manifest["published"] = sorted(known)
     manifest["blocked"] = {a.get("slug", ""): why for a, why in blocked}
