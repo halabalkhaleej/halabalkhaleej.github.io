@@ -161,6 +161,7 @@
   "sa-istitala-40-projects",
   "sa-jazan-power-station-targeted",
   "sa-jeddah-gas-jazan-port-attacks",
+  "sa-jeddah-power-transformer-attack-27dec",
   "sa-kingdom-riyad-bank-stake",
   "sa-mangrove-carbon-projects-icr-27dec",
   "sa-mbs-cancels-g20-trip",
@@ -184,10 +185,8 @@
   "sa-westinghouse-nuclear",
   "sa-wheat-tender-595"
  ],
- "blocked": {
-  "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى"
- },
- "last_run": "2026-12-27T14:23:58.224185+02:00",
+ "blocked": {},
+ "last_run": "2026-12-27T16:25:09.871060+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
