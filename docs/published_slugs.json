@@ -177,13 +177,16 @@
   "sa-saudization-16-transport-logistics",
   "sa-stc-umniah-jordan-acquisition-27dec",
   "sa-svc-pinnacle-secondaries-24dec",
+  "sa-tourist-visa-regulation-2026-27dec",
   "sa-weather-frost-fog-18dec",
   "sa-weather-warning-dec10",
   "sa-westinghouse-nuclear",
   "sa-wheat-tender-595"
  ],
- "blocked": {},
- "last_run": "2026-12-27T10:23:57.803049+02:00",
+ "blocked": {
+  "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى"
+ },
+ "last_run": "2026-12-27T12:25:12.960764+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
