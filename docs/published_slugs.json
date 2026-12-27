@@ -179,6 +179,7 @@
   "sa-riyadh-tower-strike",
   "sa-sakani-108k-families-first-home-27dec",
   "sa-saudization-16-transport-logistics",
+  "sa-sfd-egypt-msme-financing-27dec",
   "sa-stc-umniah-jordan-acquisition-27dec",
   "sa-svc-pinnacle-secondaries-24dec",
   "sa-tourist-visa-regulation-2026-27dec",
@@ -188,7 +189,7 @@
   "sa-wheat-tender-595"
  ],
  "blocked": {},
- "last_run": "2026-12-27T20:16:40.321686+02:00",
+ "last_run": "2026-12-27T20:24:13.933758+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
