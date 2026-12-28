@@ -273,7 +273,7 @@ def check(article, published, now_iso):
     return bad
 
 
-DAILY_CAP = 12         # سقف صلب (قرار main، 27 ديسمبر مساءً): 12 مقالًا في اليوم، بعد تشديد البوابات
+DAILY_CAP = 8          # سقف صلب (قرار main، 28 ديسمبر 22:33): 8 مقالات في اليوم، وما فوقه يُحجز لبكرة
 DAILY_SOFT = 6         # فوق 6 يحتاج سببًا مسجلًا في docs/daily_reasons.json
 QUEUE_FILE = os.path.join(DOCS, "held_queue.json")
 REJECTED_FILE = os.path.join(DOCS, "rejected.json")   # سجل الرفض الكامل (قرار main، 27 ديسمبر): لا يُحذف منه شيء
