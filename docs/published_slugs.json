@@ -177,6 +177,7 @@
   "sa-mecca-alliance-call-erdogan",
   "sa-najran-early-warning-danger-passed",
   "sa-ndmc-december-sukuk-6-2-billion",
+  "sa-reef-rainfed-crops-2026-28dec",
   "sa-riyadh-alert-missiles-intercepted",
   "sa-riyadh-cruise-missile-debris-casualties-26dec",
   "sa-riyadh-cruise-missile-drone-intercepted-19dec",
@@ -200,7 +201,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى"
  },
- "last_run": "2026-12-28T18:10:33.214409+02:00",
+ "last_run": "2026-12-28T18:27:55.560198+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
