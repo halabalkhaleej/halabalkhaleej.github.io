@@ -375,6 +375,19 @@ def _log_rejected(article, why, now_iso):
         print("  تعذّر تسجيل الرفض في rejected.json: %s" % e)
 
 
+def _prune_rejected(known):
+    """يحذف من سجل الرفض كل مقال نُشر لاحقًا، حتى لا يعدّ التقرير رفضًا لمقال ظاهر."""
+    try:
+        data = json.load(open(REJECTED_FILE, encoding="utf-8"))
+        if not isinstance(data, list):
+            return
+        keep = [r for r in data if r.get("slug") not in known]
+        if len(keep) != len(data):
+            json.dump(keep, open(REJECTED_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print("  تعذّر تنقية rejected.json: %s" % e)
+
+
 def filter_articles(articles):
     """يرجع (المقالات المسموح ببنائها، قائمة المرفوضة).
 
@@ -438,6 +451,7 @@ def filter_articles(articles):
         _log_rejected(a, why, now_iso)
 
     manifest["published"] = sorted(known)
+    _prune_rejected(known)
     manifest["blocked"] = {a.get("slug", ""): why for a, why in blocked}
     manifest["last_run"] = now_iso
     manifest["stopped"] = stopped
