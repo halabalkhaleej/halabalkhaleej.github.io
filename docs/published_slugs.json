@@ -9,6 +9,7 @@
   "ae-bahrain-joint-committee-8-mous-23dec",
   "ae-barakah-exercise-2026",
   "ae-cart-therapy-approval",
+  "ae-cbuae-2027-growth-forecast-28dec",
   "ae-condemns-jazan-power-station",
   "ae-desalination-capacity",
   "ae-dewa-green-hydrogen-122-tonnes",
@@ -41,6 +42,7 @@
   "ae-new-year-holiday-2027",
   "ae-saadiyat-cooled-walkway-25dec",
   "ae-seniors-authority",
+  "ae-sharjah-budget-2027-28dec",
   "ae-sharjah-emirates-road-bus-lorry-crash-12-dead",
   "ae-tax-procedures-amendment",
   "ae-unified-market-index",
@@ -198,7 +200,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى"
  },
- "last_run": "2026-12-28T14:27:20.724905+02:00",
+ "last_run": "2026-12-28T16:28:24.668276+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
