@@ -94,13 +94,20 @@ def page_topic(page):
 
 
 def related(page, pages, n=3):
-    """٣ صفحات ذات صلة: الموضوع الفرعي أولًا (نفس البلد ثم بقية البلدان)، ثم الموضوع العام، ثم البلد."""
+    """صفحات ذات صلة: الروابط الصريحة (related_slugs) أولًا، ثم الموضوع الفرعي، ثم الموضوع، ثم البلد."""
     slug = page.get("slug")
     topic = page_topic(page)
     tk = page_topic_key(page)
     ck = page.get("country_key")
     others = [p for p in pages if p.get("slug") != slug]
     out = []
+    explicit = page.get("related_slugs") or []
+    if explicit:
+        by_slug = {p.get("slug"): p for p in others}
+        for s_ in explicit:
+            if s_ in by_slug and by_slug[s_] not in out:
+                out.append(by_slug[s_])
+        n = max(n, len(out))
     def take(pred):
         for p in others:
             if p in out:
@@ -137,6 +144,48 @@ def related_articles(page, articles, n=3):
             break
     return out
 
+
+LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+SAFE_HREF = re.compile(r"^(ref-[a-z0-9\-]+\.html|[a-z0-9\-]+\.html|https?://[^\s]+)$")
+
+
+def _rich(text, esc):
+    """نص فقرة مع روابط داخلية بصيغة [نص](رابط)؛ الروابط غير الآمنة تُترك نصًا."""
+    parts = LINK_RE.split(str(text))
+    out = []
+    i = 0
+    while i < len(parts):
+        out.append(esc(parts[i]))
+        if i + 2 < len(parts):
+            label, href = parts[i + 1], parts[i + 2]
+            if SAFE_HREF.match(href.strip()):
+                out.append('<a href="%s">%s</a>' % (esc(href.strip()), esc(label)))
+            else:
+                out.append(esc("[" + label + "](" + href + ")"))
+        i += 3
+    return "".join(out)
+
+
+def _table_html(t, esc, ref_url):
+    def _cell(text, href=None):
+        html = _rich(text, esc)
+        if href:
+            html = f'<a href="{esc(href)}">{html}</a>'
+        return f"<td>{html}</td>"
+
+    _links = t.get("row_links") or []
+    rows = ""
+    for _i, r in enumerate(t.get("rows") or []):
+        _href = None
+        if _i < len(_links) and _links[_i]:
+            _href = ref_url(_links[_i])
+        rows += "<tr>" + "".join(_cell(c, _href if _j == 0 else None) for _j, c in enumerate(r)) + "</tr>"
+    head = "".join(f"<th>{esc(h)}</th>" for h in (t.get("headers") or []))
+    cap = f'<caption>{esc(t.get("caption", ""))}</caption>' if t.get("caption") else ""
+    return ('<div class="tablewrap"><table class="atable">' + cap +
+            f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+
+
 def render(page, shell_top, shell_foot, esc, site_url, breaking="", articles=None):
     slug = page["slug"]
     url = f"{site_url}/{ref_url(slug)}"
@@ -155,39 +204,21 @@ def render(page, shell_top, shell_foot, esc, site_url, breaking="", articles=Non
     body.append('<div class="answerbox"><h2>إجابة قصيرة</h2>'
                 f'<p>{esc(page.get("answer_short", ""))}</p></div>')
 
+    tt = page.get("top_table")
+    if tt:
+        if tt.get("h2"):
+            body.append(f'<h2>{esc(tt["h2"])}</h2>')
+        if tt.get("intro"):
+            body.append(f'<p>{_rich(tt["intro"], esc)}</p>')
+        body.append(_table_html(tt, esc, ref_url))
+
     for sec in page.get("sections") or []:
         body.append(f'<h2>{esc(sec.get("h2", ""))}</h2>')
         for p in sec.get("paras") or []:
-            body.append(f'<p>{esc(p)}</p>')
+            body.append(f'<p>{_rich(p, esc)}</p>')
         t = sec.get("table")
         if t:
-            import re as _re
-
-            def _cell(text, href=None):
-                """خلية: رابط داخلي اختياري + دعم [نص](رابط) داخل النص."""
-                out = []
-                for part in _re.split(r"(\[[^\]]+\]\([^)]+\))", str(text)):
-                    m = _re.match(r"\[([^\]]+)\]\(([^)]+)\)", part)
-                    if m:
-                        out.append(f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>')
-                    else:
-                        out.append(esc(part))
-                html = "".join(out)
-                if href:
-                    html = f'<a href="{esc(href)}">{html}</a>'
-                return f"<td>{html}</td>"
-
-            _links = t.get("row_links") or []
-            rows = ""
-            for _i, r in enumerate(t.get("rows") or []):
-                _href = None
-                if _i < len(_links) and _links[_i]:
-                    _href = ref_url(_links[_i])
-                rows += "<tr>" + "".join(
-                    _cell(c, _href if _j == 0 else None) for _j, c in enumerate(r)) + "</tr>"
-            head = "".join(f"<th>{esc(h)}</th>" for h in (t.get("headers") or []))
-            body.append(f'<div class="tablewrap"><table class="atable"><caption>{esc(t.get("caption", ""))}</caption>'
-                        f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+            body.append(_table_html(t, esc, ref_url))
 
     if page.get("competitor_gap"):
         body.append('<h2>ما تضيفه هذه الصفحة</h2>'
