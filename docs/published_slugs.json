@@ -2,6 +2,7 @@
  "published": [
   "ae-abu-dhabi-driverless-fleet",
   "ae-abu-dhabi-police-fraud-recovery",
+  "ae-abu-dhabi-rent-increase-framework-29dec",
   "ae-adgm-board-restructure-28dec",
   "ae-adx-crypto-etfs",
   "ae-ai-clinics-giving-coalition-25dec",
@@ -204,7 +205,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى"
  },
- "last_run": "2026-12-29T14:29:03.900486+02:00",
+ "last_run": "2026-12-29T16:29:21.401830+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
