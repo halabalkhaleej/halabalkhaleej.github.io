@@ -296,6 +296,7 @@ def _enforce_daily_cap(articles):
     يعيد (المقالات المسموح بها، قائمة (مقال، سبب) المحجوزة).
     المقالات المنشورة سابقًا لا تُمس. الترتيب: الأقدم نشرًا أولًا.
     """
+    _release_queued(articles, datetime_now_iso())
     manifest = load_manifest()
     known = set(manifest.get("published", []))
     counts = {}
@@ -386,6 +387,42 @@ def _prune_rejected(known):
             json.dump(keep, open(REJECTED_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception as e:
         print("  تعذّر تنقية rejected.json: %s" % e)
+
+
+def _release_queued(articles, now_iso):
+    """يحرّر المقالات المحجوزة بسقف أمس: يعيد تأريخها إلى اليوم لتُنشر، ويفرّغها من القائمة.
+
+    بلا هذه الخطوة يبقى المقال المحجوز بتاريخ الأمس فيُحجز كل بناء ولا يُنشر أبدًا.
+    """
+    if not os.path.exists(QUEUE_FILE):
+        return
+    try:
+        q = json.load(open(QUEUE_FILE, encoding="utf-8"))
+    except Exception:
+        return
+    if not isinstance(q, list) or not q:
+        return
+    by = {a.get("slug"): a for a in articles}
+    today = now_iso[:10]
+    keep = []
+    changed = False
+    for row in q:
+        a = by.get(row.get("slug"))
+        if a is None:
+            keep.append(row)
+            continue
+        if (a.get("published") or "")[:10] < today:
+            a["published"] = now_iso
+            a["updated"] = now_iso
+            changed = True
+            print("  حُرّر من قائمة الانتظار: %s" % a.get("slug"))
+        else:
+            keep.append(row)
+    if changed or len(keep) != len(q):
+        try:
+            json.dump(keep, open(QUEUE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception as e:
+            print("  تعذّر تحديث قائمة الانتظار: %s" % e)
 
 
 def filter_articles(articles):
