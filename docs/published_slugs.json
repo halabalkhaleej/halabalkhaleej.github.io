@@ -123,6 +123,7 @@
   "qa-al-shamal-tanker-condemnation-23dec",
   "qa-budget-2027",
   "qa-budget-sectors-2027",
+  "qa-cabinet-shamal-condemnation-solidarity-30dec",
   "qa-central-bank-sukuk-2-billion",
   "qa-deficit-nine-months-2026",
   "qa-doha-declaration-mediation",
@@ -212,7 +213,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى; الخبر أقدم من 72 ساعة"
  },
- "last_run": "2026-12-30T22:04:54.520756+02:00",
+ "last_run": "2026-12-30T22:33:01.064872+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
