@@ -814,7 +814,7 @@ def render_article(a, breaking, related, ref_pages=None):
                '<button id="savebtn" class="favbtn savebtn" type="button">⤓ حفظ للقراءة دون إنترنت</button></p>')
     src_items = []
     for s in a["sources"]:
-        badge = '<span class="badge">مصدر رسمي</span>' if gates._is_official(s) else ""
+        badge = '<span class="badge">مصدر رسمي</span>' if gates._is_official(s, gates.is_maritime_article(a)) else ""
         src_items.append(
             f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener nofollow">{esc(s["name"])}</a>{badge}'
             f'<span class="srcdate">نُشر في {esc(s["date"])}</span></li>'

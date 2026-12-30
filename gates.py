@@ -62,19 +62,44 @@ def _official_domains():
         return set()
     out = set()
     for k, v in data.items():
-        if isinstance(v, list) and k != "verified_live":
+        if isinstance(v, list) and k not in ("verified_live", "maritime"):
             out.update(x.strip().lower() for x in v if isinstance(x, str))
     return out
 
 
+def _maritime_domains():
+    """نطاقات رسمية مقصورة على الحوادث البحرية (قرار main، 30 ديسمبر): UKMTO فقط."""
+    try:
+        data = json.load(open(OFFICIAL_PATH, encoding="utf-8"))
+    except Exception:
+        return set()
+    return {x.strip().lower() for x in (data.get("maritime") or []) if isinstance(x, str)}
+
+
 OFFICIAL_DOMAINS = _official_domains()
+MARITIME_DOMAINS = _maritime_domains()
+
+# كلمات تجعل المقال «حادثًا بحريًا» فتُقبل النطاقات البحرية الرسمية فيه
+MARITIME_WORDS = ("ناقلة", "ناقلات", "سفينة", "سفن", "ملاحة", "مضيق", "خليج عمان",
+                  "ميناء", "شحن بحري", "البحرية", "بحار", "غرق", "عبور السفن")
 
 
-def _is_official(src):
-    """المصدر رسمي إذا كان نطاقه في القائمة الرسمية (أو نطاقًا فرعيًا منها)."""
+def is_maritime_article(article):
+    txt = " ".join([article.get("title", ""), article.get("lead", ""), article.get("dek", "")] +
+                   list(article.get("details") or []) + list(article.get("background") or []))
+    return any(w in txt for w in MARITIME_WORDS)
+
+
+def _is_official(src, maritime=False):
+    """المصدر رسمي إذا كان نطاقه في القائمة الرسمية (أو نطاقًا فرعيًا منها).
+
+    النطاقات البحرية (UKMTO) تُحسب رسمية فقط داخل مقال حادث بحري.
+    """
     d = _domain(src.get("url"))
     if not d:
         return False
+    if maritime and any(d == x or d.endswith("." + x) for x in MARITIME_DOMAINS):
+        return True
     return any(d == x or d.endswith("." + x) for x in OFFICIAL_DOMAINS)
 
 
@@ -157,9 +182,10 @@ def check(article, published, now_iso):
     # 2ج) الخبر الرسمي الطبيعة يحتاج مصدرًا رسميًا مسمّى
     official_nature = any(w in (title + " " + article.get("lead", "")) for w in OFFICIAL_MARKERS)
     # صفة «رسمي» تُشتق من نطاق الرابط، ولا تُقبل من وسم المحرر
-    off = [s for s in srcs if _is_official(s)]
+    _maritime = is_maritime_article(article)
+    off = [s for s in srcs if _is_official(s, _maritime)]
     for s in srcs:
-        if s.get("official") and not _is_official(s):
+        if s.get("official") and not _is_official(s, _maritime):
             bad.append(f"مصدر موسوم رسميًا ونطاقه ليس في قائمة النطاقات الرسمية: {_domain(s.get('url')) or 'بلا نطاق'}")
     if official_nature and not off:
         bad.append("خبر رسمي بلا مصدر رسمي مسمّى")
@@ -180,7 +206,7 @@ def check(article, published, now_iso):
                     or any(w in title_scan for w in SENSITIVE_WORDS))
     if is_sensitive:
         official = off
-        independent = [s for s in srcs if not _is_official(s)]
+        independent = [s for s in srcs if not _is_official(s, _maritime)]
         if not official:
             bad.append("خبر حساس بلا مصدر رسمي مسمّى")
         if not independent:
