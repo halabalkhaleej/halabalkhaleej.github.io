@@ -1,6 +1,7 @@
 {
  "published": [
   "ae-abu-dhabi-driverless-fleet",
+  "ae-abu-dhabi-new-year-2027-fireworks-01jan",
   "ae-abu-dhabi-police-fraud-recovery",
   "ae-abu-dhabi-rent-increase-framework-29dec",
   "ae-adgm-board-restructure-28dec",
@@ -221,7 +222,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى; الخبر أقدم من 72 ساعة"
  },
- "last_run": "2026-12-31T22:34:49.431314+02:00",
+ "last_run": "2027-01-01T00:35:01.395254+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
