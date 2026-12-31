@@ -183,6 +183,7 @@
   "sa-houthis-jeddah-port-warning",
   "sa-incense-hail",
   "sa-inflation-november-1-7",
+  "sa-iraq-pm-zaidi-jeddah-umrah-31dec",
   "sa-istitala-40-projects",
   "sa-jazan-power-station-targeted",
   "sa-jeddah-gas-jazan-port-attacks",
@@ -219,7 +220,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى; الخبر أقدم من 72 ساعة"
  },
- "last_run": "2026-12-31T17:27:08.586178+02:00",
+ "last_run": "2026-12-31T20:35:13.514633+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
