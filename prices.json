@@ -6,25 +6,25 @@
    "AED": 3.6725,
    "QAR": 3.64,
    "OMR": 0.384497,
-   "EUR": 0.943107,
-   "GBP": 0.786873,
-   "EGP": 53.44689,
-   "INR": 93.766649,
+   "EUR": 0.945885,
+   "GBP": 0.787727,
+   "EGP": 53.362408,
+   "INR": 93.627083,
    "JOD": 0.709,
-   "KWD": 0.312057,
+   "KWD": 0.312347,
    "BHD": 0.376,
-   "TRY": 51.743979
+   "TRY": 51.853303
   },
-  "updated": "Thu, 31 Dec 2026 00:02:31 +0000",
-  "fetched_at": "2026-12-31T20:05:34.992713+00:00",
+  "updated": "Fri, 01 Jan 2027 00:02:31 +0000",
+  "fetched_at": "2027-01-01T00:14:45.683533+00:00",
   "source": "ExchangeRate-API (open.er-api.com)",
   "source_url": "https://www.exchangerate-api.com"
  },
  "gold": {
-  "usd_oz": 3575.72998,
+  "usd_oz": 3577.629883,
   "symbol": "XAU/USD",
-  "quote_time": "2026-12-31T20:05:28Z",
-  "fetched_at": "2026-12-31T20:05:34.632959+00:00",
+  "quote_time": "2027-01-01T00:14:28Z",
+  "fetched_at": "2027-01-01T00:14:45.324693+00:00",
   "source": "Gold-API — سعر الأونصة الفوري XAU/USD",
   "source_url": "https://gold-api.com"
  }
