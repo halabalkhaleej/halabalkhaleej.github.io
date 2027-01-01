@@ -16,15 +16,15 @@
    "TRY": 51.853303
   },
   "updated": "Fri, 01 Jan 2027 00:02:31 +0000",
-  "fetched_at": "2027-01-01T11:36:31.976719+00:00",
+  "fetched_at": "2027-01-01T20:12:39.189929+00:00",
   "source": "ExchangeRate-API (open.er-api.com)",
   "source_url": "https://www.exchangerate-api.com"
  },
  "gold": {
   "usd_oz": 3577.629883,
   "symbol": "XAU/USD",
-  "quote_time": "2027-01-01T11:36:29Z",
-  "fetched_at": "2027-01-01T11:36:31.568034+00:00",
+  "quote_time": "2027-01-01T20:12:30Z",
+  "fetched_at": "2027-01-01T20:12:38.886818+00:00",
   "source": "Gold-API — سعر الأونصة الفوري XAU/USD",
   "source_url": "https://gold-api.com"
  }
