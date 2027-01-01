@@ -156,6 +156,7 @@
   "sa-coalition-drone-intercepted-01jan",
   "sa-coalition-drones-sanaa-university",
   "sa-coalition-houthi-camp-strike",
+  "sa-coalition-red-sea-mines-01jan",
   "sa-coalition-two-ballistic-missiles-east",
   "sa-coalition-two-drones-west-27dec",
   "sa-consumer-protection-law",
@@ -225,7 +226,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى; الخبر أقدم من 72 ساعة"
  },
- "last_run": "2027-01-01T05:50:01.675224+02:00",
+ "last_run": "2027-01-01T06:35:40.797638+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
