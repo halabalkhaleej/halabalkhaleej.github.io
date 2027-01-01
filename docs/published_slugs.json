@@ -127,6 +127,7 @@
   "om-tanker-projectile-casualties-sohar-24dec",
   "qa-ae-super-shield-al-sadd",
   "qa-al-shamal-tanker-condemnation-23dec",
+  "qa-amir-trump-call-deescalation-01jan",
   "qa-budget-2027",
   "qa-budget-sectors-2027",
   "qa-cabinet-shamal-condemnation-solidarity-30dec",
@@ -224,7 +225,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى; الخبر أقدم من 72 ساعة"
  },
- "last_run": "2027-01-01T04:36:22.253434+02:00",
+ "last_run": "2027-01-01T04:39:27.647349+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
