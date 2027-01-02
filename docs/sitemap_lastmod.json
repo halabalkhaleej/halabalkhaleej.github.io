@@ -1,7 +1,7 @@
 {
 "https://halabalkhaleej.github.io/": {
 "d": "2027-01-02",
-"h": "db39a32a1f0b7259f9bfdf9cf0a01668"
+"h": "f5b994cbd65b1721e2eec532716055a3"
 },
 "https://halabalkhaleej.github.io/about.html": {
 "d": "2026-12-18",
@@ -189,6 +189,10 @@
 },
 "https://halabalkhaleej.github.io/article-ae-lng-tanker-projectile-khor-fakkan.html": {
 "d": "2026-12-22",
+"h": ""
+},
+"https://halabalkhaleej.github.io/article-ae-missile-threat-alert-shelter-02jan.html": {
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/article-ae-musaffah-fire-extinguished.html": {
@@ -1028,11 +1032,11 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-abu-dhabi.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-ajman.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-al-khor.html": {
@@ -1056,11 +1060,11 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-dubai.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-fujairah.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-jeddah.html": {
@@ -1084,7 +1088,7 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-ras-al-khaimah.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-riyadh.html": {
@@ -1096,7 +1100,7 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-sharjah.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-sohar.html": {
@@ -1104,7 +1108,7 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/city-umm-al-quwain.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/compatibility.html": {
@@ -1121,7 +1125,7 @@
 },
 "https://halabalkhaleej.github.io/daily.html": {
 "d": "2027-01-02",
-"h": "64c6cc30efd222f64738bdcc4fa601ef"
+"h": "8bbb09a0fc9392e5efd28a304b6c20f2"
 },
 "https://halabalkhaleej.github.io/disclaimer.html": {
 "d": "2026-12-18",
@@ -1137,7 +1141,7 @@
 },
 "https://halabalkhaleej.github.io/encyclopedia.html": {
 "d": "2027-01-02",
-"h": "d9488bbdcebb12435e66e185112955a4"
+"h": "7290f1c2d94a14050f9739d2aa25315f"
 },
 "https://halabalkhaleej.github.io/gold-ae.html": {
 "d": "2027-01-02",
@@ -1193,7 +1197,7 @@
 },
 "https://halabalkhaleej.github.io/map.html": {
 "d": "2027-01-02",
-"h": "39fdca37a320f02287d36a7384e59638"
+"h": "78e79a9ffec09f9c03ace86006682172"
 },
 "https://halabalkhaleej.github.io/meteors.html": {
 "d": "2027-01-02",
@@ -1205,7 +1209,7 @@
 },
 "https://halabalkhaleej.github.io/now.html": {
 "d": "2027-01-02",
-"h": "2a3be8ecc7c1305a9cd8911628ed4c9a"
+"h": "de7801ac8f7aca5544f44a4088f01147"
 },
 "https://halabalkhaleej.github.io/oman.html": {
 "d": "2027-01-02",
@@ -1736,11 +1740,11 @@
 "h": ""
 },
 "https://halabalkhaleej.github.io/uae.html": {
-"d": "2027-01-01",
+"d": "2027-01-02",
 "h": ""
 },
 "https://halabalkhaleej.github.io/weekly.html": {
 "d": "2027-01-02",
-"h": "db450c40c3c35f89055c9f08736b327b"
+"h": "615235a6c32337204e937cb8e718b519"
 }
 }

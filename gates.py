@@ -62,7 +62,7 @@ def _official_domains():
         return set()
     out = set()
     for k, v in data.items():
-        if isinstance(v, list) and k not in ("verified_live", "maritime"):
+        if isinstance(v, list) and k not in ("verified_live", "maritime", "official_x"):
             out.update(x.strip().lower() for x in v if isinstance(x, str))
     return out
 
@@ -76,8 +76,18 @@ def _maritime_domains():
     return {x.strip().lower() for x in (data.get("maritime") or []) if isinstance(x, str)}
 
 
+def _official_x_accounts():
+    """حسابات حكومية موثّقة على منصة إكس (قرار main، 2 يناير 2027): رابط x.com رسمي فقط لمعرّف في هذه القائمة."""
+    try:
+        data = json.load(open(OFFICIAL_PATH, encoding="utf-8"))
+    except Exception:
+        return set()
+    return {x.strip().lower().lstrip("@") for x in (data.get("official_x") or []) if isinstance(x, str)}
+
+
 OFFICIAL_DOMAINS = _official_domains()
 MARITIME_DOMAINS = _maritime_domains()
+OFFICIAL_X = _official_x_accounts()
 
 # كلمات تجعل المقال «حادثًا بحريًا» فتُقبل النطاقات البحرية الرسمية فيه
 MARITIME_WORDS = ("ناقلة", "ناقلات", "سفينة", "سفن", "ملاحة", "مضيق", "خليج عمان",
@@ -98,6 +108,9 @@ def _is_official(src, maritime=False):
     d = _domain(src.get("url"))
     if not d:
         return False
+    if d in ("x.com", "twitter.com", "www.x.com", "mobile.x.com", "mobile.twitter.com"):
+        m = re.search(r"(?:x|twitter)\.com/([A-Za-z0-9_]+)", str(src.get("url") or ""))
+        return bool(m) and m.group(1).lower() in OFFICIAL_X
     if maritime and any(d == x or d.endswith("." + x) for x in MARITIME_DOMAINS):
         return True
     return any(d == x or d.endswith("." + x) for x in OFFICIAL_DOMAINS)
