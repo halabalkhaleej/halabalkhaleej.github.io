@@ -110,6 +110,7 @@
   "kw-crown-prince-centcom",
   "kw-drone-attacks-ali-al-salem",
   "kw-drone-attacks-iraq-origin-25dec",
+  "kw-fm-condemns-renewed-iranian-aggression-02jan",
   "kw-home-dialysis-decision-392",
   "kw-informed-consent-decision-393",
   "kw-judicial-seizure-decision-221",
@@ -120,6 +121,7 @@
   "om-antakhib-app",
   "om-block62-oil-rights",
   "om-china-forum",
+  "om-debris-projectiles-hit-sites-02jan",
   "om-downtown-muscat-agreements",
   "om-duqm-green-iron",
   "om-economic-zones-regulations-81",
@@ -241,7 +243,7 @@
  "blocked": {
   "kw-pam-final-exit-online-27dec": "خبر رسمي بلا مصدر رسمي مسمّى; الخبر أقدم من 72 ساعة"
  },
- "last_run": "2027-01-02T10:11:50.251778+02:00",
+ "last_run": "2027-01-02T10:39:54.671325+02:00",
  "stopped": false,
  "seeded_at": "2026-12-12T19:39+02:00"
 }
